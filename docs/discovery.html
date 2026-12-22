@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>检索、引用与 agent 接手 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/discovery.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="检索引用与-agent-接手">检索、引用与 agent 接手</h1>
+<p>本项目以稳定实验标识连接实验叙述、观测数据、两种计算实现和验证记录。中英文名称、常见别名与计算方法共同构成检索入口，检索结果可以直接定位到可阅读和可复算的文件。</p>
+<h2 id="按目的选入口">按目的选入口</h2>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在线阅读与图表互动</td>
+<td><a href="/general-physics-lab/">在线站点</a></td>
+<td>45 项实验的报告与 HTML 计算阅读版</td>
+</tr>
+<tr>
+<td>下载具体版本</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/releases">版本发布</a></td>
+<td>项目资料与版本记录</td>
+</tr>
+<tr>
+<td>让 agent 快速了解项目</td>
+<td><a href="/general-physics-lab/llms.txt"><code>llms.txt</code></a></td>
+<td>简短背景、阅读顺序、课程和方法入口</td>
+</tr>
+<tr>
+<td>一次读取完整导览</td>
+<td><a href="/general-physics-lab/llms-full.txt"><code>llms-full.txt</code></a></td>
+<td>接手说明、复现流程与45项实验卡片</td>
+</tr>
+<tr>
+<td>按中英文主题找实验</td>
+<td><a href="/general-physics-lab/docs/experiment-index.html">实验检索目录</a></td>
+<td>别名、物理问题、分析方法、三稿和数据链接</td>
+</tr>
+<tr>
+<td>程序读取和过滤</td>
+<td><a href="/general-physics-lab/docs/experiments.json"><code>experiments.json</code></a></td>
+<td>稳定标识、相对路径、raw URL、资源哈希、指标与接口</td>
+</tr>
+<tr>
+<td>了解机器字段</td>
+<td><a href="/general-physics-lab/docs/agent-catalog.html">目录接口</a> · <a href="/general-physics-lab/docs/schemas/experiments.schema.json">JSON Schema</a></td>
+<td>字段定义与检索命令</td>
+</tr>
+<tr>
+<td>定位读数和结果</td>
+<td><a href="/general-physics-lab/docs/agent-guide.html">Agent 阅读指南</a></td>
+<td>任务示例、证据链、数值引用</td>
+</tr>
+<tr>
+<td>继续计算和维护</td>
+<td><a href="/general-physics-lab/docs/agent-reproduction.html">Agent 复现指南</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/AGENTS.md"><code>AGENTS.md</code></a></td>
+<td>输入、执行、重建、检查与排障</td>
+</tr>
+<tr>
+<td>引用整个项目</td>
+<td><a href="/general-physics-lab/CITATION.cff"><code>CITATION.cff</code></a> · <a href="/general-physics-lab/codemeta.json"><code>codemeta.json</code></a></td>
+<td>作者、项目身份、软件与学科元数据</td>
+</tr>
+</tbody>
+</table>
+<p>规范导览文件名为 <code>llms.txt</code>；<code>llm.txt</code> 提供相同入口的短链接。项目 raw 入口为：</p>
+<pre><code class="language-text">https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/llms.txt
+https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/docs/experiments.json
+</code></pre>
+<p>需要锁定引用版本时，用实际 Git 提交 SHA 替换 URL 中的 <code>main</code>。阅读器沿 GitHub 文件链接浏览；获取纯文本时使用目录中的 <code>raw_url</code>。HTML 可从<a href="/general-physics-lab/">在线站点</a>直接访问；下载与本地预览方式见<a href="/general-physics-lab/docs/usage.html#在浏览器中查看-html">使用指南</a>。</p>
+<h2 id="从问题进入证据">从问题进入证据</h2>
+<p>例如检索“半功率带宽”会定位 RLC 谐振实验。先读实验 README 的测量与计算主线，再读报告的带宽定义；由 <code>results/python.json</code> 的 <code>C02_R1_bandwidth</code> 获取带宽、<code>C02_R1_Q_bandwidth</code> 获取带宽法品质因数的完整精度，由 <code>results/verification.json</code> 核对双端结果，最后追溯到频率扫描 CSV 和参数文件。</p>
+<p>引用一个结果时同时保留实验标识、指标键、数值、单位、适用条件、来源路径与提交 SHA。引用观测时注明数据表和行标识；引用模型时注明参数与模型假设。项目整体引用信息见 <code>CITATION.cff</code>。</p>
+<h2 id="维护检索内容">维护检索内容</h2>
+<p>人工维护实验登记、主题别名和正文；脚本从真实文件读取结果、入口、CSV 表头、数据来源与验证状态，生成目录和导览。</p>
+<pre><code class="language-text">python scripts/agent_catalog.py build
+python scripts/agent_catalog.py build --check
+python scripts/check_agent_docs.py
+</code></pre>
+<p>主题资料保存在 <a href="/general-physics-lab/docs/experiment-topics.json"><code>experiment-topics.json</code></a>，资源路径来自 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/registry.json"><code>experiments/registry.json</code></a>，源 PDF 对应关系来自 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/pdf/manifest.csv"><code>pdf/manifest.csv</code></a>。生成过程校验实验覆盖、文件存在、来源对应关系与 SHA-256。自动检查验证生成文件与当前来源同步。</p>
+<p><code>llms.txt</code> 采用 Markdown 导览格式，供 agent 按需取用；其结构依据 <a href="https://llmstxt.org/">llms.txt 提议</a>。<a href="https://developers.google.com/search/docs/appearance/ai-features">Google 的 AI 搜索说明</a>强调可抓取、可索引、文本可读和常规搜索基础。本项目据此维护清晰入口、具体内容、真实证据链接与可复现路径。CFF 与 CodeMeta 分别按<a href="https://citation-file-format.github.io/">引用格式</a>和<a href="https://codemeta.github.io/terms/">软件元数据术语</a>组织。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

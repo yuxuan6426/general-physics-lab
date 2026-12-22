@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>用旋光仪测定旋光性溶液的旋光率和浓度 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/optical-rotation/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/optical-rotation/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/optical-rotation/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/optical-rotation/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/optical-rotation/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/optical-rotation-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="用旋光仪测定旋光性溶液的旋光率和浓度">用旋光仪测定旋光性溶液的旋光率和浓度</h1>
+<p><strong>从明暗平衡的转角，走到给定样品模型下的浓度。</strong></p>
+<p>旋光仪以两半视场的明暗平衡定位读数。样品前后方向相减，得到旋光角的大小；结合液柱长度和比旋光率，可以计算与这些输入条件对应的溶液浓度。</p>
+<p><a href="/general-physics-lab/experiments/course-04/optical-rotation/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/optical-rotation/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalRotationLab/Notebooks/OpticalRotationLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="旋光角大小与条件浓度的计算链；样品关系与管长作为给定输入" src="/general-physics-lab/experiments/course-04/optical-rotation/assets/readme-overview.svg"/></p>
+<p>图 1　旋光角大小与条件浓度的计算链；样品关系与管长作为给定输入</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/optical-rotation/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/optical-rotation/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览逐次计算表与静态图表</td>
+<td><a href="/general-physics-lab/experiments/course-04/optical-rotation/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalRotationLab/Notebooks/OpticalRotationLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalRotationLab/dist/OpticalRotationLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/11_%E5%AE%9E%E9%AA%8C%E5%8D%81%E4%B8%80_%E7%94%A8%E6%97%8B%E5%85%89%E4%BB%AA%E6%B5%8B%E5%AE%9A%E6%97%8B%E5%85%89%E6%80%A7%E6%BA%B6%E6%B6%B2%E7%9A%84%E6%97%8B%E5%85%89%E7%8E%87%E5%92%8C%E6%B5%93%E5%BA%A6_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A_A3%E5%8F%8C%E9%9D%A2%E7%A4%BA%E8%8C%83%E6%A0%BC%E5%BC%8F%E7%89%88.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>记录包含 <strong>5 组双游标零位与样品平衡位置</strong>。浓度换算采用蔗糖参考比旋光率 $[\alpha]=66.46^\circ\ \mathrm{dm}^{-1}(\mathrm{g/mL})^{-1}$、液柱长度 $l=2.00\ \mathrm{dm}$。</p>
+<p>核心计算关系为</p>
+<p>$$
+c=\frac{|\bar\varphi|}{[\alpha]l}.
+$$</p>
+<p>计算对两游标的最短角差取绝对值后平均，结果表示旋光大小。所给浓度对应上述蔗糖参考关系和管长条件；旋向需要带方向的记录另行判断。</p>
+<p>表 1　旋光角大小与给定条件下的浓度</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旋光角绝对值均值</td>
+<td style="text-align: right;">$8.1566667^\circ$</td>
+</tr>
+<tr>
+<td>指定蔗糖比旋光率及管长下浓度</td>
+<td style="text-align: right;">$0.061365232\ \mathrm{g/mL}$</td>
+</tr>
+<tr>
+<td>只传播旋光角重复性分量</td>
+<td style="text-align: right;">$0.001434646\ \mathrm{g/mL}$</td>
+</tr>
+</tbody>
+</table>
+<p>浓度 A 类分量仅传播旋光角重复性；管长、温度、波长和比旋光率属于额外输入分量。两游标角差的最大不一致为 $59^\prime$，应与明暗平衡判断及读数检查一起考虑。</p>
+<h2 id="先查看旋光角再代入浓度关系">先查看旋光角，再代入浓度关系</h2>
+<p><img alt="五次双游标旋光角绝对值；从样品前后的方向差计算" src="/general-physics-lab/experiments/course-04/optical-rotation/assets/readme-rotation-repeat.png"/></p>
+<p>图 2　五次双游标旋光角绝对值；从样品前后的方向差计算</p>
+<p>五次旋光角约分布在 $7.725^\circ$ 至 $8.808^\circ$。用未修约结果平均，可保留半分读数带来的信息；所有角度共用相同的比旋光率和管长换算因子。</p>
+<h2 id="角度平均与条件浓度复算">角度平均与条件浓度复算</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复算双游标旋光角</td>
+<td>逐组比较两游标角差及其平均绝对值</td>
+</tr>
+<tr>
+<td>代入给定管长和比旋光率</td>
+<td>检查浓度从角度到质量体积单位的换算</td>
+</tr>
+<tr>
+<td>查看重复性传播</td>
+<td>分清旋光角离散与浓度输入参数的作用</td>
+</tr>
+</tbody>
+</table>
+<p>Notebook 以静态读数表、角度重算和条件浓度展开。改变给定参数后重新运行，可比较相同旋光读数对应的浓度变化。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalRotationLab/Notebooks/OpticalRotationLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/optical-rotation/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/OpticalRotationLab/dist/OpticalRotationLab-0.1.0.paclet"];
+Needs["OpticalRotationLab`"];
+OpticalRotationLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/data/observations-01.csv">observations-01.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/optical_rotation.py">optical_rotation.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalRotationLab/Kernel/OpticalRotationLab.wl">OpticalRotationLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

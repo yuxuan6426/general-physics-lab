@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>牛顿环实验 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/newton-rings/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/newton-rings/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/newton-rings/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/newton-rings/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/newton-rings/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/newton-rings-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="牛顿环实验">牛顿环实验</h1>
+<p><strong>用干涉条纹测曲率，也用条纹间隔测细丝厚度。</strong></p>
+<p>牛顿环把平凸透镜的曲率变成暗环直径平方的斜率；空气劈尖把细丝撑起的高度变成条纹间隔。两部分共享薄膜干涉原理，分别从毫米读数推到曲率半径与微米厚度。</p>
+<p><a href="/general-physics-lab/experiments/course-04/newton-rings/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/newton-rings/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/NewtonRingsLab/Notebooks/NewtonRingsLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="牛顿环与空气劈尖：用两种薄膜几何连接条纹读数和长度" src="/general-physics-lab/experiments/course-04/newton-rings/assets/readme-overview.svg"/></p>
+<p>图 1　牛顿环与空气劈尖：用两种薄膜几何连接条纹读数和长度</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/newton-rings/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/newton-rings/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与操作模型控件</td>
+<td><a href="/general-physics-lab/experiments/course-04/newton-rings/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/NewtonRingsLab/Notebooks/NewtonRingsLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/NewtonRingsLab/dist/NewtonRingsLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/07_%E5%AE%9E%E9%AA%8C%E4%B8%83_%E7%89%9B%E9%A1%BF%E7%8E%AF%E5%AE%9E%E9%AA%8C_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>牛顿环记录包含 <strong>6 个暗环级数及左右位置</strong>；劈尖部分包含 <strong>5 次条纹长度测量</strong>。采用钠黄光 $\lambda=589.3\ \mathrm{nm}$、隔级差 $p=10$，劈尖记录按 $N=20$ 个条纹间隔处理。</p>
+<p>核心计算关系为</p>
+<p>$$
+R=\frac{D_{m+p}^{2}-D_m^{2}}{4p\lambda},\qquad D_m^2=am+b,\qquad h=\frac{N\lambda L}{2l_N}.
+$$</p>
+<p>反射空气膜存在一次半波损失。隔级差消去固定厚度形成的截距，带截距拟合则保留截距供检查；两种曲率估计使用同一组暗环读数。</p>
+<p>表 1　两种曲率半径估计与劈尖细丝直径</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>隔级差曲率半径均值</td>
+<td style="text-align: right;">$805.20321\ \mathrm{mm}$</td>
+</tr>
+<tr>
+<td>拟合曲率半径</td>
+<td style="text-align: right;">$806.49158\ \mathrm{mm}$</td>
+</tr>
+<tr>
+<td>细丝直径均值</td>
+<td style="text-align: right;">$19.930383\ \mu\mathrm m$</td>
+</tr>
+</tbody>
+</table>
+<p>曲率拟合的标准误差来自六组残差；细丝均值 A 类分量来自五次重复读数。隔级组合共享部分直径，组合离散与独立重复测量分量分别理解。</p>
+<h2 id="曲率斜率与细丝重复性并排读">曲率斜率与细丝重复性并排读</h2>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/assets/readme-ring-fit.png"><img alt="六组暗环直径平方的含截距拟合及残差" src="/general-physics-lab/experiments/course-04/newton-rings/assets/readme-ring-fit.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/assets/readme-wire-repeat.png"><img alt="空气劈尖法五次细丝直径；条纹间隔数和劈尖长度按记录采用" src="/general-physics-lab/experiments/course-04/newton-rings/assets/readme-wire-repeat.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 2</strong><br/>六组暗环直径平方的含截距拟合及残差</td>
+<td align="center" valign="top"><strong>图 3</strong><br/>空气劈尖法五次细丝直径；条纹间隔数和劈尖长度按记录采用</td>
+</tr>
+</table>
+<p>直径平方与环级近似线性，残差显示各环定位的偏离。劈尖部分在相同条纹计数定义下换算细丝厚度，读数离散与条纹计数误差的作用方式不同。</p>
+<h2 id="环级选择与中心间隙">环级选择与中心间隙</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>暂排除单个环级</td>
+<td>从默认全部六组切换，观察拟合斜率和曲率半径</td>
+</tr>
+<tr>
+<td>调整理想中心间隙</td>
+<td>令 $t_0/\lambda$ 从 0 至 0.5，观察反射环形和中心明暗</td>
+</tr>
+<tr>
+<td>对照劈尖计数定义</td>
+<td>复算 $N=20$ 时的厚度，理解一个间隔造成的比例变化</td>
+</tr>
+</tbody>
+</table>
+<p>中心间隙图采用理想单色、等振幅两束模型，区域为横纵各 $-4$ 至 $4\ \mathrm{mm}$。滑块探索使用拟合曲率半径，间隙参数表示模型条件。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/NewtonRingsLab/Notebooks/NewtonRingsLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/newton-rings/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/NewtonRingsLab/dist/NewtonRingsLab-0.1.0.paclet"];
+Needs["NewtonRingsLab`"];
+NewtonRingsLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/data/rings.csv">rings.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/data/wedge.csv">wedge.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/newton_rings.py">newton_rings.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/NewtonRingsLab/Kernel/NewtonRingsLab.wl">NewtonRingsLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

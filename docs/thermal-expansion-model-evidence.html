@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>线膨胀：模型、参数与验证依据 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/thermal-expansion-model-evidence.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="线膨胀模型参数与验证依据">线膨胀：模型、参数与验证依据</h1>
+<h2 id="模型">模型</h2>
+<p>工程线膨胀关系 $\Delta L=\alpha L_0(T-T_0)$ 采用常数系数，千分表 $S=S_0+G\Delta L$、温度读数 $T_{ind}=T+b_T$。斜率 $k$ 除以指定参考长度给出表观系数。</p>
+<p>均温杆升温用独立教学的一阶模型 $\dot T=(T_{set}-T)/\tau$ 表示，初始20℃。有限时间运行到5τ仍不严格平衡；“设定平衡状态”明确计算稳态。该时间常数为教学输入，未与原加热器输入功率或具体材料热容对应。</p>
+<h2 id="参数及身份">参数及身份</h2>
+<p>表 1　默认情景</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th style="text-align: right;">默认</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>线胀系数</td>
+<td style="text-align: right;">17.25×10⁻⁶ K⁻¹</td>
+<td>原报告指定参考值</td>
+</tr>
+<tr>
+<td>参考长度</td>
+<td style="text-align: right;">150 mm</td>
+<td>原报告标称杆长</td>
+</tr>
+<tr>
+<td>参考温度</td>
+<td style="text-align: right;">20℃</td>
+<td>教学基准</td>
+</tr>
+<tr>
+<td>设定温度</td>
+<td style="text-align: right;">100℃</td>
+<td>教学控制，开放30–110℃</td>
+</tr>
+<tr>
+<td>升温时间常数</td>
+<td style="text-align: right;">15 s</td>
+<td>教学输入，开放5–60 s</td>
+</tr>
+<tr>
+<td>千分表原点</td>
+<td style="text-align: right;">20 μm</td>
+<td>教学指定原点</td>
+</tr>
+<tr>
+<td>温度恒偏移</td>
+<td style="text-align: right;">0℃</td>
+<td>教学传感器偏移，开放±2℃</td>
+</tr>
+<tr>
+<td>千分表增益</td>
+<td style="text-align: right;">1</td>
+<td>教学传感器增益，开放0.95–1.05</td>
+</tr>
+</tbody>
+</table>
+<p>长度开放100–300mm，系数5–30×10⁻⁶ K⁻¹。材料在20–110℃假定均温自由线膨胀，不计算支架膨胀、测头载荷和空间热梯度。升温过程中操作记录保存真实模型温度及用户温度/表读数。</p>
+<h2 id="原资料与验证">原资料与验证</h2>
+<p>八组原报告值与配套讲义B示例逐项一致，保留示例身份。回归和四组逐差均从原字符记录复算；没有将其计为新增独立测量。原有效长度与仪器系统误差缺失，残差传播分量不代表完整不确定度。</p>
+<p>Python用DOP853独立积分升温ODE，在0、0.5、1、3、5τ比较温度；再积分沿杆长的热应变求伸长，检查偏移和增益条件的系数回归。Node检查初始、渐近、ODE差分、长度缩放、零点抵消、增益偏差和混合场景拒绝。结果见 <code>docs/simulation/thermal-expansion-reference.json</code>。</p>
+<h2 id="全文核读">全文核读</h2>
+<p>唐军杰、杨翼、肖鸿宇、缪俊茜、赵昆、王爱军、吴冲：《光杠杆法测定金属的线胀系数》，现代科学仪器2012(6)：155–156。尚未确认DOI。全文两页已按PDF渲染逐页核读；PDF字体映射使自动提取文本乱码，公式及作者以渲染原页核对。</p>
+<p>p155§1.1式1–2为小温区常系数线膨胀关系；式3–4将光杠杆读数换算伸长，p156图1给几何关系，§2使用N–T最小二乘斜率。该文采用水浴加热铜丝、光杠杆放大，原报告当前采用数字位移/千分表；本页只复用均温线膨胀和温度斜率关系，不把光杠杆H/(2D)系数移到千分表增益G。</p>
+<p>论文约29.6–70.3℃的铜丝数据及17.1×10⁻⁶K⁻¹转引参考不替换本项目150mm杆和讲义示例，也不证明本软件30–110℃全部材料恒α。当前α为指定教学常量。论文不含一阶升温动力学；本页τ是独立均温一阶状态模型，其公式适用条件与DOP853检验单独列明，未据该论文声称具体仪器已辨识τ。</p>
+<h2 id="一阶升温公共依据">一阶升温公共依据</h2>
+<p>蔡晨等，大学物理2016，35(5)：53–56，DOI：<a href="https://doi.org/10.16854/j.cnki.1000-0712.2016.0080">10.16854/j.cnki.1000-0712.2016.0080</a>，p53式4–5和p54式7–8给牛顿冷却微分式及精确指数解。取集中热容$C_{eff}$、线性换热H和恒温热浴$T_b$，独立导出$C_{eff}\dot T=H(T_b-T)$、$\tau=C_{eff}/H$。该假设要求内部均温、常物性和恒浴温；本页τ=15s为教学输入，不采用论文量热器K。热膨胀论文提供水浴均温场景，两者共同界定本页状态模型，未声称真实金属杆的集总假设经Biot数实测确认。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

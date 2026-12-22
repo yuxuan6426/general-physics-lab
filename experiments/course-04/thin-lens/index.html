@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>薄透镜焦距的测定 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/thin-lens/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/thin-lens/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/thin-lens/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/thin-lens/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/thin-lens/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/thin-lens-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="薄透镜焦距的测定">薄透镜焦距的测定</h1>
+<p><strong>用四种成像方法测焦距，再把物像关系画成会变化的光路。</strong></p>
+<p>自准直、物距像距和二次成像三种方法测凸透镜，辅助成像法测凹透镜。通过逐次复算与近轴光线探索，把焦距数值、像的位置、放大率和实像条件连接起来。</p>
+<p><a href="/general-physics-lab/experiments/course-04/thin-lens/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/thin-lens/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThinLensLab/Notebooks/ThinLensLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="四种测量方法与近轴成像模型的关系；凸凹透镜分别计算" src="/general-physics-lab/experiments/course-04/thin-lens/assets/readme-overview.svg"/></p>
+<p>图 1　四种测量方法与近轴成像模型的关系；凸凹透镜分别计算</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/thin-lens/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/thin-lens/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与操作模型控件</td>
+<td><a href="/general-physics-lab/experiments/course-04/thin-lens/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThinLensLab/Notebooks/ThinLensLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThinLensLab/dist/ThinLensLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/09_%E5%AE%9E%E9%AA%8C%E4%B9%9D_%E8%96%84%E9%80%8F%E9%95%9C%E7%84%A6%E8%B7%9D%E7%9A%84%E6%B5%8B%E5%AE%9A_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>四种方法各记录 <strong>5 次长度测量</strong>。物距像距法取实物距 $u&gt;0$、实像距 $v&gt;0$；凹透镜辅助成像采用虚物距 $u=-a$、实像距 $v=b$。</p>
+<p>核心计算关系为</p>
+<p>$$
+f=\frac{uv}{u+v},\qquad f_{\mathrm{Bessel}}=\frac{D^2-d^2}{4D},\qquad f_{\mathrm{concave}}=-\frac{ab}{b-a}.
+$$</p>
+<p>自准直法的物与返回像重合时，物至透镜距离即焦距。二次成像法以物屏距离 $D$ 和两清晰像透镜位置差 $d$ 计算，两个不同实成像位置满足 $D&gt;4f$。</p>
+<p>表 1　四种测量方法的焦距均值</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自准直法焦距均值</td>
+<td style="text-align: right;">$10.020000\ \mathrm{cm}$</td>
+</tr>
+<tr>
+<td>物距像距法焦距均值</td>
+<td style="text-align: right;">$10.008428\ \mathrm{cm}$</td>
+</tr>
+<tr>
+<td>二次成像法焦距均值</td>
+<td style="text-align: right;">$9.9952271\ \mathrm{cm}$</td>
+</tr>
+<tr>
+<td>辅助成像法（凹透镜）焦距均值</td>
+<td style="text-align: right;">$-16.423821\ \mathrm{cm}$</td>
+</tr>
+</tbody>
+</table>
+<p>各方法的 A 类分量分别由五次焦距求得。不同方法共用透镜和标尺，方法间一致性与重复性是两个层次的问题。</p>
+<h2 id="分别观察凸透镜与凹透镜的五次结果">分别观察凸透镜与凹透镜的五次结果</h2>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/assets/readme-conjugates-repeat.png"><img alt="物距像距法逐次凸透镜焦距；不同物像距离代入同一近轴公式" src="/general-physics-lab/experiments/course-04/thin-lens/assets/readme-conjugates-repeat.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/assets/readme-concave-repeat.png"><img alt="辅助成像法逐次凹透镜焦距；虚物距约定使焦距为负" src="/general-physics-lab/experiments/course-04/thin-lens/assets/readme-concave-repeat.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 2</strong><br/>物距像距法逐次凸透镜焦距；不同物像距离代入同一近轴公式</td>
+<td align="center" valign="top"><strong>图 3</strong><br/>辅助成像法逐次凹透镜焦距；虚物距约定使焦距为负</td>
+</tr>
+</table>
+<p>四种方法的均值表用于比较方法间差别，两幅图则保留逐次变化。凹透镜关系中 $b-a$ 位于分母，中间像及新像位置判读会通过这个差值放大。</p>
+<h2 id="物距放大率与二次成像分支">物距、放大率与二次成像分支</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改变物距比例 $u/f$</td>
+<td>从 1.2 至 4，查看三条近轴光线、像距与倒立放大率</td>
+</tr>
+<tr>
+<td>改变物屏距离 $D/f$</td>
+<td>从 4 至 8，观察两透镜位置分支及 $D=4f$ 的重合点</td>
+</tr>
+<tr>
+<td>对照四种方法均值</td>
+<td>以原始长度逐次求焦距，再检查重复性分量</td>
+</tr>
+</tbody>
+</table>
+<p>交互图固定物距像距法的焦距均值，采用薄透镜、空气和近轴假设；光线高度以任意单位示意，长度轴使用实验焦距尺度。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThinLensLab/Notebooks/ThinLensLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/thin-lens/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/ThinLensLab/dist/ThinLensLab-0.1.0.paclet"];
+Needs["ThinLensLab`"];
+ThinLensLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/data/autocollimation.csv">autocollimation.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/data/bessel.csv">bessel.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/data/concave.csv">concave.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/data/conjugates.csv">conjugates.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/thin_lens.py">thin_lens.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThinLensLab/Kernel/ThinLensLab.wl">ThinLensLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

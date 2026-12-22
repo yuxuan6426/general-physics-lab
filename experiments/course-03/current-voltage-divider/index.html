@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>制流分压电路 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/current-voltage-divider/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/current-voltage-divider/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/current-voltage-divider/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/current-voltage-divider/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/current-voltage-divider/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/current-voltage-divider-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="制流分压电路">制流分压电路</h1>
+<p><strong>同一只滑动变阻器，两种接法，两种调节曲线。</strong></p>
+<p>分别连接制流与分压电路，改变滑块位置并记录负载响应。用负载比与滑块比消去绝对标度，从观测曲线走向调节范围、线性度和负载效应。</p>
+<p><a href="/general-physics-lab/experiments/course-03/current-voltage-divider/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/current-voltage-divider/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DividerCircuitsLab/Notebooks/DividerCircuitsLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="制流分压电路：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/current-voltage-divider/assets/readme-overview.svg"/></p>
+<p>图 1　记录滑块负载比例 → 比较两种调节曲线 → 扫描归一化模型</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/current-voltage-divider/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/current-voltage-divider/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/current-voltage-divider/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DividerCircuitsLab/Notebooks/DividerCircuitsLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DividerCircuitsLab/dist/DividerCircuitsLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/2%E5%88%B6%E6%B5%81%E5%88%86%E5%8E%8B%E7%94%B5%E8%B7%AF/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E5%88%B6%E6%B5%81%E5%88%86%E5%8E%8B%E7%94%B5.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>记录包含 $K=0.1,0.5,1$ 三种负载比，每种接法各有十个滑块位置。定义 $K=R_Z/R_0$、$X=R_{AC}/R_0$；电流和电压沿用源表的记录标度。</p>
+<p>模型采用理想恒压电源、均匀变阻器和电阻负载。固定 $K$ 后，用一个幅度参数比较曲线形状；归一化扫描则直接呈现两种接法的调节特性。</p>
+<p>$$
+\frac{I}{I_{\max}}=\frac{K}{K+X},\qquad \frac{U_{AC}}{E}=\frac{KX}{K+X(1-X)}.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>制流 K=0.1：均方根残差</td>
+<td style="text-align: right;">$1.637172$</td>
+<td>原记录电流单位</td>
+</tr>
+<tr>
+<td>制流 K=1：均方根残差</td>
+<td style="text-align: right;">$0.118407$</td>
+<td>原记录电流单位</td>
+</tr>
+<tr>
+<td>理想分压 K=1、X=0.5：U/E</td>
+<td style="text-align: right;">$0.4$</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>较小 $K$ 的制流曲线在低位置段更陡；较大 $K$ 的分压曲线更接近线性。均方根残差描述读数与固定形状模型的差距，归一化中点值描述理想电路。</p>
+<h2 id="从观测形状看负载效应">从观测形状看负载效应</h2>
+<p><img alt="K=0.1 的制流电流观测，标度沿用源记录" src="/general-physics-lab/experiments/course-03/current-voltage-divider/assets/readme-current_K0p1.png"/></p>
+<p>图 2　K=0.1 的制流电流观测，标度沿用源记录</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/assets/readme-voltage_K0p1.svg"><img alt="K=0.1 的分压电压观测，标度沿用源记录" src="/general-physics-lab/experiments/course-03/current-voltage-divider/assets/readme-voltage_K0p1.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/assets/readme-model_voltage_K10p0.svg"><img alt="K=10 时的理想分压归一化模型" src="/general-physics-lab/experiments/course-03/current-voltage-divider/assets/readme-model_voltage_K10p0.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>K=0.1 的分压电压观测，标度沿用源记录</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>K=10 时的理想分压归一化模型</td>
+</tr>
+</table>
+<p>前两幅采用同一负载比，分别显示电流下降和分压电压上升。第三幅选择轻负载模型，以滑块位置与归一化电压的接近程度理解线性调节。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切换负载比 K</td>
+<td>在 $0.1,0.5,1,2,10$ 间选择</td>
+<td>同步比较归一化电流与电压；2 和 10 对应模型探索</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/current-voltage-divider/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DividerCircuitsLab/Notebooks/DividerCircuitsLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先查看三种负载比的原记录表，确认滑块位置均从 0.1 开始。</li>
+<li>将模型滑块由 K=0.1 移至 K=10，比较两张归一化曲线的调节范围与形状。</li>
+<li>运行幅度估计与残差单元，查找偏离集中的滑块区间。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/current-voltage-divider/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/DividerCircuitsLab/dist/DividerCircuitsLab-0.1.0.paclet"];
+Needs["DividerCircuitsLab`"];
+DividerCircuitsLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/data/observations.csv">observations.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/current_voltage_divider.py">current_voltage_divider.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DividerCircuitsLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

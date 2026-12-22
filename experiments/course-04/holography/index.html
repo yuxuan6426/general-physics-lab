@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>全息照相 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/holography/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/holography/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/holography/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/holography/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/holography/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/holography-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="全息照相">全息照相</h1>
+<p><strong>把光的相位写进干涉条纹，再由再现像读出尺寸关系。</strong></p>
+<p>物光与参考光在干板上叠加记录，再用照明光再现物体轮廓。光强比、双束夹角和曝光量决定记录条纹的条件，物像宽度给出再现放大率。</p>
+<p><a href="/general-physics-lab/experiments/course-04/holography/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/holography/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HolographyLab/Notebooks/HolographyLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="全息记录与再现：光强条件、理论条纹尺度和物像尺寸" src="/general-physics-lab/experiments/course-04/holography/assets/readme-overview.svg"/></p>
+<p>图 1　全息记录与再现：光强条件、理论条纹尺度和物像尺寸</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/holography/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/holography/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与操作模型控件</td>
+<td><a href="/general-physics-lab/experiments/course-04/holography/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HolographyLab/Notebooks/HolographyLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HolographyLab/dist/HolographyLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/14_%E5%AE%9E%E9%AA%8C%E5%8D%81%E5%9B%9B_%E5%85%A8%E6%81%AF%E7%85%A7%E7%9B%B8_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>记录包括 <strong>3 组物光、参考光及光路条件</strong>，以及 <strong>3 组物像宽度</strong>。波长取 $632.8\ \mathrm{nm}$、记录夹角约 $30^\circ$，曝光时间每组 $5.0\ \mathrm s$。</p>
+<p>核心计算关系为</p>
+<p>$$
+K=\frac{I_r}{I_o},\qquad V=\frac{2\sqrt K}{1+K},\qquad \Lambda=\frac{\lambda}{2\sin(\theta/2)}.
+$$</p>
+<p>可见度关系采用完全相干、同偏振、两束平面波模型。条纹间距由波长和夹角计算；再现放大率则来自实际物像宽度之比。</p>
+<p>表 1　全息记录条件与再现放大率</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考光与物光光强比均值</td>
+<td style="text-align: right;">$1.8208727$</td>
+</tr>
+<tr>
+<td>理想平面波干涉条纹间距</td>
+<td style="text-align: right;">$1.2224757\ \mu\mathrm m$</td>
+</tr>
+<tr>
+<td>再现横向放大率均值</td>
+<td style="text-align: right;">$1.0083333$</td>
+</tr>
+<tr>
+<td>两束平均光强的曝光量均值</td>
+<td style="text-align: right;">$5.500000\ \mathrm{mJ}/\mathrm{cm}^2$</td>
+</tr>
+</tbody>
+</table>
+<p>放大率与光强比的 A 类分量分别来自三次重复记录。理论可见度由光强比计算，曝光量由两束总平均光强与时间相乘得到。</p>
+<h2 id="分别查看光强比与再现像尺寸">分别查看光强比与再现像尺寸</h2>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/assets/readme-hologram-ratio.png"><img alt="三组记录光强计算的参考光与物光之比" src="/general-physics-lab/experiments/course-04/holography/assets/readme-hologram-ratio.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/assets/readme-hologram-magnification.png"><img alt="三组记录物像宽度计算的再现横向放大率" src="/general-physics-lab/experiments/course-04/holography/assets/readme-hologram-magnification.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 2</strong><br/>三组记录光强计算的参考光与物光之比</td>
+<td align="center" valign="top"><strong>图 3</strong><br/>三组记录物像宽度计算的再现横向放大率</td>
+</tr>
+</table>
+<p>光强比均值约 1.82，再现横向放大率约 1.008。前者连接理想条纹调制度，后者描述本组物像尺寸关系；记录与再现的两类结果各有对应输入。</p>
+<h2 id="光强平衡与双束夹角">光强平衡与双束夹角</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调节光强比比例</td>
+<td>从记录均值的 0.25 倍至 2 倍，观察理论调制度</td>
+</tr>
+<tr>
+<td>调节双束夹角</td>
+<td>从 $10^\circ$ 至 $60^\circ$，观察条纹间距与空间分辨要求</td>
+</tr>
+<tr>
+<td>比较再现放大率</td>
+<td>复算三组物像尺寸，查看均值及重复性分量</td>
+</tr>
+</tbody>
+</table>
+<p>两种交互采用理想相干平面波模型，干板横向范围为 $0$ 至 $6\ \mu\mathrm m$。实际记录质量还随曝光振动、相位稳定性和干板响应变化。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HolographyLab/Notebooks/HolographyLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/holography/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/HolographyLab/dist/HolographyLab-0.1.0.paclet"];
+Needs["HolographyLab`"];
+HolographyLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/data/observations-01.csv">observations-01.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/data/observations-02.csv">observations-02.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/holography.py">holography.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HolographyLab/Kernel/HolographyLab.wl">HolographyLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

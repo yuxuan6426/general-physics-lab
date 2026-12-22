@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>Agent 复现与维护指南 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/agent-reproduction.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="agent-复现与维护指南">Agent 复现与维护指南</h1>
+<p>本仓库按“规范输入 → 独立双端计算 → 报告与 Notebook → 执行及呈现核验”维护 45 个普通物理实验。接手时先确定实验标识，再选择阅读、复算或修改路径。</p>
+<h2 id="先定位实验和证据">先定位实验和证据</h2>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/registry.json"><code>experiments/registry.json</code></a> 是实验标识、课程、Python 模块、Paclet、主 DOCX 与成稿路径的索引。以 <code>course-03/rlc-resonance</code> 为例：</p>
+<table>
+<thead>
+<tr>
+<th>需要了解什么</th>
+<th>读取位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验问题、关键结果与各格式入口</td>
+<td>实验的 <code>README.md</code></td>
+</tr>
+<tr>
+<td>原理、记录、计算与结论</td>
+<td><code>report/report.md</code>、源报告 PDF</td>
+</tr>
+<tr>
+<td>输入读数、单位与参数</td>
+<td><code>data/*.csv</code>、<code>experiment.json</code></td>
+</tr>
+<tr>
+<td>资料来源、单位转换与更正</td>
+<td><code>data/provenance.json</code></td>
+</tr>
+<tr>
+<td>报告章节、比较指标、Notebook 展开块</td>
+<td><code>authoring.json</code></td>
+</tr>
+<tr>
+<td>Python 计算</td>
+<td><code>src/physicslab/experiments/&lt;module&gt;.py</code></td>
+</tr>
+<tr>
+<td>Wolfram 独立计算</td>
+<td><code>notebook/paclets/&lt;Paclet&gt;/Kernel/analysis.wl</code></td>
+</tr>
+<tr>
+<td>计算输出与双端数值对照</td>
+<td><code>results/python.json</code>、<code>wolfram.json</code>、<code>verification.json</code></td>
+</tr>
+<tr>
+<td>执行、视觉、控件与包核验</td>
+<td>本实验 <code>results/</code> 中相应的 <code>*-review.json</code>、<code>*-validation.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>源 DOCX 位于本地 <code>archive/</code>，按登记表中的 <code>source_docx</code> 定位；仓库中的 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/pdf/verification.json"><code>pdf/verification.json</code></a> 记录源 PDF 的实验归属、页数与哈希。公开运行的计算输入随实验提供，资料对照使用 PDF。</p>
+<h2 id="新环境与已有输出">新环境与已有输出</h2>
+<p>以下命令在仓库根目录的 Windows PowerShell 中执行。Python 要求 3.11 及以上，成稿字体使用 SimSun 与 Times New Roman；Wolfram 完整构建需要内核、WolframScript 和可用前端。现有安装包声明 Wolfram 14.0+，已保存的本地完整运行记录使用 15.0.1。</p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]" jupyterlab
+$env:PYTHONUTF8 = "1"
+$env:WOLFRAMSCRIPT = "C:/Program Files/Wolfram Research/WolframScript/wolframscript.exe"
+$env:PHYSICSLAB_BUILD_ROOT = "D:/physicslab-build"
+</code></pre>
+<p><code>PHYSICSLAB_BUILD_ROOT</code> 指向较短的暂存路径，适合 Windows 的 Wolfram 文件接口。macOS/Linux 使用 <code>.venv/bin/python</code>，并按本机安装设置环境变量。核对成稿环境可查阅<a href="https://github.com/yuxuan6426/general-physics-lab/blob/99e3f1a38bef292c2256cd171bb5d6f9d8adaf93/requirements-windows.lock.txt">原始依赖快照</a>。日常复算和文档核验使用 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/requirements-windows.lock.txt">Windows Python 3.14 依赖清单</a>，包含 PyYAML；当前运行与测试依赖以 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/pyproject.toml"><code>pyproject.toml</code></a> 为准，<code>.[test]</code> 同时安装 pytest 与文档校验所用的 PyYAML。阅读与启动方式见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。</p>
+<p>Notebook 中的保存输出用于直接阅读。检查某本 Jupyter 在当前环境能否从新内核运行：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe scripts/execute_notebooks.py --experiment course-03/rlc-resonance
+.\.venv\Scripts\python.exe scripts/execute_notebooks.py --all
+</code></pre>
+<p>结果写到 <code>.build/notebook-checks/&lt;运行编号&gt;/&lt;实验标识&gt;/analysis.ipynb</code>，汇总在同次运行的 <code>execution.json</code>。该命令执行现有单元、保留正式文件，<code>--all</code> 覆盖全部 45 项。修改输入后，采用下节的完整构建同步报告文字中的数值、数表与图表。</p>
+<h2 id="修改一项实验">修改一项实验</h2>
+<ol>
+<li>从主报告、来源记录与规范输入确认数据粒度、单位、测量批次及模型条件。原始读数和派生量分别维护；讲义示例、源作者补齐值、已报中间量按其来源身份参与分析。</li>
+<li>修改相应 Python 模块与独立 Wolfram 计算，更新适用的解析算例、物理极限或参考检查。报告文字修改写入 <code>report/report.template.md</code>；计算值使用 <code>metrics.*</code>、<code>tables.*</code> 或 <code>replacements.*</code> 占位符。</li>
+<li>在 <code>authoring.json</code> 维护本实验 DOCX 的章节顺序、<code>comparison</code> 指标及按指标设置的 <code>tolerances</code>。Notebook 的讲解、两端调用与题注写入相应 <code>expansions</code>，章节名称应与报告匹配。</li>
+<li>执行完整构建，再审阅计算、图形、控件和结论，更新与新产物哈希对应的审核记录。</li>
+</ol>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe scripts/pipeline.py all --experiment course-03/rlc-resonance
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe scripts/check_delivery.py --experiment course-03/rlc-resonance
+</code></pre>
+<p>构建从隔离快照执行 Python、新 Jupyter 内核、Wolfram 独立计算、测试、打包和独立安装验证，生成真实输出，再复制到该实验及 Paclet 目录。构建中的源文件变化会使该轮输出保留在暂存区，随后以新快照重试。</p>
+<p>构建状态与日志位于 <code>.build/&lt;实验标识&gt;/&lt;运行编号&gt;/</code>、<code>.build/progress.json</code> 和 <code>.build/batch-summary.json</code>；实际暂存项目位于 <code>PHYSICSLAB_BUILD_ROOT/&lt;实验哈希&gt;/&lt;运行编号&gt;/</code>。<code>wolfram-build.log</code> 与 <code>wolfram-verify.log</code> 分别记录计算/打包和独立安装/新内核/前端检查。</p>
+<h2 id="全量构建与单摆入口">全量构建与单摆入口</h2>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe scripts/batch.py --list
+.\.venv\Scripts\python.exe scripts/pipeline.py all --all
+.\.venv\Scripts\python.exe scripts/check_delivery.py --all
+</code></pre>
+<p>批量构建选择单摆以外的 <strong>44 项</strong>，按实验依次执行，某项失败后继续其他实验并汇总失败项。恢复工作时选择受影响实验重新运行完整链；现有 CLI 的恢复粒度是实验。</p>
+<p>单摆使用独立的既有构建源与结果结构：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe scripts/pipeline.py all
+.\.venv\Scripts\python.exe scripts/pipeline.py compare
+.\.venv\Scripts\python.exe scripts/check_delivery.py --experiment course-01/pendulum
+</code></pre>
+<p>无选择参数的 <code>pipeline.py</code> 命令作用于单摆；其细分阶段为 <code>prepare</code>、<code>python</code>、<code>wolfram</code>、<code>report</code>、<code>notebook</code>、<code>compare</code>。其他实验由 <code>all --experiment &lt;id&gt;</code> 构建，比较实现在 <code>scripts/batch.py</code> 的 <code>compare(p,w,a)</code> 中。<code>python-only</code> 也是单摆入口。</p>
+<table>
+<thead>
+<tr>
+<th>Wolfram 接口</th>
+<th>单摆</th>
+<th>其余 44 项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算</td>
+<td><code>PendulumLab`PLAnalyze[]</code></td>
+<td><code>&lt;Paclet&gt;`Analyze[]</code></td>
+</tr>
+<tr>
+<td>Notebook 路径</td>
+<td><code>PendulumLab`PLNotebookPath[]</code></td>
+<td><code>&lt;Paclet&gt;`LabNotebookPath[]</code></td>
+</tr>
+<tr>
+<td>打开 Notebook</td>
+<td><code>PendulumLab`PLOpenNotebook[]</code></td>
+<td><code>&lt;Paclet&gt;`OpenNotebook[]</code></td>
+</tr>
+<tr>
+<td>Notebook 文件名</td>
+<td><code>Pendulum.nb</code></td>
+<td><code>&lt;Paclet&gt;.nb</code></td>
+</tr>
+<tr>
+<td>主要编辑源</td>
+<td><code>Kernel/PendulumLab.wl</code>、<code>Support/build.wls</code>、<code>scripts/build_notebook.py</code></td>
+<td><code>Kernel/analysis.wl</code>、报告模板、<code>authoring.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>其他包还提供 <code>ExecuteBlock[index]</code>、<code>ResultsFigure[key]</code>、<code>ResultsTable[tableAssociation]</code> 和适用的 <code>Explore[key]</code>；实际探索键从本实验展开块读取。</p>
+<p>从新克隆直接安装 <code>dist/*.paclet</code> 即可使用自带代码、数据与 Notebook。源目录的 <code>data/</code>、<code>exports/</code> 是构建生成资源；完整流水线负责复制规范输入、校验哈希并生成它们。源包直接执行 <code>Support/build.wls</code> 时需要这些资源已存在。</p>
+<h2 id="数值哈希与呈现核验">数值、哈希与呈现核验</h2>
+<p><code>check_delivery.py</code> 是只读检查，默认单摆，<code>--all</code> 覆盖 45 项。它检查章节一致、Jupyter 执行计数与错误、必要产物、链接、报告模板同步、当前输入/代码哈希、双端指标和数表，以及审核记录是否对应当前 Notebook、HTML 和模型源。该命令读取正式成稿及已有记录；本机新内核执行另用 <code>execute_notebooks.py</code>，完整双端重算使用 <code>pipeline.py all</code>。</p>
+<p>新实验的指标容差在 <code>authoring.json/tolerances</code> 中声明；默认相对容差为 <code>1e-8</code>，绝对容差随指标尺度设置。两端数表中的数值单元另用 <code>rtol=1e-7</code>、<code>atol=1e-9</code> 比较。先排查单位、量纲、输入身份与数值实现，再依据物理和数值方法确定容差。</p>
+<p>其余 44 项的 <code>input_hashes</code> 包含 <code>experiment.json</code> 和 <code>data/</code> 顶层文件；Python 的 <code>code_hashes</code> 包含实验模块与公共层，Wolfram 记录 <code>Kernel/analysis.wl</code>。单摆采用自己的输入清单与单数 <code>code_hash</code> 字段。计算结果中的哈希按原文件字节核验；机器检索目录的 <code>hash_basis</code> 另声明文本 LF 规范化或原字节规则，见<a href="/general-physics-lab/docs/agent-catalog.html">目录接口</a>。共享计算或呈现模块变化时，复核全部依赖实验。<code>.gitattributes</code> 保留参与字节哈希的文件换行形式。</p>
+<p>视觉核验分别查看 Markdown/Jupyter 的 LaTeX、HTML 的 MathJax 与实际 Wolfram 前端。检查中文宋体、西文数字 Times New Roman、公式上下标、单位、图例与图线分离、图题在下、表题在上、图组对齐和 Wolfram 居中。每个实际控件检查默认状态及至少一个参数变化；静态实验复核计算与图表。</p>
+<p>README 插图由 <code>assets/readme-plan.json</code> 从保存的计算序列选图，题注在 README 中维护：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe scripts/build_readme_assets.py --experiment course-03/rlc-resonance
+</code></pre>
+<p>输出为 <code>assets/readme-*.svg</code> 与 <code>.png</code>，导出检查记录在 <code>.build/readme-assets/render-checks.json</code>。已有 README 作为实验入口文稿维护；计算重建后，按新结果更新关键数值、选图和阅读说明。重绘后查看实际图片与 GitHub 页面，结合缺字、裁切和图例位置检查。</p>
+<p>Wolfram 参数响应可在串行内核中调用：</p>
+<pre><code class="language-wolfram">Get["D:/general-physics-lab/scripts/audit_wolfram_interactions.wl"];
+InteractionResponseAudit`AuditProject[
+  "D:/general-physics-lab", {"course-03/rlc-resonance"},
+  "D:/general-physics-lab/.build/rlc-interaction-audit.json"
+]
+</code></pre>
+<p>该工具求值实际 <code>Manipulate</code> 模型体的默认值与合法非默认参数，记录计算及几何响应。前端显示与鼠标操作另外检查。完整安装验证记录和包资源校验见本实验 <code>results/</code>，已保存汇总见<a href="/general-physics-lab/docs/delivery-summary.html">验收汇总</a>与 <a href="/general-physics-lab/docs/validation-summary.json"><code>validation-summary.json</code></a>。</p>
+<h2 id="排障顺序">排障顺序</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stale input</code> 或代码哈希变化</td>
+<td>确认来源修改，按实验重建上下游产物；保留现有审核记录用于对照，随后审核新哈希</td>
+</tr>
+<tr>
+<td>构建成功后呈现审核仍待更新</td>
+<td>读取 <code>presentation-validation.json</code>，实际查看新 HTML/Notebook，重跑控件并登记对应产物哈希</td>
+</tr>
+<tr>
+<td>Notebook 新内核找不到模块</td>
+<td>在仓库根目录安装包，使用虚拟环境解释器；单元从头运行</td>
+</tr>
+<tr>
+<td>中文缺字或图例符号异常</td>
+<td>确认字体实际可用，查看 PNG/SVG 与前端；根据混排路径检查文本字体和数学字体</td>
+</tr>
+<tr>
+<td>HTML 原始公式或空白</td>
+<td>检查 MathJax 加载与公式语法，用 VS Code/Jupyter 交叉查看标准 LaTeX</td>
+</tr>
+<tr>
+<td>Wolfram 包或数据缺失</td>
+<td>安装对应 <code>.paclet</code>；修改源包时先运行完整流水线生成数据资源</td>
+</tr>
+<tr>
+<td>Windows 包复制或资源访问异常</td>
+<td>设置较短的 <code>PHYSICSLAB_BUILD_ROOT</code>，查看实际暂存路径与包内文件</td>
+</tr>
+<tr>
+<td><code>Author sources changed during execution</code></td>
+<td>待本实验源修改完成后重跑，使用新快照</td>
+</tr>
+<tr>
+<td>实验 <code>build.lock</code> 或全局 <code>wolfram.lock</code> 已存在</td>
+<td>核对锁内 PID 与实际运行进程；进程结束后再清理遗留锁并重试</td>
+</tr>
+</tbody>
+</table>
+<p>Wolfram 构建与安装共享本机资源，流水线使用独占锁。<code>scripts/batch.py --skip-frontend --experiment &lt;id&gt;</code> 可用于计算排查；完整验收仍执行前端显示检查。GitHub 工作流在字体齐全时执行 Jupyter，并单独记录运行环境的 Wolfram 状态，见 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/.github/workflows/python.yml">Python workflow</a>。</p>
+<p><a href="/general-physics-lab/docs/development.html">开发规则</a> · <a href="/general-physics-lab/docs/data-and-methods.html">数据与方法</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a> · <a href="/general-physics-lab/index.html">返回项目首页</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

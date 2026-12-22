@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>万用电表：模型、参数与验证 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/multimeter-model-evidence.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="万用电表模型参数与验证">万用电表：模型、参数与验证</h1>
+<h2 id="模型依据">模型依据</h2>
+<p>直流电压输入阻抗与源内阻分压。数字表量程分2000计数；指针表用20kΩ/V灵敏度。串联欧姆电路基准内阻$R_b=1500k$、基准满偏电流$I_g=1.5/R_b$，实际内阻$zR_b$，$I/I_g=(E_b/1.5)/(z+R_x/R_b)$。</p>
+<h2 id="参数来源与适用范围">参数来源与适用范围</h2>
+<p>所有表型内阻、计数与灵敏度均为独立理想教学值。基准欧姆刻度按Rb制作；更换电池并短接调零使z=Eb/1.5，零点恢复但实际中点随z改变，页面保留这一影响，不将更新电池后的基准刻度称为精确标定。</p>
+<p>原报告CSV逐表保留在本页观测入口，来源路径和哈希沿原实验数据登记。模型教学值与原观测分别保存，不把原记录缺失值补成实测事实。</p>
+<h2 id="独立验证">独立验证</h2>
+<p>81组独立电压节点和欧姆回路矩阵检查加载、读数与刻度；另测短接、等内阻中点、量程溢出和电池影响。</p>
+<p>检查结果和模型哈希见 <a href="/general-physics-lab/docs/simulation/multimeter-reference.json">独立参考记录</a>。Node另检查解析算例、参数边界和所声明极限。</p>
+<h2 id="文献依据与范围">文献依据与范围</h2>
+<p>杨铁柱、周帅、潘峰：《基于LabVIEW的电表的改装与校准仿真实验系统开发》，大学物理实验，2021，34(5)：98–102。 <a href="https://doi.org/10.14139/j.cnki.cn22-1228.2021.05.023">DOI</a>。全文已逐页核读，并查看关键公式的原页渲染。</p>
+<p>p.99图5及p.100式(9)包含有限输入电阻$R_v$对供电支路的加载。移除改装表支路（令$R_g+R_s\to\infty$）后得到</p>
+<p>$$U_{\mathrm{read}}=E\frac{R_v}{R_1+r+R_v},$$</p>
+<p>与本项目电压档关系相同，其中$R_1+r$映射为源内阻$R_{\mathrm{source}}$、$R_v$映射为本页所选表型输入电阻。论文11 MΩ是作者的另一套仿真设定；项目10 MΩ、2000计数及20 kΩ/V均维持独立教学身份。</p>
+<p>该文没有给出万用表的串联欧姆档、短接调零、电池更换后的刻度变化或项目表型规格。欧姆档目前依据原报告电路和明确的串联欧姆推导，并由81组独立节点/回路参考核验。本条杨等文献覆盖电压档有限内阻加载；欧姆操作的专项依据与独立教学回路推导见下节。</p>
+<p>全文哈希、用途和定位见<a href="/general-physics-lab/docs/multimeter-references.json">参考文献JSON</a>、<a href="/general-physics-lab/docs/multimeter-references.bib">BibTeX</a>。</p>
+<h2 id="仪器操作依据与教学回路映射">仪器操作依据与教学回路映射</h2>
+<p>安福全：《MF47型万用表的原理及使用》，职业，2015(30)：146。全文已在原页渲染上完整核读。</p>
+<p>安福全p.146第1节介绍磁电式测量机构与直流电压串联电阻支路，说明测阻使用内部电池；第2.2节支持测阻前短接调零、换欧姆档后重新调零、刻度读数乘倍率，以及尽量在刻度中段读数。文中指出所述表的内部1.5 V电池可影响调零。这些内容是本页操作流程与仪器类别的依据，不提供该台MF47的完整电路图或定量灵敏度规格。</p>
+<p>本页将欧姆档明确建模为<strong>简化串联教学回路</strong>。原报告给出$E_b=I(R_g+R+R_0+R_x)$，把内部支路合成$R_{\mathrm{int}}$后，由串联欧姆关系得到</p>
+<p>$$I=\frac{E_b}{R_{\mathrm{int}}+R_x}.$$</p>
+<p>杨等2021 p.100式(6)提供独立串联支路关系；安文不含这个数学式，不能把上述推导标作原文公式。令教学基准$E_0=1.5\ \mathrm V$、$R_b=1500k\ \Omega$、$I_g=E_0/R_b$，以及$R_{\mathrm{int}}=zR_b$，则</p>
+<p>$$\frac I{I_g}=\frac{E_b/E_0}{z+R_x/R_b},\qquad R_{\mathrm{示}}=R_b\left(\frac{I_g}I-1\right).$$</p>
+<p>$k=1,10,100$是所选欧姆倍率；$R_b,I_g$是该教学等效在各档的归一化基准，不反推真实表头灵敏度或MF47分流网络。短接调满偏使$z=E_b/E_0$，而绘制的基准欧姆刻度仍使用$R_b$。电池变化和调零后，等效中值电阻可以变化，因此原基准刻度会出现偏差；图中该效应是单回路条件下的计算结果，未声称复现MF47全部实际调零支路。</p>
+<p>直流电压加载仍采用杨等p.99图5、p.100式(9)的有限输入电阻拓扑，去除另一并联被测支路，得$U=E_sR_V/(R_s+R_V)$。指针教学输入阻抗定义为$R_V=S_VU_{\mathrm{FS}}$，$S_V=20\ \mathrm{k}\Omega/\mathrm V$为独立灵敏度设定；安文没有此值。原报告仅记“MF47类”和未注明型号的DMM，本页2/20/200 V教学档与原指针量程250/10/2.5/1 V分别保留身份。</p>
+<p>数字通道是独立的<strong>理想量化读数模型</strong>：输入阻抗设为10 MΩ，分度$q=U_{\mathrm{range}}/2000$，在加载后的端电压上以$q$舍入。2000为教学分度定义，不指称某款1999最大显示仪表；当前量程阈值和边界显示按软件定义，不由该篇MF47文章提供。未增加真实DMM型号、量程准确度或完整ADC动态特性。</p>
+<p>81组独立回路参考核对加载、串联欧姆、倍率、电池及调零关系，Node另检验已声明边界。两篇核读全文、原报告给定的串联关系及上述独立推导支持当前已声明的简化理想教学场景；实际MF47厂商、子型号、内部支路参数和原DMM准确度不由这一教学场景反推。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

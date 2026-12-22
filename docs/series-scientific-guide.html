@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>虚拟实验的科学依据与复现 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/series-scientific-guide.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="虚拟实验的科学依据与复现">虚拟实验的科学依据与复现</h1>
+<p>这套虚拟实验把装置操作与可核查的物理关系连接起来：改变条件，取得读数，再用方程和独立计算解释结果。每个实验的科学入口包含模型、参数身份、适用范围和验证方法；<a href="/general-physics-lab/docs/series-scientific-manifest.json">机器清单</a>逐项连接45个实验、49份已核读参考资料及计算记录。</p>
+<h2 id="如何阅读一个实验">如何阅读一个实验</h2>
+<ol>
+<li>从实验的模型依据文档确认方程、初始条件、边界条件和符号约定，再按页码或公式号查阅引用。</li>
+<li>对照参数说明区分原报告观测、原作者采用常数、文献条件值、拟合校准量和独立教学输入。材料参数连同温度、波长、偏压或样品条件一起使用。</li>
+<li>在声明的软件域内操作。测量区间平均值、瞬时量、稳态量和有限时间结果各有明确含义；共享标定量与待测读数保持分组。</li>
+<li>查看独立参考记录中的算法、容差、实际误差和源文件哈希，然后执行相同验证。</li>
+</ol>
+<p>原始报告回答“这次测到了什么”，虚拟模型回答“在这些假设和参数下会发生什么”。观测、自动模型记录与操作读数分别保存，便于检验模型、测量方法与参数敏感性。</p>
+<h2 id="公共理论地图">公共理论地图</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align: right;">实验数</th>
+<th>共同理论与重点</th>
+<th>独立验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>力学与测量</td>
+<td style="text-align: right;">10</td>
+<td>守恒、线性响应、本征模态、几何放大、定标</td>
+<td>约束方程、ODE、质量积分、离散本征值与收敛</td>
+</tr>
+<tr>
+<td>声学与频率测量</td>
+<td style="text-align: right;">3</td>
+<td>波前、移动接收器、复相位与往返叠加</td>
+<td>轨迹交点、相位导数、独立多路径复和</td>
+</tr>
+<tr>
+<td>电路与仪表</td>
+<td style="text-align: right;">9</td>
+<td>Kirchhoff方程、复阻抗、加载、平衡与扩程</td>
+<td>独立节点矩阵、回路方程和能量积分</td>
+</tr>
+<tr>
+<td>电磁场</td>
+<td style="text-align: right;">3</td>
+<td>Laplace边值、Biot–Savart积分、换向奇偶性</td>
+<td>边界与通量、矢量线积分、四分量反演</td>
+</tr>
+<tr>
+<td>几何光学与测角</td>
+<td style="text-align: right;">6</td>
+<td>Snell定律、反射矢量、近轴矩阵、圆周读角</td>
+<td>向量光线、ABCD矩阵、成像求根与圆周差</td>
+</tr>
+<tr>
+<td>波动光学与计算成像</td>
+<td style="text-align: right;">8</td>
+<td>复振幅叠加、偏振投影、孔径积分与傅里叶传播</td>
+<td>独立复场、FFT、能量、网格和域收敛</td>
+</tr>
+<tr>
+<td>热学与流体</td>
+<td style="text-align: right;">5</td>
+<td>能量平衡、集中热容、热方程、低Re拖曳</td>
+<td>独立求根/ODE、Fourier级数与离散能量平衡</td>
+</tr>
+<tr>
+<td>光电器件</td>
+<td style="text-align: right;">1</td>
+<td>有条件器件响应、跨阻读出与工作点</td>
+<td>独立KCL、零点校正、功率与响应度换算</td>
+</tr>
+</tbody>
+</table>
+<p>公共理论可以复用，具体装置仍需逐项映射。相同方程下的符号、测量定义和参数条件也可能不同：串联损耗决定RLC相位约定，单程移动接收器关系区别于反射双程，光强始终由实际复振幅取模平方得到。</p>
+<h2 id="可复用的全文依据">可复用的全文依据</h2>
+<p>以下资料已在逐实验文献记录中核读和定位。每一处复用的页码、用途与适用边界见机器清单的 <code>references[].uses</code>。</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>当前复用方向</th>
+<th>采用位置与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宋羽飞等，2023，<a href="https://doi.org/10.14139/j.cnki.cn22-1228.2023.02.020">多普勒仪器改进</a></td>
+<td>多普勒验证、弹簧振子多普勒应用</td>
+<td>p91–92单程固定源/移动接收器关系；振子动力学另行推导</td>
+</tr>
+<tr>
+<td>蔡晨等，2016，<a href="https://doi.org/10.16854/j.cnki.1000-0712.2016.0080">电热法热功当量</a></td>
+<td>热功当量、线膨胀升温</td>
+<td>p53–54集中热容、Newton换热与指数响应；具体热容和时间常数分别登记</td>
+</tr>
+<tr>
+<td>杨铁柱等，2017，<a href="https://doi.org/10.16854/j.cnki.1000-0712.2017.06.010">单臂、双臂电桥</a></td>
+<td>单臂电桥、双臂电桥</td>
+<td>各自拓扑与平衡关系；连接电阻及主副比率按装置映射</td>
+</tr>
+<tr>
+<td>杨铁柱等，2021，<a href="https://doi.org/10.14139/j.cnki.cn22-1228.2021.05.023">电表改装与校准</a></td>
+<td>电表改装；制流、伏安、万用表的基础电路关系</td>
+<td>p99–100串并联及有限输入阻抗；各实验专项依据在逐项清单中定位</td>
+</tr>
+<tr>
+<td>徐崇，2009，<a href="https://doi.org/10.14139/j.cnki.cn22-1228.2009.01.005">掠入射折射率测量</a></td>
+<td>掠射法、分光计、棱镜顶角读角</td>
+<td>p10–12光路及双游标程序；液体直角棱镜与一般测角用途分别定位</td>
+</tr>
+<tr>
+<td>刘文晶等，2023，<a href="https://doi.org/10.14139/j.cnki.cn22-1228.2023.02.017">棱镜顶角反射法</a></td>
+<td>棱镜顶角、分光计</td>
+<td>p78–79反射装置与机械调节；反射方向按独立矢量几何计算</td>
+</tr>
+<tr>
+<td>时俊仙等，2024，<a href="https://doi.org/10.3969/j.issn.1672-4305.2024.04.011">偏振实验拓展</a></td>
+<td>偏振、旋光</td>
+<td>偏振投影与旋光关系；波片、半视场及材料条件在各实验中明确</td>
+</tr>
+</tbody>
+</table>
+<p>单摆的不确定度文献、BPW34官方器件数据表、光学和材料专项论文分别保存在对应参考清单中。DOI、出版题录、原文定位和文件哈希构成可核查的引用；完整原文按出版机构的获取条件阅读。</p>
+<h2 id="科学覆盖">科学覆盖</h2>
+<p>核查快照（UTC）：2026-10-16。45项的公开科学与前端验收记录已核对。部署进度以<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/simulations/registry.json">仿真登记表</a>为准。</p>
+<p>索引记录公开引用中的全文核读状态、定位和PDF哈希。本地文件核验按可选文献归档清单执行，实际状态另行记录；常规克隆检查使用公开证据和源文件哈希。</p>
+<p>来源中的公式和单位问题保存在各实验核查记录中。例如转动惯量论文的连续两圈中点间隔按时间轴独立校正，准稳态导热边界按量纲与能量守恒核对。更正后的关系再经过独立数值检验。</p>
+<h2 id="复现入口">复现入口</h2>
+<p>在项目根目录安装项目Python环境，并准备Node.js，执行单项或全体检查：</p>
+<pre><code class="language-text">python scripts/validate_simulations.py --experiment course-01/pendulum
+python scripts/validate_simulations.py --all
+</code></pre>
+<p>统一命令依登记表执行JavaScript语法检查、模型测试和独立Python参考计算。验证记录包含实际运行环境、参数、容差、未修约误差及输入/代码哈希；具体方法随物理问题选择。动力学核对守恒或耗散，场与传热核对边界和离散收敛，计算光学同时核对复场、采样与传播近似。</p>
+<p>扩展实验时，沿“方程与条件 → 参数身份 → 独立参考 → 操作读数 → 前端检查”的顺序维护。改变共享算法、输入、参数域或模型定义后，重跑受影响实验，并用新哈希关联文献证据、数值记录和页面验收。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

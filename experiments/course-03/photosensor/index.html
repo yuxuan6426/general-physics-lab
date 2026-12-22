@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>光敏传感器光电特性研究 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/photosensor/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/photosensor/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/photosensor/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/photosensor/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/photosensor/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/photosensor-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="光敏传感器光电特性研究">光敏传感器光电特性研究</h1>
+<p><strong>从微小取样压降出发，把光电响应和负载回路一起检查。</strong></p>
+<p>改变灯杆位置与负载，记录硅光电池端电压及取样电阻压降。由取样电压换算电流，比较共同负载的位置响应，并借助归一化单二极管模型探索光电池曲线形状。</p>
+<p><a href="/general-physics-lab/experiments/course-03/photosensor/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/photosensor/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PhotosensorLab/Notebooks/PhotosensorLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="光敏传感器光电特性研究：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/photosensor/assets/readme-overview.svg"/></p>
+<p>图 1　记录负载取样压降 → 换算电流检查回路 → 探索光电池模型形状</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/photosensor/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/photosensor/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/photosensor/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PhotosensorLab/Notebooks/PhotosensorLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PhotosensorLab/dist/PhotosensorLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/13%E5%85%89%E6%95%8F%E4%BC%A0%E6%84%9F%E5%99%A8%E5%85%89%E7%94%B5%E7%89%B9%E6%80%A7%E7%A0%94%E7%A9%B6/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E5%85%89%E6%95%8F%E4%BC%A0%E6%84%9F%E5%99%A8%E5%85%89%E7%94%B5%E7%89%B9%E6%80%A7%E7%A0%94%E7%A9%B6.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>四个灯杆刻度为 0、3、6、9 cm，每个位置记录十四种负载，共五十六组读数。取样电阻 $R_1=10\ \Omega$，灯杆 0 cm 对应实际距离约 2 cm。</p>
+<p>回路差采用原接线图中的串联负载关系，并忽略电压表加载。理想单二极管模型定义 $v=V/V_{oc}$、$a=qV_{oc}/(nk_BT)$，以无量纲参数比较形状。</p>
+<p>$$
+I=\frac{U_{R1}}{R_1},\qquad \Delta U=U_o-I(R_n+R_1),\qquad \frac I{I_{ph}}=1-\frac{\exp(av)-1}{\exp(a)-1}.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近位置最大记录负载电流</td>
+<td style="text-align: right;">$0.23$</td>
+<td>mA</td>
+</tr>
+<tr>
+<td>3 cm 刻度最大记录负载电流</td>
+<td style="text-align: right;">$0.08$</td>
+<td>mA</td>
+</tr>
+<tr>
+<td>近位置回路相对差最大值</td>
+<td style="text-align: right;">$70.378788$</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>共同 1 kΩ 负载下，四个位置电流分别为 0.22、0.08、0.05、0.05 mA。端电压与图示串联回路预测存在明显差异，分析从负载电流和回路一致性展开；器件端点参数需要对应的开路、短路测量。</p>
+<h2 id="把负载响应与回路诊断放在同一视野">把负载响应与回路诊断放在同一视野</h2>
+<p><img alt="共同 1 kΩ 标记负载下的取样换算电流与灯杆刻度" src="/general-physics-lab/experiments/course-03/photosensor/assets/readme-current_distance_common_load.png"/></p>
+<p>图 2　共同 1 kΩ 标记负载下的取样换算电流与灯杆刻度</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/assets/readme-L0_circuit_difference.svg"><img alt="近位置十四个负载的端电压记录减串联回路预测" src="/general-physics-lab/experiments/course-03/photosensor/assets/readme-L0_circuit_difference.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/assets/readme-ideal_a10.svg"><img alt="a=10 的理想单二极管归一化电流–电压模型" src="/general-physics-lab/experiments/course-03/photosensor/assets/readme-ideal_a10.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>近位置十四个负载的端电压记录减串联回路预测</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>a=10 的理想单二极管归一化电流–电压模型</td>
+</tr>
+</table>
+<p>第一幅比较同负载读数，第二幅定位原记录的回路差，第三幅解释理想模型形状。灯杆刻度用于区分位置条件，照度关系需由照度测量建立。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切换灯杆位置</td>
+<td>在 0、3、6、9 cm 记录之间选择</td>
+<td>同时比较端电压–电流记录和负载回路差</td>
+</tr>
+<tr>
+<td>改变理想模型参数</td>
+<td>选择 $a=5,10,15$</td>
+<td>观察归一化曲线弯曲程度与开路端附近的变化</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/photosensor/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PhotosensorLab/Notebooks/PhotosensorLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先由 10 Ω 取样电阻复算一组电流，注意 mV 与 mA 的对应。</li>
+<li>在不同灯杆位置之间切换，联合查看原记录和回路电压差。</li>
+<li>转到理想模型，用无量纲参数比较曲线形状，再阅读实测条件。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/photosensor/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/PhotosensorLab/dist/PhotosensorLab-0.1.0.paclet"];
+Needs["PhotosensorLab`"];
+PhotosensorLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/data/measurements.csv">measurements.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/photosensor.py">photosensor.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PhotosensorLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

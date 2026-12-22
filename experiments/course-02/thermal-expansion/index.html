@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>金属线膨胀系数的测量 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-02/thermal-expansion/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-02/thermal-expansion/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-02/thermal-expansion/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-02/thermal-expansion/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-02/index.html">普通物理实验 2</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/thermal-expansion/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/thermal-expansion-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="金属线膨胀系数的测量">金属线膨胀系数的测量</h1>
+<p><strong>用微米级伸长连接温度变化与材料膨胀。</strong></p>
+<p>温度逐级升高，千分表记录金属杆伸长。对等温差配对与整组回归分别计算线胀系数，让两种算法在同一数据上形成直观对照。</p>
+<p><a href="/general-physics-lab/experiments/course-02/thermal-expansion/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-02/thermal-expansion/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalExpansionLab/Notebooks/ThermalExpansionLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="金属线膨胀系数的测量：测量、计算与物理解释" src="/general-physics-lab/experiments/course-02/thermal-expansion/assets/readme-overview.svg"/></p>
+<p>图 1　金属线膨胀系数的测量：测量与计算主线</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录、计算与结论</td>
+<td><a href="/general-physics-lab/experiments/course-02/thermal-expansion/report/report.html">Markdown 报告</a> · <a href="/general-physics-lab/experiments/course-02/thermal-expansion/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与结果</td>
+<td><a href="/general-physics-lab/experiments/course-02/thermal-expansion/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步执行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>原生数学排版与 Wolfram 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalExpansionLab/Notebooks/ThermalExpansionLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalExpansionLab/dist/ThermalExpansionLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始报告</td>
+<td><a href="/general-physics-lab/pdf/course-02/06-%E9%87%91%E5%B1%9E%E7%BA%BF%E8%86%A8%E8%83%80%E7%B3%BB%E6%95%B0%E7%9A%84%E6%B5%8B%E9%87%8F/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E9%87%91%E5%B1%9E%E7%BA%BF%E8%83%80%E7%B3%BB%E6%95%B0%E7%9A%84%E6%B5%8B%E9%87%8F.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到物理量">从记录到物理量</h2>
+<p>30–100 °C 的 8 组温度与千分表读数，间隔 10 °C；标称紫铜棒长度 150 mm。这组读数与配套讲义示例相同，用于数据处理复算。</p>
+<p>核心计算关系为：</p>
+<p>$$
+\Delta L=\alpha L\Delta T,\qquad S=a+kT,\qquad \alpha=\frac{k}{L}.
+$$</p>
+<p>在有限温区内将线胀系数视为常量，初始读数进入截距，伸长对温度的斜率连接标称长度与材料参数。</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th style="text-align: right;">计算值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐差平均线胀系数</td>
+<td style="text-align: right;">$1.5270833\times10^{-5}$</td>
+<td>K⁻¹</td>
+</tr>
+<tr>
+<td>最小二乘线胀系数</td>
+<td style="text-align: right;">$1.5253175\times10^{-5}$</td>
+<td>K⁻¹</td>
+</tr>
+<tr>
+<td>相对指定参考中值偏差</td>
+<td style="text-align: right;">11.575799</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>逐差与回归得到约 15.27 × 10⁻⁶ K⁻¹ 和 15.25 × 10⁻⁶ K⁻¹。拟合残差分量描述这组示例数据的线性离散；有效受热长度、温度滞后和传动结构属于进一步测量的条件。</p>
+<h2 id="沿着图像理解结果">沿着图像理解结果</h2>
+<p><img alt="与讲义示例同值的八组温度—读数数据及线性拟合和残差" src="/general-physics-lab/experiments/course-02/thermal-expansion/assets/readme-expansion-fit.png"/></p>
+<p>图 2　与讲义示例同值的八组温度—读数数据及线性拟合和残差</p>
+<p>完整记录、计算过程与结果讨论见<a href="/general-physics-lab/experiments/course-02/thermal-expansion/report/report.html">实验报告</a>。图中拟合与模型的物理含义可在 Notebook 中逐步计算。</p>
+<h2 id="在-notebook-中复算">在 Notebook 中复算</h2>
+<table>
+<thead>
+<tr>
+<th>计算步骤</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取本实验的规范数据</td>
+<td>读取八组温度与微位移，确认温差与位移的单位。</td>
+</tr>
+<tr>
+<td>依次执行数据处理单元</td>
+<td>对照中间计算表，完成逐差与回归求斜率。</td>
+</tr>
+<tr>
+<td>重新绘图并查看结果</td>
+<td>完成由标称长度换算系数，检查图线与物理参数。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalExpansionLab/Notebooks/ThermalExpansionLab.nb">Wolfram</a> 中从头执行，即可复算图表与结果。HTML 保存相同数据的计算输出，适合直接阅读。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-02/thermal-expansion/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装独立包后，通过包入口打开 Notebook。将仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/ThermalExpansionLab/dist/ThermalExpansionLab-0.1.0.paclet"];
+Needs["ThermalExpansionLab`"];
+ThermalExpansionLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样品与仪器条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/data/observations-01.csv">observations-01.csv</a></td>
+</tr>
+<tr>
+<td>温度与千分表读数</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/data/observations-02.csv">observations-02.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/thermal_expansion.py">thermal_expansion.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalExpansionLab/Kernel/ThermalExpansionLab.wl">ThermalExpansionLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-02/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

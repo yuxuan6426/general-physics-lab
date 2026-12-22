@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yuxuan6426.github.io/general-physics-lab/sitemap.xml

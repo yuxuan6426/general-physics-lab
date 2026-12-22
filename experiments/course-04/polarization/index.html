@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>偏振光的观察与分析 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/polarization/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/polarization/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/polarization/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/polarization/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/polarization/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/polarization-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="偏振光的观察与分析">偏振光的观察与分析</h1>
+<p><strong>转动检偏器，用余弦平方读出偏振光强。</strong></p>
+<p>最暗反射位置给出布儒斯特角，旋转检偏器的光电流记录检验马吕斯关系。拟合保留恒定背景项，再通过零点扫描观察检偏器方向偏差的作用。</p>
+<p><a href="/general-physics-lab/experiments/course-04/polarization/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/polarization/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PolarizationLab/Notebooks/PolarizationLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="偏振实验的两条数据线：布儒斯特角折射率与马吕斯光强拟合" src="/general-physics-lab/experiments/course-04/polarization/assets/readme-overview.svg"/></p>
+<p>图 1　偏振实验的两条数据线：布儒斯特角折射率与马吕斯光强拟合</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/polarization/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/polarization/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与操作模型控件</td>
+<td><a href="/general-physics-lab/experiments/course-04/polarization/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PolarizationLab/Notebooks/PolarizationLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PolarizationLab/dist/PolarizationLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/10_%E5%AE%9E%E9%AA%8C%E5%8D%81_%E5%81%8F%E6%8C%AF%E5%85%89%E7%9A%84%E8%A7%82%E5%AF%9F%E4%B8%8E%E5%88%86%E6%9E%90.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>记录包含 <strong>5 次布儒斯特角</strong>，以及检偏器 $0^\circ$ 至 $90^\circ$、每隔 $10^\circ$ 的 <strong>10 组光电流</strong>。光电流以毫安计，带截距拟合保留暗电流与漏光的合并背景。</p>
+<p>核心计算关系为</p>
+<p>$$
+n=\tan\bar\alpha_B,\qquad I=I_0\cos^2\theta+I_b.
+$$</p>
+<p>折射率模型取空气折射率约为一。马吕斯拟合采用全部十组观测、等权最小二乘与近似线性探测器假设，三角函数角度以弧度进入计算。</p>
+<p>表 1　布儒斯特角折射率与马吕斯关系拟合</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>玻璃折射率</td>
+<td style="text-align: right;">$1.4900288$</td>
+</tr>
+<tr>
+<td>马吕斯拟合幅度</td>
+<td style="text-align: right;">$1.1820845\ \mathrm{mA}$</td>
+</tr>
+<tr>
+<td>拟合背景</td>
+<td style="text-align: right;">$0.024557761\ \mathrm{mA}$</td>
+</tr>
+<tr>
+<td>马吕斯拟合决定系数</td>
+<td style="text-align: right;">$0.99990929$</td>
+</tr>
+</tbody>
+</table>
+<p>折射率 A 类分量由布儒斯特角重复性传播；拟合背景同时描述暗电流和漏光的恒定部分。二者的物理身份分别保留在计算表中。</p>
+<h2 id="把光强关系变成直线再查看残差">把光强关系变成直线，再查看残差</h2>
+<p><img alt="光电流对方向余弦平方的带背景拟合及残差；十组数据共同求幅度和背景" src="/general-physics-lab/experiments/course-04/polarization/assets/readme-malus-fit.png"/></p>
+<p>图 2　光电流对方向余弦平方的带背景拟合及残差；十组数据共同求幅度和背景</p>
+<p>以 $\cos^2\theta$ 为横轴后，马吕斯关系变为直线。靠近正交方向的非零光电流支持保留背景项；残差用于观察真实读数与该两参数关系之间的差异。</p>
+<h2 id="移动检偏器零点观察整条光强曲线">移动检偏器零点，观察整条光强曲线</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调节零点 $\theta_0$</td>
+<td>从 $-10^\circ$ 至 $10^\circ$，比较偏移模型和观测点</td>
+</tr>
+<tr>
+<td>保持拟合幅度与背景</td>
+<td>观察 $I_0\cos^2(\theta-\theta_0)+I_b$ 的横向移动</td>
+</tr>
+<tr>
+<td>复算布儒斯特角分量</td>
+<td>从五次角度求折射率和重复性传播分量</td>
+</tr>
+</tbody>
+</table>
+<p>零点扫描采用固定拟合系数，默认 $\theta_0=0^\circ$；滑块表示模型偏移，便于理解角度对准对光强的影响。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PolarizationLab/Notebooks/PolarizationLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/polarization/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/PolarizationLab/dist/PolarizationLab-0.1.0.paclet"];
+Needs["PolarizationLab`"];
+PolarizationLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/data/observations-01.csv">observations-01.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/data/observations-02.csv">observations-02.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/polarization.py">polarization.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PolarizationLab/Kernel/PolarizationLab.wl">PolarizationLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

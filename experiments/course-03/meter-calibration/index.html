@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>电表的改装与校准 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/meter-calibration/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/meter-calibration/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/meter-calibration/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/meter-calibration/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/meter-calibration/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/meter-calibration-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="电表的改装与校准">电表的改装与校准</h1>
+<p><strong>从表头扩程到多点校准，把误差曲线和调零范围一起看。</strong></p>
+<p>将毫安表头扩为电流表与电压表，利用上下行标准读数计算示值误差。再设计串联欧姆表的调零电阻，观察电池电压变化如何约束可用调节范围。</p>
+<p><a href="/general-physics-lab/experiments/course-03/meter-calibration/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/meter-calibration/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MeterCalibrationLab/Notebooks/MeterCalibrationLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="电表的改装与校准：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/meter-calibration/assets/readme-overview.svg"/></p>
+<p>图 1　设计表头扩程电阻 → 重算上下行校准量 → 检查电池调零范围</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/meter-calibration/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/meter-calibration/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/meter-calibration/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MeterCalibrationLab/Notebooks/MeterCalibrationLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MeterCalibrationLab/dist/MeterCalibrationLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/4%E7%94%B5%E8%A1%A8%E7%9A%84%E6%94%B9%E8%A3%85%E4%B8%8E%E6%A0%A1%E5%87%86/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E7%94%B5%E8%A1%A8%E7%9A%84%E6%94%B9%E8%A3%85%E4%B8%8E%E6%A0%A1%E5%87%86.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>电流表和电压表各有十个校准点，每点保留上下行标准读数。扩程设计采用表头 $I_g=1\ \mathrm{mA}$、$R_g=30\ \Omega$；欧姆设计考察电池 1.3–1.6 V 和 470 Ω 电位器。</p>
+<p>校准先计算标准上下行均值，再计算“改装示值减标准均值”。往返差单独描述上下行读数的差异。扩程与调零设计则使用明确的表头参数。</p>
+<p>$$
+R_s=\frac{R_g}{n-1},\qquad R_M=\frac{U_{\mathrm{FS}}}{I_g}-R_g,\qquad R_W=\frac E{I_g}-R_g-R_3.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 mA 扩程设计分流电阻</td>
+<td style="text-align: right;">$7.5$</td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>1.5 V 扩程设计串联电阻</td>
+<td style="text-align: right;">$1470$</td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>电流表最大示值误差绝对值</td>
+<td style="text-align: right;">$0.105$</td>
+<td>mA</td>
+</tr>
+<tr>
+<td>电压表最大示值误差绝对值</td>
+<td style="text-align: right;">$0.0805$</td>
+<td>V</td>
+</tr>
+</tbody>
+</table>
+<p>电压 1.25 V 行对应标准均值 1.3305 V，是误差曲线上最明显的偏离，阅读时可直接返回该行核对。欧姆调零模型比较 1000 Ω 与 1100 Ω 两个限流电阻方案。</p>
+<h2 id="把校准偏离定位到具体读数">把校准偏离定位到具体读数</h2>
+<p><img alt="十个校准点重算的电流表示值误差" src="/general-physics-lab/experiments/course-03/meter-calibration/assets/readme-current_error.png"/></p>
+<p>图 2　十个校准点重算的电流表示值误差</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/assets/readme-voltage_error.svg"><img alt="十个校准点重算的电压表示值误差，包含 1.25 V 原记录行" src="/general-physics-lab/experiments/course-03/meter-calibration/assets/readme-voltage_error.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/assets/readme-ohm_model.svg"><img alt="中值电阻 1500 Ω、E=1.5 V 的理想欧姆刻度模型" src="/general-physics-lab/experiments/course-03/meter-calibration/assets/readme-ohm_model.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>十个校准点重算的电压表示值误差，包含 1.25 V 原记录行</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>中值电阻 1500 Ω、E=1.5 V 的理想欧姆刻度模型</td>
+</tr>
+</table>
+<p>前两幅的纵轴是示值误差，零线表示与标准均值一致。第三幅给出欧姆档的理想偏转关系；观察校准读数与设计模型各自回答的问题。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切换欧姆限流电阻</td>
+<td>选择 $R_3=1000,1100\ \Omega$</td>
+<td>比较所需调零电阻随电池电压的变化与 0–470 Ω 范围</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/meter-calibration/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MeterCalibrationLab/Notebooks/MeterCalibrationLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先看上下行标准读数，区分示值误差和往返差。</li>
+<li>对照电压误差图中的明显偏离与 1.25 V 原记录行。</li>
+<li>切换限流电阻设计，检查整个 1.3–1.6 V 区间的调零可行性。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/meter-calibration/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/MeterCalibrationLab/dist/MeterCalibrationLab-0.1.0.paclet"];
+Needs["MeterCalibrationLab`"];
+MeterCalibrationLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/data/current.csv">current.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/data/voltage.csv">voltage.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/meter_calibration.py">meter_calibration.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MeterCalibrationLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>虚拟实验平台开发方案 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/virtual-lab-development.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="虚拟实验平台开发方案">虚拟实验平台开发方案</h1>
+<p>虚拟实验平台围绕“操作装置、取得读数、分析数据、解释结果”组织学习过程。每个实验具有独立页面、物理模型、参数说明、文献依据和验证记录，共用站点导航与资源发布流程。</p>
+<p><a href="/general-physics-lab/simulations/pendulum/index.html">单摆虚拟实验</a>是首个案例。其运动、计时、拟合和摆角扫描由浏览器执行，原报告数据作为独立的观测对照。对应的<a href="/general-physics-lab/docs/pendulum-model-evidence.html">模型依据</a>说明方程、参数身份、适用范围及引用；<a href="/general-physics-lab/docs/virtual-lab-agent-guide.html">维护指南</a>提供文件入口与复现命令。</p>
+<h2 id="单摆示例从测量问题组织页面">单摆示例：从测量问题组织页面</h2>
+<p>用户首先选择有效摆长、初始摆角、重力加速度和计数周期数，释放摆球后观察运动。自动记录保存理想模型的完整周期计时，手动计时记录用户选择的仿真时间间隔；随后改变摆长，收集多组数据并拟合周期平方与摆长的关系。</p>
+<p>表 1　单摆案例的交互与学习目标</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>页面行为</th>
+<th>需要理解的物理问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设置参数</td>
+<td>改变摆长、初始角度、重力和计数周期数</td>
+<td>量纲、周期尺度及参数作用</td>
+</tr>
+<tr>
+<td>观察运动</td>
+<td>播放、暂停、复位，比较非线性轨迹与小角度解</td>
+<td>有限摆角造成的周期和相位差</td>
+</tr>
+<tr>
+<td>记录计时</td>
+<td>自动记录完整周期时间，或按同向过点手动开始与停止</td>
+<td>完整周期的计数与计时方法</td>
+</tr>
+<tr>
+<td>拟合数据</td>
+<td>按数据来源和相同条件筛选，拟合 $T^2=aL+b$</td>
+<td>斜率、截距、残差与重力估计</td>
+</tr>
+<tr>
+<td>扫描摆角</td>
+<td>观察周期增量和小角度公式的偏差</td>
+<td>近似的适用条件</td>
+</tr>
+<tr>
+<td>观测对照</td>
+<td>读取原报告的规范数据及派生量</td>
+<td>模型情景与实际观测的联系</td>
+</tr>
+<tr>
+<td>保存结果</td>
+<td>在本浏览器保留记录，导出 CSV 与 JSON</td>
+<td>复查参数、单位、数据身份与完整数值</td>
+</tr>
+</tbody>
+</table>
+<p>手动计时与动画使用同一仿真时钟；暂停时计时同步冻结，页面进入后台时暂停运动。自动计时由精确周期关系生成 $NT$，其确定性结果用于研究模型关系。手动计时保留交互操作带来的起止选择。两类记录分别拟合，原报告观测另列。</p>
+<p>拟合使用至少三条记录和两个不同的摆长。对虚拟记录保持重力参数、初始摆角及数据来源一致，再比较摆长与周期。页面给出的标准误来自回归残差，解释范围限于当前回归模型；仪器与系统效应需要相应的测量依据和不确定度预算。</p>
+<h2 id="单摆示例模型与应用界面分层">单摆示例：模型与应用界面分层</h2>
+<p>平台使用原生 ES modules。各实验的物理函数独立于页面，绘图接收明确的数据序列，控制器负责用户操作与状态。<code>simulations/registry.json</code>关联45项实验的资源、文献和验收入口；页面通过同一GitHub Pages构建发布。下表以单摆说明分层。</p>
+<p>表 2　首个案例的代码与数据分工</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/general-physics-lab/simulations/pendulum/model.mjs"><code>simulations/pendulum/model.mjs</code></a></td>
+<td>参数校验、非线性周期、数值积分、能量、自动计时与拟合</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/simulations/pendulum/chart.mjs"><code>simulations/pendulum/chart.mjs</code></a></td>
+<td>SVG 坐标轴、曲线、观测点、标注及自适应布局</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/simulations/pendulum/app.mjs"><code>simulations/pendulum/app.mjs</code></a></td>
+<td>控件联动、仿真时钟、记录筛选、本地保存与导出</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/simulations/pendulum/lab.css"><code>simulations/pendulum/lab.css</code></a></td>
+<td>页面布局、中文宋体、西文与数字 Times New Roman、图表样式</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/simulations/pendulum/index.html"><code>simulations/pendulum/index.html</code></a></td>
+<td>实验操作、数据分析、模型说明与可访问语义</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/simulations/pendulum/observations.json"><code>simulations/pendulum/observations.json</code></a></td>
+<td>原报告观测、派生量、来源及源文件哈希</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/docs/simulation/pendulum-reference.json"><code>docs/simulation/pendulum-reference.json</code></a></td>
+<td>SciPy 参考计算、参数组、容差及浏览器模型对照记录</td>
+</tr>
+</tbody>
+</table>
+<p>非线性周期由算术几何平均法计算第一类完全椭圆积分；运动轨迹用四阶 Runge–Kutta 方法积分。两条计算路径分别服务于周期读数和连续运动展示，验证时相互联系，并与独立计算对照。具体数学定义和参数范围见<a href="/general-physics-lab/docs/pendulum-model-evidence.html">模型依据</a>。</p>
+<p>观测 JSON 由 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/scripts/validate_pendulum_simulation.py"><code>scripts/validate_pendulum_simulation.py</code></a> 从实验 CSV、配置、来源记录和已有结果生成。人工维护的观测源仍位于 <code>experiments/course-01/pendulum/data/</code>；源哈希用于定位网页所用的具体输入。</p>
+<h2 id="文献证据先于模型扩展">文献证据先于模型扩展</h2>
+<p>每个实验维护一张可追溯的证据矩阵。方程和参数分别记录依据，模型适用域与软件控件范围分别说明；计算方法另有数值验证。</p>
+<p>表 3　实验模型的证据矩阵</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>记录要点</th>
+<th>对应验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型方程</td>
+<td>文献条目、章节或页码、公式定位、符号定义</td>
+<td>解析关系、物理极限、独立推导</td>
+</tr>
+<tr>
+<td>实验参数</td>
+<td>来源文档、单位、有效数字、实测或情景身份</td>
+<td>单位换算、源表复核、输入哈希</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>模型假设、初始与边界条件、参数域</td>
+<td>边界条件、极限状态及参数域测试</td>
+</tr>
+<tr>
+<td>数值算法</td>
+<td>离散方法、步长或误差容限、特殊函数约定</td>
+<td>收敛性、守恒量、独立求解器比较</td>
+</tr>
+<tr>
+<td>测量解释</td>
+<td>读数形成过程、拟合模型、误差定义</td>
+<td>已知算例、合成数据与观测对照</td>
+</tr>
+</tbody>
+</table>
+<p>基础理论可复用公共教材与方法文献，具体装置、修正项和参数需要逐实验核对。文献条目使用稳定 DOI 或出版机构入口，证据定位到实际阅读的正文。后续增加阻尼、仪器分辨率或其他效应时，先补充参数来源和验证方案，再开放相应控件。</p>
+<h2 id="可复现与发布流程">可复现与发布流程</h2>
+<p>在仓库根目录准备 Python 项目依赖与 Node.js 后，运行：</p>
+<pre><code class="language-text">python scripts/validate_simulations.py --experiment course-01/pendulum
+python scripts/validate_simulations.py --all
+python -m pytest
+python scripts/agent_catalog.py build
+python scripts/agent_catalog.py build --check
+python scripts/check_agent_docs.py
+python scripts/build_pages.py
+python scripts/check_pages.py --report .build/pages/verification.json
+</code></pre>
+<p>验证脚本用 SciPy 的椭圆积分与 DOP853 求解器构造独立基准，再检验浏览器模型的周期、轨迹、能量和步长收敛性。模型单元测试同时检查输入范围、标度关系、计时与拟合条件。验证结果中的状态、容差、环境和源哈希共同描述该次检查。</p>
+<p>站点构建将页面和运行资源发布到 <code>simulations/pendulum/</code>，并添加公共导航、MathJax、规范 URL 和站点地图。本地预览遵循<a href="/general-physics-lab/docs/pages.html">网页构建指南</a>，使用 HTTP 并保留 GitHub 项目子路径。前端验收覆盖默认状态、参数变化、计时暂停、记录筛选、导出、数学排版和窄屏布局。</p>
+<p>正式报告、Jupyter 与 Wolfram Notebook 保留各自的复现流程。平台更新以原成稿的文件哈希为回归依据，新增网页入口、模型和验证记录单独核对。</p>
+<h2 id="系列实验与公共接口">系列实验与公共接口</h2>
+<p>表 4　系列实验的模型与操作分工</p>
+<table>
+<thead>
+<tr>
+<th>实验组</th>
+<th>重点</th>
+<th>验证方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨领域先导</td>
+<td>RLC幅相扫频、牛顿环测微、弦驻波</td>
+<td>独立电路方程、光程与曲率、波动本征关系</td>
+</tr>
+<tr>
+<td>基础测量</td>
+<td>称量、运动探针、周期定标、成像与光强</td>
+<td>守恒、运动学、几何及投影关系</td>
+</tr>
+<tr>
+<td>电路与仪表</td>
+<td>滑片、换接、调零、量程、游标与参数反演</td>
+<td>节点/回路方程、加载、复阻抗和平衡</td>
+</tr>
+<tr>
+<td>测角与光学读数</td>
+<td>双游标、反射折射、标尺、旋光与条纹计数</td>
+<td>矢量光线、圆周角差及独立成像计算</td>
+</tr>
+<tr>
+<td>动力学与场</td>
+<td>振动相位、刚体质量、探针与四极性换向</td>
+<td>ODE、质量积分、场边界、线积分和奇偶投影</td>
+</tr>
+<tr>
+<td>力热与材料</td>
+<td>加载、力定标、落球、温升与热传导</td>
+<td>几何、低Re条件、能量分项与空间收敛</td>
+</tr>
+<tr>
+<td>器件与计算成像</td>
+<td>器件工作点、复场空间滤波与全息传播</td>
+<td>厂商条件、KCL、独立FFT、采样与传播收敛</td>
+</tr>
+</tbody>
+</table>
+<p>各实验保留独立的物理求解、测量步骤和拟合条件。统一构建负责字体与数学资源、站点导航、资源白名单、项目子路径、验收哈希与Agent目录；通用执行器负责语法检查、模型测试和独立参考计算。记录和导出共同保存实验标识、模型版本、参数与单位、来源类别、原始读数及派生结果，具体列由测量方式决定。</p>
+<p>每项沿“资料与全文 → 模型规格 → 实现 → 数值验证 → 前端验收 → 上线”推进。检查点保存源与代码哈希、结果、失败原因和下一步；只重跑变更影响的阶段。科学与前端通过后，页面加入正式目录，共享变更触发已上线实验回归。</p>
+<p>使用<a href="/general-physics-lab/docs/series-scientific-guide.html">系列科学入口</a>阅读公共理论与逐项证据，使用<a href="/general-physics-lab/docs/virtual-lab-agent-guide.html">检索和复现指南</a>接手代码与构建。原有报告、Jupyter和Wolfram沿已批准基线保持，并以文件哈希核对。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

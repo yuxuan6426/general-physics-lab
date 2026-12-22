@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>RLC 串联电路谐振特性的研究 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/rlc-resonance/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/rlc-resonance/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/rlc-resonance/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/rlc-resonance/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/rlc-resonance/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/rlc-resonance-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="rlc-串联电路谐振特性的研究">RLC 串联电路谐振特性的研究</h1>
+<p><strong>从谐振峰到半功率带宽，看清电路的频率选择性。</strong></p>
+<p>固定电感，使用两种电容与两个电阻设置扫描频率。由电阻电压观测定位峰值、插值半功率交点，再将带宽品质因数与谐振元件电压比放在一起比较。</p>
+<p><a href="/general-physics-lab/experiments/course-03/rlc-resonance/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/rlc-resonance/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/RLCResonanceLab/Notebooks/RLCResonanceLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="RLC 串联电路谐振特性的研究：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/rlc-resonance/assets/readme-overview.svg"/></p>
+<p>图 1　扫描频率记录电压 → 定位半功率交点 → 由带宽比较选择性</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/rlc-resonance/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/rlc-resonance/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/rlc-resonance/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/RLCResonanceLab/Notebooks/RLCResonanceLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/RLCResonanceLab/dist/RLCResonanceLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/11RLC%E4%B8%B2%E8%81%94%E7%94%B5%E8%B7%AF%E8%B0%90%E6%8C%AF%E7%89%B9%E6%80%A7%E7%9A%84%E7%A0%94%E7%A9%B6/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-RLC%E4%B8%B2%E8%81%94%E7%94%B5%E8%B7%AF%E8%B0%90%E6%8C%AF%E7%89%B9%E6%80%A7%E7%9A%84%E7%A0%94%E7%A9%B6%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>电感 $L=100\ \mathrm{mH}$，电容分别为 0.2、0.1 μF；第一组有二十个频率点，第二组有十一个。每点同时保留两个电阻设置的电压，另有谐振点电感和电容电压。</p>
+<p>半功率交点采用各曲线峰值电压的 $1/\sqrt2$ 阈值，以相邻观测线性插值。理想模型采用恒幅稳态串联 RLC，品质因数扫描改变模型的选择性。</p>
+<p>$$
+f_0=\frac1{2\pi\sqrt{LC}},\qquad B=f_2-f_1,\qquad Q_B=\frac{f_{peak}}B.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.2 μF、R₁ 观测峰值频率</td>
+<td style="text-align: right;">$1100$</td>
+<td>Hz</td>
+</tr>
+<tr>
+<td>0.1 μF、R₁ 观测峰值频率</td>
+<td style="text-align: right;">$1580$</td>
+<td>Hz</td>
+</tr>
+<tr>
+<td>0.2 μF、R₁ 带宽品质因数</td>
+<td style="text-align: right;">$15.223416$</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0.2 μF、R₂ 带宽品质因数</td>
+<td style="text-align: right;">$10.956965$</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>电容减半时观测峰值移向高频；两组中 R₁ 的带宽更窄、品质因数更大。电压比法以约 1 V 源电压为条件，与带宽法分别呈现其估计。</p>
+<h2 id="并读谐振峰带宽与理想选择性">并读谐振峰、带宽与理想选择性</h2>
+<p><img alt="0.2 μF、R₁ 设置下的电阻电压频响观测" src="/general-physics-lab/experiments/course-03/rlc-resonance/assets/readme-C02_R1.png"/></p>
+<p>图 2　0.2 μF、R₁ 设置下的电阻电压频响观测</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/assets/readme-C02_R2.svg"><img alt="0.2 μF、R₂ 设置下的电阻电压频响观测" src="/general-physics-lab/experiments/course-03/rlc-resonance/assets/readme-C02_R2.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/assets/readme-model_Q15.svg"><img alt="Q=15 的理想串联 RLC 归一化幅频模型" src="/general-physics-lab/experiments/course-03/rlc-resonance/assets/readme-model_Q15.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>0.2 μF、R₂ 设置下的电阻电压频响观测</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>Q=15 的理想串联 RLC 归一化幅频模型</td>
+</tr>
+</table>
+<p>前两幅采用同一电容比较观测峰形。第三幅以频率比为横轴，展示理想选择性；完整 Notebook 中同时计算左右半功率交点、幅频与相频响应。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切换电容与品质因数</td>
+<td>电容 0.1/0.2 μF，品质因数 2、5、8、15、25</td>
+<td>同步观察模型幅频峰宽与相频变化</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/rlc-resonance/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/RLCResonanceLab/Notebooks/RLCResonanceLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先从原记录定位两组峰值，比较其与标称 LC 理论频率的偏差。</li>
+<li>复算半功率交点与带宽，再对照谐振点电压比结果。</li>
+<li>切换模型电容与品质因数，连接峰位、峰宽和相位转折。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/rlc-resonance/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/RLCResonanceLab/dist/RLCResonanceLab-0.1.0.paclet"];
+Needs["RLCResonanceLab`"];
+RLCResonanceLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/data/resonance_voltages.csv">resonance_voltages.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/data/response.csv">response.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/rlc_resonance.py">rlc_resonance.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/RLCResonanceLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

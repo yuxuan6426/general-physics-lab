@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>万用电表的使用 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/multimeter/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/multimeter/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/multimeter/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/multimeter/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/multimeter/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/multimeter-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="万用电表的使用">万用电表的使用</h1>
+<p><strong>从一根指针和一串数字，认识量程、分辨率与欧姆刻度。</strong></p>
+<p>用数字式与指针式万用表测量五组电压、五个电阻，比较读数与标称值。再把欧姆档写成无量纲电路模型，理解为什么同一刻度盘不同位置的读数难度不同。</p>
+<p><a href="/general-physics-lab/experiments/course-03/multimeter/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/multimeter/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MultimeterLab/Notebooks/MultimeterLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="万用电表的使用：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/multimeter/assets/readme-overview.svg"/></p>
+<p>图 1　选择量程读取示值 → 比较相对标称偏差 → 理解欧姆刻度疏密</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/multimeter/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/multimeter/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/multimeter/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MultimeterLab/Notebooks/MultimeterLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MultimeterLab/dist/MultimeterLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/1%E4%B8%87%E7%94%A8%E7%94%B5%E8%A1%A8%E7%9A%84%E4%BD%BF%E7%94%A8/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E4%B8%87%E7%94%A8%E7%94%B5%E8%A1%A8%E7%9A%84%E4%BD%BF%E7%94%A8.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>数据包括五个电阻（3 Ω 至 20 kΩ）和照明电路、四种电池的电压读数。每种对象各保留两台表的量程与示值；下表选择两类有代表性的标称比较。</p>
+<p>欧姆档采用内置电池、串联总内阻与待测电阻的理想模型。$R_x=R_{\mathrm{int}}$ 时指针半偏；标称值是读数比较的参照，仪表误差评价则需要校准标准。</p>
+<p>$$
+\frac{I_x}{I_0}=\frac{1}{1+R_x/R_{\mathrm{int}}},\qquad D=\left|\frac{x_{\mathrm{read}}-x_{\mathrm{nom}}}{x_{\mathrm{nom}}}\right|\times100\%.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 Ω 电阻：数字表标称偏差</td>
+<td style="text-align: right;">$26.6667$</td>
+<td>%</td>
+</tr>
+<tr>
+<td>47 Ω 电阻：数字表标称偏差</td>
+<td style="text-align: right;">$0.851064$</td>
+<td>%</td>
+</tr>
+<tr>
+<td>七号电池：数字表标称偏差</td>
+<td style="text-align: right;">$74.2$</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>低阻读数对表笔、导线和接触更敏感；七号电池的端电压读数为数字表 0.387 V、指针表 0.25 V。将这些现象与量程、实际负载和电池状态联系起来阅读。</p>
+<h2 id="把标称比较与刻度模型放在一起">把标称比较与刻度模型放在一起</h2>
+<p><img alt="五个电阻的数字表读数相对标称偏差绝对值" src="/general-physics-lab/experiments/course-03/multimeter/assets/readme-resistance_digital_deviation.png"/></p>
+<p>图 2　五个电阻的数字表读数相对标称偏差绝对值</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/assets/readme-resistance_analog_deviation.svg"><img alt="同五个电阻的指针表读数相对标称偏差绝对值" src="/general-physics-lab/experiments/course-03/multimeter/assets/readme-resistance_analog_deviation.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/assets/readme-ohm_scale.svg"><img alt="理想串联欧姆表的归一化刻度曲线" src="/general-physics-lab/experiments/course-03/multimeter/assets/readme-ohm_scale.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>同五个电阻的指针表读数相对标称偏差绝对值</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>理想串联欧姆表的归一化刻度曲线</td>
+</tr>
+</table>
+<p>电阻编号依次对应 3、47、200、2000、20000 Ω。前两幅展示观测读数的标称比较，第三幅是电路方程计算的刻度模型；将曲线斜率与指针位置对应，可理解中段读数的优势。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>移动欧姆刻度滑块</td>
+<td>选择电阻比 $R_x/R_{\mathrm{int}}=0.1,0.5,1,2,5,10,20$</td>
+<td>观察标记点的归一化偏转与局部刻度疏密</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/multimeter/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MultimeterLab/Notebooks/MultimeterLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先从报告中的量程表读出各对象的示值，再比较两类万用表。</li>
+<li>在欧姆模型中选择电阻比 1 与 10，比较半偏位置和靠近零电流处的刻度。</li>
+<li>在 Notebook 中查看一分度半宽条件下的 B 类估计，结合读数界限的定义理解其数值。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/multimeter/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/MultimeterLab/dist/MultimeterLab-0.1.0.paclet"];
+Needs["MultimeterLab`"];
+MultimeterLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/data/resistance.csv">resistance.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/data/voltage.csv">voltage.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/multimeter.py">multimeter.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MultimeterLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

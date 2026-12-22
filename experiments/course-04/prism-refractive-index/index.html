@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>三棱镜折射率的测定 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/prism-refractive-index/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/prism-refractive-index/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/prism-refractive-index/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/prism-refractive-index/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/prism-refractive-index/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/prism-refractive-index-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="三棱镜折射率的测定">三棱镜折射率的测定</h1>
+<p><strong>寻找谱线运动的转折点，把最小偏向角换成折射率。</strong></p>
+<p>缓慢转动三棱镜并跟踪谱线，在谱线运动反向的位置测量最小偏向角。对称光路将顶角、最小偏向角与折射率联系起来，并使角度输入的影响能够定量传播。</p>
+<p><a href="/general-physics-lab/experiments/course-04/prism-refractive-index/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/prism-refractive-index/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PrismRefractiveIndexLab/Notebooks/PrismRefractiveIndexLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="从最小偏向位置的双游标读数计算三棱镜折射率" src="/general-physics-lab/experiments/course-04/prism-refractive-index/assets/readme-overview.svg"/></p>
+<p>图 1　从最小偏向位置的双游标读数计算三棱镜折射率</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/prism-refractive-index/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/prism-refractive-index/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览逐次计算表与静态图表</td>
+<td><a href="/general-physics-lab/experiments/course-04/prism-refractive-index/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PrismRefractiveIndexLab/Notebooks/PrismRefractiveIndexLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PrismRefractiveIndexLab/dist/PrismRefractiveIndexLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/03_%E5%AE%9E%E9%AA%8C%E4%B8%89_%E4%B8%89%E6%A3%B1%E9%95%9C%E6%8A%98%E5%B0%84%E7%8E%87%E7%9A%84%E6%B5%8B%E5%AE%9A_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>使用 <strong>5 组最小偏向角读数</strong>。顶角输入为 $A=60^\circ$，顶角标准分量为 $1.47^\prime$；偏向角均值来自左右游标的圆周角差。</p>
+<p>核心计算关系为</p>
+<p>$$
+n=\frac{\sin[(A+\bar\delta_{\min})/2]}{\sin(A/2)}.
+$$</p>
+<p>最小偏向状态下，棱镜内的两个折射角均为 $A/2$。计算采用空气至棱镜的对称光路，求导与角度误差传播时将角分换算为弧度。</p>
+<p>表 1　最小偏向角与棱镜折射率</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最小偏向角均值</td>
+<td style="text-align: right;">$40.940000^\circ$</td>
+</tr>
+<tr>
+<td>棱镜折射率</td>
+<td style="text-align: right;">$1.5425829$</td>
+</tr>
+<tr>
+<td>指定角度分量传播不确定度</td>
+<td style="text-align: right;">$0.0005730$</td>
+</tr>
+</tbody>
+</table>
+<p>折射率标准分量由指定顶角分量和偏向角重复性、角度误差限两项合成分量传播得到；对应所测谱线及输入顶角条件。</p>
+<h2 id="先看角度的离散再看折射率">先看角度的离散，再看折射率</h2>
+<p><img alt="五次最小偏向角；两游标结果平均后用于折射率计算" src="/general-physics-lab/experiments/course-04/prism-refractive-index/assets/readme-angle-repeat.png"/></p>
+<p>图 2　五次最小偏向角；两游标结果平均后用于折射率计算</p>
+<p>前两组偏向角略低于后三组。查看每组左右游标差，可以区分谱线转折位置判断与游标读数本身的变化；两者都通过三角函数传递到最终折射率。</p>
+<h2 id="从角分到折射率误差传播">从角分到折射率误差传播</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重新计算五组偏向角</td>
+<td>跟踪度分读数、左右角差和偏向角均值</td>
+</tr>
+<tr>
+<td>代入最小偏向公式</td>
+<td>使用固定顶角与未修约偏向角求折射率</td>
+</tr>
+<tr>
+<td>查看角度分量传播</td>
+<td>比较顶角输入与偏向角分量对折射率的贡献</td>
+</tr>
+</tbody>
+</table>
+<p>Notebook 保留逐组角度表和静态计算过程。改变顶角或其标准分量后重新运行，可以复算相应折射率及传播结果。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PrismRefractiveIndexLab/Notebooks/PrismRefractiveIndexLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/prism-refractive-index/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/PrismRefractiveIndexLab/dist/PrismRefractiveIndexLab-0.1.0.paclet"];
+Needs["PrismRefractiveIndexLab`"];
+PrismRefractiveIndexLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/data/observations-01.csv">observations-01.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/prism_refractive_index.py">prism_refractive_index.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PrismRefractiveIndexLab/Kernel/PrismRefractiveIndexLab.wl">PrismRefractiveIndexLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

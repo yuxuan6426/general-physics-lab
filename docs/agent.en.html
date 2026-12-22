@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>general-physics-lab · Lookup and reuse · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/agent.en.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="general-physics-lab-lookup-and-reuse">general-physics-lab · Lookup and reuse</h1>
+<p><a href="/general-physics-lab/docs/agent.html">简体中文</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/README.en.md">README</a> · <a href="https://yuxuan6426.github.io/general-physics-lab/guide/?lang=en">Pages</a> · <a href="/general-physics-lab/agent.json">JSON</a></p>
+<p>The readings come from the report for course-01/pendulum at 99e3f1a, with an amplitude below 5°. The worksheet distinguishes your edits from the recorded observations.</p>
+<p>Run these from the repository root. Lookup reads task metadata and the selected file. It does not run the example commands. Python 3.11+</p>
+<pre><code class="language-sh">python scripts/reuse.py list
+python scripts/reuse.py search gravity-fit
+python scripts/reuse.py show gravity-fit
+</code></pre>
+<p>Read one JSON object on success (exit 0). Empty search results are valid. Invalid input or unknown IDs return 2. Missing or stale sources return 1. Errors go to stderr. Cite <code>source.path</code> and <code>source.line</code> from your checkout.</p>
+<h2 id="gravity-fit-explain-the-two-values-of-g">gravity-fit · Explain the two values of g</h2>
+<p>Recompute both estimates from the pendulum CSV. Give slope and intercept and explain a uniform 1 cm shift in length.</p>
+<pre><code class="language-sh">python scripts/reuse.py show gravity-fit
+</code></pre>
+<p>Compare the mean of six estimates with the slope of a line fitted with a free intercept. <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/pendulum.py#L92"><code>src/physicslab/experiments/pendulum.py</code></a></p>
+<p>The readings give about 9.797523 and 9.735218 m/s². Shifting all lengths preserves the fitted slope when the intercept is free.</p>
+<p>Verify at the root</p>
+<pre><code class="language-sh">python scripts/agent_catalog.py show course-01/pendulum --json
+</code></pre>
+<h2 id="timing-rebuild-the-first-period">timing · Rebuild the first period</h2>
+<p>List all three first-run times, check the diameter file and derive period and effective length.</p>
+<pre><code class="language-sh">python scripts/reuse.py show timing
+</code></pre>
+<p>Each of the three readings covers 20 complete oscillations. <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/data/measurements.csv#L2"><code>experiments/course-01/pendulum/data/measurements.csv</code></a></p>
+<p>28.78, 28.74 and 28.76 s give 1.438 s and 0.515 m.</p>
+<h2 id="compare-cross-check-both-engines">compare · Cross-check both engines</h2>
+<p>Compare gravity_fit and regression error in Python and Wolfram. Say which code actually ran.</p>
+<pre><code class="language-sh">python scripts/reuse.py show compare
+</code></pre>
+<p>Two JSON files in the same directory give precision, units and uncertainty scope. <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/results/python.json#L64"><code>experiments/course-01/pendulum/results/python.json</code></a></p>
+<p>Both archived results round to 9.735218 m/s². Label any fresh run separately.</p>
+<h2 id="amplitude-change-the-release-angle">amplitude · Change the release angle</h2>
+<p>Compare 5° and 30° at 1 m and 9.81 m/s². Explain the simulated periods using the model.</p>
+<pre><code class="language-sh">python scripts/reuse.py show amplitude
+</code></pre>
+<p>With fixed length and gravity the nonlinear period depends on amplitude. The small-angle approximation does not. <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/simulations/pendulum/model.mjs#L68"><code>simulations/pendulum/model.mjs</code></a></p>
+<p>The nonlinear period is longer at 30°. Both cases are simulated.</p>
+<h2 id="rlc-locate-rlc-bandwidth">rlc · Locate RLC bandwidth</h2>
+<p>Find the course 03 RLC experiment and locate bandwidth quality factors for the two resistor settings. Preserve the original conditions.</p>
+<pre><code class="language-sh">python scripts/reuse.py show rlc
+</code></pre>
+<p>Use the resistor voltage peak and half-power points to find the bandwidth quality factor. <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/README.md#L8"><code>experiments/course-03/rlc-resonance/README.md</code></a></p>
+<p>Return course-03/rlc-resonance and C02_R1_Q_bandwidth, C02_R2_Q_bandwidth.</p>
+<p>Verify at the root</p>
+<pre><code class="language-sh">python scripts/agent_catalog.py search "RLC bandwidth" --course course-03 --json
+</code></pre>
+<h2 id="catalog-trace-an-experiment">catalog · Trace an experiment</h2>
+<p>Search for density, then use show to retrieve the report and original data paths.</p>
+<pre><code class="language-sh">python scripts/reuse.py show catalog
+</code></pre>
+<p>Use the stable course and experiment ID to find data, reports, code and provenance. <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/scripts/agent_catalog.py#L277"><code>scripts/agent_catalog.py</code></a></p>
+<p>Find course-01/density and inspect resources and data_files.</p>
+<p>Verify at the root</p>
+<pre><code class="language-sh">python scripts/agent_catalog.py search 物质密度 --json
+</code></pre>
+<h2 id="scope-and-maintenance">Scope and maintenance</h2>
+<p>Cite the experiment ID, metric key, units, conditions, path and commit. Separate observations, models and edited trials. Preserve the manuscripts. The report uses 9.81 m/s² as a comparison value. Regression error measures fit scatter. A full uncertainty budget requires instrument limits that were not recorded.</p>
+<p>Run <code>python scripts/agent_catalog.py build --check</code> and <code>python scripts/check_agent_docs.py</code> after updating catalog data. See docs/pages.md for publication.</p>
+<p>缪雨轩 · Code under MIT. Original data and text under CC BY 4.0. Credit the source, version and edits. Separate terms apply to PDFs, emblems and third-party assets.</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

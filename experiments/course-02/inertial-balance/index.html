@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>惯性秤的应用 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-02/inertial-balance/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-02/inertial-balance/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-02/inertial-balance/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-02/inertial-balance/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-02/index.html">普通物理实验 2</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/inertial-balance/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/inertial-balance-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="惯性秤的应用">惯性秤的应用</h1>
+<p><strong>用振动周期称量质量，从定标直线反推未知物。</strong></p>
+<p>标准质量片加载惯性秤，周期平方建立质量定标。再测圆柱体周期，通过同一条直线反推惯性质量，并从斜率与截距理解等效劲度和空载质量。</p>
+<p><a href="/general-physics-lab/experiments/course-02/inertial-balance/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-02/inertial-balance/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/inertial-balance/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/InertialBalanceLab/Notebooks/InertialBalanceLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="惯性秤的应用：测量、计算与物理解释" src="/general-physics-lab/experiments/course-02/inertial-balance/assets/readme-overview.svg"/></p>
+<p>图 1　惯性秤的应用：测量与计算主线</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录、计算与结论</td>
+<td><a href="/general-physics-lab/experiments/course-02/inertial-balance/report/report.html">Markdown 报告</a> · <a href="/general-physics-lab/experiments/course-02/inertial-balance/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与结果</td>
+<td><a href="/general-physics-lab/experiments/course-02/inertial-balance/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步执行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/inertial-balance/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>原生数学排版与 Wolfram 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/InertialBalanceLab/Notebooks/InertialBalanceLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/InertialBalanceLab/dist/InertialBalanceLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始报告</td>
+<td><a href="/general-physics-lab/pdf/course-02/%E6%83%AF%E6%80%A7%E7%A7%A4%E7%9A%84%E5%BA%94%E7%94%A8/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E6%83%AF%E6%80%A7%E7%A7%A4%E7%9A%84%E5%BA%94%E7%94%A8.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到物理量">从记录到物理量</h2>
+<p>25–200 g 的 8 组标准质量周期和 1 组圆柱周期；计数器按 20 个周期测量，圆柱标称质量 190.5 g 作为比较输入。</p>
+<p>核心计算关系为：</p>
+<p>$$
+T^2=Am+B,\qquad m_x=\frac{T_x^2-B}{A},\qquad \widetilde k=\frac{4\pi^2}{A}.
+$$</p>
+<p>小振幅下周期由附加质量、空载等效质量和悬臂劲度共同决定。前八组建立定标，圆柱只用其周期反推质量，截距保留系统空载贡献。</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th style="text-align: right;">计算值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>圆柱体反推惯性质量</td>
+<td style="text-align: right;">193.60424</td>
+<td>g</td>
+</tr>
+<tr>
+<td>相对标称190.5g差异</td>
+<td style="text-align: right;">1.6295216</td>
+<td>%</td>
+</tr>
+<tr>
+<td>等效劲度系数</td>
+<td style="text-align: right;">20.184331</td>
+<td>N/m</td>
+</tr>
+</tbody>
+</table>
+<p>圆柱反推质量约 193.60 g，相对标称值差约 1.63%。定标参数协方差传播得到质量分量约 1.33 g；圆柱周期和标准质量的测量分量可继续纳入预算。空载等效质量是截距外推的模型量。</p>
+<h2 id="沿着图像理解结果">沿着图像理解结果</h2>
+<p><img alt="八组标准质量的周期平方定标及拟合残差；圆柱标称值作为比较输入" src="/general-physics-lab/experiments/course-02/inertial-balance/assets/readme-balance-calibration.png"/></p>
+<p>图 2　八组标准质量的周期平方定标及拟合残差；圆柱标称值作为比较输入</p>
+<p>完整记录、计算过程与结果讨论见<a href="/general-physics-lab/experiments/course-02/inertial-balance/report/report.html">实验报告</a>。图中拟合与模型的物理含义可在 Notebook 中逐步计算。</p>
+<h2 id="在-notebook-中复算">在 Notebook 中复算</h2>
+<table>
+<thead>
+<tr>
+<th>计算步骤</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取本实验的规范数据</td>
+<td>读取八组标准质量及周期，建立定标直线。</td>
+</tr>
+<tr>
+<td>依次执行数据处理单元</td>
+<td>对照中间计算表，完成由圆柱周期反推质量。</td>
+</tr>
+<tr>
+<td>重新绘图并查看结果</td>
+<td>完成解释等效系统参数，检查图线与物理参数。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/inertial-balance/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/InertialBalanceLab/Notebooks/InertialBalanceLab.nb">Wolfram</a> 中从头执行，即可复算图表与结果。HTML 保存相同数据的计算输出，适合直接阅读。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-02/inertial-balance/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装独立包后，通过包入口打开 Notebook。将仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/InertialBalanceLab/dist/InertialBalanceLab-0.1.0.paclet"];
+Needs["InertialBalanceLab`"];
+InertialBalanceLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准质量与圆柱周期</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/inertial-balance/data/observations-01.csv">observations-01.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/inertial-balance/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/inertial_balance.py">inertial_balance.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/InertialBalanceLab/Kernel/InertialBalanceLab.wl">InertialBalanceLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/inertial-balance/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-02/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

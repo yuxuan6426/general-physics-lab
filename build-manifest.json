@@ -1,0 +1,2682 @@
+{
+  "status": "built",
+  "base_url": "https://yuxuan6426.github.io/general-physics-lab",
+  "experiment_count": 45,
+  "html_pages": 253,
+  "pdf_count": 57,
+  "bytes": 359851688,
+  "copied_source_files": {
+    "docs/assets/hnnu-logo.svg": "be6899e404676cd526afc278b7bfef20836e8b88530b192c841172f4795d57d6",
+    "docs/assets/physics-lab-cover.png": "1463ece73853e0f92b5d832ecba8440739ecc62500a75382b87e2fee50b99ce9",
+    "experiments/course-03/rlc-resonance/results/figures/C01_R1_normalized.png": "1325736dc880151913ded1489ad3a8320f3fa2801e40fdbb9e12c512f9568949",
+    "experiments/course-04/single-slit-diffraction/results/figures/scan-model.png": "eb0383c5f35eae5a1668a27412edbff119f44ba1e8ea77f7259bc3ff94914942",
+    "llms.txt": "045009127974b51dc5ec67988b705d58e0c6e936ac8a18e133d6c1e2a3007bec",
+    "docs/experiments.json": "ae715f11867c3a9ea1318f7536ef4adbd0f14c135913833700344eca1a92f01f",
+    "llms-full.txt": "e21d7bd11c236b2e4cdbac0dd9d55eee1d4dca58150fb06eccfafb49ed01dec9",
+    "CITATION.cff": "422fde25b59892528a0abd1b0c2e0f971645244e22a483bda4b2bc688e82a4f9",
+    "LICENSE": "7989a49f419ba296a689fa8c0ec28c18174efcc51fdb53674c66f3b2091b0c2a",
+    "LICENSES/CC-BY-4.0.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "docs/third-party-materials.json": "e2f91a436a579acaa4578ed6e998fc36a7f383f0380f1c65159fb84fa16c14b4",
+    "docs/schemas/experiments.schema.json": "b01ff0bcd846aa9ac713ebdb77cef77859b26ae7690cd32ffcc45b9b23f46846",
+    "docs/validation-summary.json": "3b419b7090f9229f2dd8e6edc6606731bcf0dea8ca2de025e95993db83e53244",
+    "agent.json": "ba1bb5a523fd6a46d23fbbd12cf1ef9fd821406c14040931183c0c9bd6b4835c",
+    "docs/source-integrity.json": "a6b3d8f86fcbbb945aa7779a3b78fe52275bb3341051f12c540f46a95c431de3",
+    "codemeta.json": "3a961bf8b52c9112836abecf81e8f10ab1c1fb6eeb22f7bcd0ac79641687448b",
+    "docs/experiment-topics.json": "46826b85def14ca7502f52c8db41cb6938337362ee4b33830bc1fdf818e4bba9",
+    "docs/series-scientific-manifest.json": "a6b242d40593fb0891893ab5d6265a4183ab437ba3289a1832f439015733bc94",
+    "docs/assets/simulations/rlc-resonance-operation.png": "80b7c1e2c960ca278729292e4a951f4e7b9ebd5d00560fd2ad28aaebe120bfd1",
+    "docs/assets/simulations/rlc-resonance-changed.png": "62c97db8ca3ac670dbfafbe847c279d80549e7b88d9cf77981cb86f9217f5c9d",
+    "docs/assets/simulations/newton-rings-operation.png": "9592947596e756afe6a96e294e161e2a792b2b24d6ce12144531a753c4ebb158",
+    "docs/assets/simulations/newton-rings-changed.png": "67930d3c30ad682a04bc207b8875352c38bf2c1e824e72bc441c07e4d7a5c210",
+    "docs/assets/simulations/string-vibration-operation.png": "89e3bb14f981ded44d62343d1a665a4a83c4084d6cf8d7054801518da9dafd95",
+    "docs/assets/simulations/string-vibration-changed.png": "390e1bde38d63cbfbd65dffd0fc837d16a08572153ebf52fb92e9aa86787ec12",
+    "pdf/course-01/单摆测重力加速度/牛顿第二运动定律测重力加速度实验报告.pdf": "3d2204c166a2fe1e24e4bd39bbf43bb414537649456b74dab125614994376af6",
+    "pdf/course-01/多普勒效应的验证/多普勒效应验证实验报告.pdf": "79fa93b6ddbb044f67e13d9592bda8fa9857aa361686210e50c7618c55ac6faa",
+    "pdf/course-01/多普勒效应的应用/多普勒效应的应用-实验报告.pdf": "3467e8c98f078c4d94f1101f6b36af416e41a2647d6c7b721da6edd96790d908",
+    "pdf/course-01/牛顿第二定律的验证/牛顿第二运动定律验证实验报告.pdf": "8df69edb060041f93657bb4bbc71010ac4e70aad28e9b9fb87c6cda455349458",
+    "pdf/course-01/碰撞规律的研究/碰撞规律研究实验报告.pdf": "1c25b8df4e5147bf8209efd9a7ea945993c81c533e7ebafc3d5988dfdac6dc42",
+    "pdf/course-01/热功当量的测量/热功当量的测量实验报告.pdf": "328b209ec3dfb4db024afc7da3639563fe15978939838f830b6642b66826b355",
+    "pdf/course-01/物质密度的测量/物质密度测量实验报告.pdf": "2a8c91747d0e13bf29a8adb0ab2dabf1aed91ec7dd6132cee844e9d70b033fbf",
+    "pdf/course-01/液体比汽化热的测量/液体比汽化热测量实验报告.pdf": "1404e140d7a324bc1f01a0c6b79bd0176ca4d67141d5bff84f6a7dc5870a4619",
+    "pdf/course-02/01-表面张力系数的测定(拉脱法)/实验报告-表面张力系数的测定.pdf": "2b82b9c67d4abe551c83c2400fecd40f3c0f56095cd88e1ff8d673cadabb6549",
+    "pdf/course-02/02-杨氏模量的测量/实验报告-拉伸法测量金属杨氏模量.pdf": "104d055b70321cd1c437e5ccaaffc59530ca0eddf5675fd3813e3febe9388d9d",
+    "pdf/course-02/03-弦振动的研究/实验报告-弦振动的研究.pdf": "e7d841e89766194c7f4a194550e48b8683e7e0fefdaf6a349c02a646b8da2c2a",
+    "pdf/course-02/04-声速的测量/实验报告-声速的测量.pdf": "332d06742e90031520e59263f8712c0ae7faebf8182b822e1a097423cd8f556b",
+    "pdf/course-02/05-刚体转动惯量/实验报告-刚体转动惯量的测定.pdf": "4f771055dd23130adf2a6237d847c31d3c16374702712235567fefedcbe86737",
+    "pdf/course-02/06-金属线膨胀系数的测量/实验报告-金属线胀系数的测量.pdf": "b48fc74a55ecf480630b3538939523223a29ea934aa36cb5411ff019ff47e332",
+    "pdf/course-02/07-固体导热系数的测量/实验报告-固体导热系数的测量.pdf": "1435c77433c38ddb4d0ef8afc28d2ed173571462805d1ea0cea5ec0322189135",
+    "pdf/course-02/08-液体粘度系数的测量/实验报告-液体粘滞系数的测量.pdf": "d54ac106b161f181cf95ab318bdc1d8e7e8eff3ab7dcd21accd7d0c6bef6a838",
+    "pdf/course-02/波尔共振实验/实验报告-波尔共振实验.pdf": "a5930c81238ff3eb744248c4797b11e3784f25d96ebc2847eabea4c581189009",
+    "pdf/course-02/惯性秤的应用/实验报告-惯性秤的应用.pdf": "f0645991b78b8c92b27c8ad312335352430604dd0483dbbe2807bf957f3044dc",
+    "pdf/course-03/1万用电表的使用/实验报告-万用电表的使用.pdf": "819236f83de84ddc4741dc1717c4041a6ba4956a4c967a92b2754eda73c4134a",
+    "pdf/course-03/2制流分压电路/实验报告-制流分压电.pdf": "0b8c4bdda9577ad3c8b8ab637bd24081a453f4dcd59765cdc22e4a0cc949774d",
+    "pdf/course-03/3用稳恒电场模拟静电场/实验报告-用稳恒电场模拟静电场.pdf": "5db6260d39cda7ea43158935869a6c466370d1079e29403877da9559734066d8",
+    "pdf/course-03/4电表的改装与校准/实验报告-电表的改装与校准.pdf": "07d1a23939475b73a8759169ad04f7d06c0e63e96a655519f27f9f3820e154e5",
+    "pdf/course-03/5霍尔效应的实验研究/实验报告-霍尔效应的实验研究.pdf": "cb2676eebea9566b94b16320f4d60c205e7a928e090f4159f54c2918fef4e1c8",
+    "pdf/course-03/6电阻伏安特性的测定/实验报告-电阻伏安特性的测定.pdf": "a8e5704dfa57e111595dd21ec96d9f8fb56b86eb049f040090b9ba2b77724030",
+    "pdf/course-03/7磁场的描绘/实验报告-磁场的描绘.pdf": "8b0e6f5002755d3b2201db2d2a2b16212de16324dc64d87828bdc71313be5f56",
+    "pdf/course-03/8示波器的调节与使用/实验报告-示波器的调节和使用实验.pdf": "0785d2a99e9d76707b9a0007038811ea9134c1ab573be54c8996f1459382810d",
+    "pdf/course-03/9单臂电桥测电阻/实验报告-单臂电桥测电阻.pdf": "01b2c70900560cfa85eaf035892a272596eed9db804effb9fba2aa3f11fc67b1",
+    "pdf/course-03/10用直流双臂电桥测低电阻/实验报告-直流双臂电桥测低电阻.pdf": "91eaaec81cccafeac5ff5ce5b9e23e37157e69c6fdb86fa162480800c423ea4b",
+    "pdf/course-03/11RLC串联电路谐振特性的研究/实验报告-RLC串联电路谐振特性的研究实验报告.pdf": "3db45b5bd91601692ceac11e78b6dc33dd6eb8e839832d98005d3496d7cbb42d",
+    "pdf/course-03/12交流电桥/实验报告-交流电桥.pdf": "68d669293eb4219d1b337a62a14cb74488bc0e6ab8f3baca183355040395a7ee",
+    "pdf/course-03/13光敏传感器光电特性研究/实验报告-光敏传感器光电特性研究.pdf": "1ead79cf17291dd5e00b61eea4c44f81cf881dbe773dab05d15d9c648dd2b1e6",
+    "pdf/course-04/01_实验一_分光计的调节与使用_实验报告.pdf": "a1066c5d2882043c542744340825f0ace86616f1e545a490ecca46e1823baf3a",
+    "pdf/course-04/02_实验二_用分光计测三棱镜的顶角_实验报告_A3双面示范格式版.pdf": "3a417ce132c47446f640485138c332ff35d41266788eb43aa29b6df05d8915a7",
+    "pdf/course-04/03_实验三_三棱镜折射率的测定_实验报告.pdf": "0dde5fa580497dcaeefac6bf01392bf64cf4e3b236e4827d03ba5c3afe1ea6e9",
+    "pdf/course-04/04_实验四_用掠射法测定透明介质的折射率_实验报告.pdf": "22048e0b709a392f7bea207a22c368dc000a26c20a97d6c687181ec35d12e8da",
+    "pdf/course-04/05_实验五_用透射光栅测定光波波长_实验报告.pdf": "c529d8dc01814342ab4f651065ebb31abf6234d975a72acd10427c797be38503",
+    "pdf/course-04/06_实验六_用光学仪器测量放大率和微小长度_实验报告.pdf": "e5929137915fc637f4a8f8a24cc226ecd8f85c80f728e7accc3d6693961301aa",
+    "pdf/course-04/07_实验七_牛顿环实验_实验报告.pdf": "e558abfb95aef1721f0b1d5d08fa98f1a8b62b6021e32efe76ced0d46dc8427e",
+    "pdf/course-04/08_实验八_迈克尔逊干涉仪的调节和使用_实验报告.pdf": "9903ee11d96d35458585f7356a2057e3cdb7d8d0a0e8fd065d27cb2ea2b571bb",
+    "pdf/course-04/09_实验九_薄透镜焦距的测定_实验报告.pdf": "82d5691fd0dfe173d252575aea49f0b35285d6975aa136ee8086492e40f1db4f",
+    "pdf/course-04/10_实验十_偏振光的观察与分析.pdf": "67f2fd148a4d621ac47a1dc3ce2b817c6a41d79372f2bb7066d36b23675e53c4",
+    "pdf/course-04/11_实验十一_用旋光仪测定旋光性溶液的旋光率和浓度_实验报告_A3双面示范格式版.pdf": "665d23cb703d88e74314196a35da88dbe1032d73da672f23d33f32c92bd597f2",
+    "pdf/course-04/12_实验十二_单缝衍射光强分布研究.pdf": "21402be6e31dd238772d24a232d9ffc5b397c7b991f35b9f4038043c7fd1ea95",
+    "pdf/course-04/13_实验十三_阿贝成像原理和空间滤波.pdf": "d3e388a9ce3466e880128bfa7e0ce8a4eb8b363e680d35b891c6975c7466208d",
+    "pdf/course-04/14_实验十四_全息照相_实验报告.pdf": "4bb7db3ce5613d188ab50f094db2dfb6ae4b43bfedc9082694f3609b7084da60",
+    "pdf/course-01/多普勒效应的应用/课程讲义-多普勒效应综合实验.pdf": "5f378c78f6722d38fa851922e50a1cd01edf51706630cca25c8f8a4498ebd7f9",
+    "pdf/course-01/多普勒效应的验证/课程讲义-多普勒效应综合实验.pdf": "7067e45ab51d02dbda7ea3c88cde1cce844f6a97b59aa980d56bec8fb103e18f",
+    "pdf/course-01/普通物理实验1-数据处理规范速查表与报告模板.pdf": "2184fbb978bef61f60b9a386e1f0505f9f29fb4ee5fc7c8c4d0f75906a5a5014",
+    "pdf/course-01/热功当量的测量/课程讲义-热功当量的测量.pdf": "799dab272b166a824d2c46e25516ef74076e19fca56ad7deb7c5d3edbd8a0231",
+    "pdf/course-02/01-表面张力系数的测定(拉脱法)/液体表面张力系数测定-数据处理.pdf": "c352e061ee60295b29d7f881874b063ae3d0a10022b0da5ad653b060b6fd5d0f",
+    "pdf/course-02/04-声速的测量/声速测量数据分析.pdf": "7575c2be135d7150fa487f6e8d73cd11e7c81d9ea12946a23bae7dcf6dbe7e3c",
+    "pdf/course-03/10用直流双臂电桥测低电阻/QJ47型直流单双臂电桥使用说明书.pdf": "a48684c5e743f1e25ab2bcfffd787b9443e5a8b2d0fe3d638d30e831c26465fc",
+    "pdf/course-03/11RLC串联电路谐振特性的研究/DH4503 型 RLC 电路实验仪讲义.pdf": "bb754e2ccd77bcddbe750c73476ec4f683aa01451a16f6db4a4d9d48d09bad84",
+    "pdf/course-03/12交流电桥/原始数据/原始数据.pdf": "278669db74b61e85c056b33fbd79cd20c96cbe9f6e246b7bdf21a7945edd1390",
+    "pdf/course-03/13光敏传感器光电特性研究/FB716-Ⅲ型（光电传感器）设计性实验装置.pdf": "9fbbddfb7efbffed7d78719b9874885e1b8b5a6547f0be96cef51bf9a56b0728",
+    "pdf/course-03/13光敏传感器光电特性研究/FB716-Ⅲ型（光电传感器）设计性实验装置讲义.pdf": "c4ec7e20212736c9417b0b2c8f2702dbd3ab13285beb0727a8ffa7532b61a6f2",
+    "pdf/course-03/9单臂电桥测电阻/QJ47型直流单双臂电桥使用说明书.pdf": "7827224ebb781972aea07bfb61b150f643825b85315742a451db25ae835fff11",
+    "experiments/course-01/pendulum/assets/pendulum-overview.svg": "a62e8ffca502e5f6a408366e1a5d2ee3ae24fc89189fe252df9a71a3af3d258b",
+    "experiments/course-01/pendulum/assets/readme-fit.png": "c0e2f3f162f052fca78843c1e48bf2cc36577dea5ab2085f04b2f3acbe1a276b",
+    "experiments/course-01/pendulum/assets/readme-trajectory.png": "330cd9eb7e025c98272e8da52848d778469a28ac0974ff228e4ee7f5481e7634",
+    "experiments/course-01/pendulum/assets/readme-amplitude-scan.png": "7312aa6d7367ed4be84c5b8bd4e461120b15b625b99bd3b1a40a6ee14f6edff4",
+    "experiments/course-01/doppler-verification/assets/readme-overview.svg": "d2831f499c24b497bb1f3c24720c5ea73766868fd96c0ac9b2aed1e985c273c5",
+    "experiments/course-01/doppler-verification/assets/readme-doppler_fit.png": "2e4926cb41e08436405201303c5b75b2d0950e8cdaf88137f5d00b650ad13a15",
+    "experiments/course-01/doppler-application/assets/readme-overview.svg": "c9dba49e0fac5495d40b99d62b9232660f7665345df4ecfdde8ab87197ad2ef2",
+    "experiments/course-01/doppler-application/assets/readme-static_force.png": "7be310740d28a60fd3b72100057b1b462816e59ae8293f687ef099722a02a620",
+    "experiments/course-01/doppler-application/assets/readme-period_sequence.png": "5e2ada40148deb4d7c5345d5157b23dc6becd55a3d0dc79d8bfd654ab8b19ffc",
+    "experiments/course-01/newton-second-law/assets/readme-overview.svg": "f606381c6e92162479ad500fa66fda163454a4fd79b799c5b30bd3ad52e8be99",
+    "experiments/course-01/newton-second-law/assets/readme-force_acceleration.png": "d80ad81220e0fedb068d34d81627c54cb6e0c98956868b4860856b9ff611ed19",
+    "experiments/course-01/newton-second-law/assets/readme-force_residual.png": "69c2c24c03e159d08ac3d76a37854b78225d267d604932cc4a506f71bcc6b4b3",
+    "experiments/course-01/collisions/assets/readme-overview.svg": "b40dd59afa9d3ca8c22146a5f099ef0d2788c581c84dc97b7b1913540369399b",
+    "experiments/course-01/collisions/assets/readme-momentum_deviation.png": "ac37f38983e40413565bb69246d818a2f04f4d9d192a5076cecde173f8aa7d68",
+    "experiments/course-01/collisions/assets/readme-velocity_ratio.png": "6714fae20472d5f20fdb69db6f5f804c3a872d68403daa04ce03e896d3635e37",
+    "experiments/course-01/mechanical-equivalent-heat/assets/readme-overview.svg": "7e61ea79b22bd18ab76ed9ae901c4475c2369dda05351f85a4615621cda5203e",
+    "experiments/course-01/mechanical-equivalent-heat/assets/readme-heating_curve.png": "65c242d3161797fa07eb2820b7ca2ebec86ce07bb9aa5e826a383a18c3e7f827",
+    "experiments/course-01/density/assets/readme-overview.svg": "a80f0a1bb912069598c35608c0b2f22d1eb190d214fb00b56ee3469d8508fd87",
+    "experiments/course-01/density/assets/readme-solid_repeat.png": "d7fd6d07d467f48810233e7afc6b4e065525c92ba74113d9095ad0f476638f51",
+    "experiments/course-01/density/assets/readme-liquid_repeat.png": "5407ec55c3e2e46e6842cd8da439bf10d6af19e635185faf65b55afdf12411b4",
+    "experiments/course-01/density/assets/readme-apparent_bias.png": "1d006bf5ac39b5be61b4e02e87480fba4131e9380d0509fc08c5fe6774c4b727",
+    "experiments/course-01/vaporization-heat/assets/readme-overview.svg": "c476dbcee40750c9eccd83e02483565bf8ead735e11cb26fcba25a4304579525",
+    "experiments/course-01/vaporization-heat/assets/readme-temperature_sensitivity.png": "aa428d2e5504e0d4e7b25f53b34f3c3bb4facf4a503717aa9c1d718bf77c70a7",
+    "experiments/course-02/surface-tension/assets/readme-overview.svg": "c6b981eb4554875e24f1496f0fedf477563c9911f7c2664a87c1038a58d52995",
+    "experiments/course-02/surface-tension/assets/readme-calibration.png": "3408cec162b8bf04b834a2b6b8599b3a68b784f1de3362a4610f77b79fa16368",
+    "experiments/course-02/surface-tension/assets/readme-pull_sequence.png": "66143af8972eb31f72121900754c89a7c8a9f91fd8902235e40967040d14f468",
+    "experiments/course-02/young-modulus/assets/readme-overview.svg": "c9e9b11fbffbdb545f608a58a35d4f069c8cf5598828a1a795807bf295d17771",
+    "experiments/course-02/young-modulus/assets/readme-loading_fit.png": "89582a725849c2b4b203c41329cc1f35af0bf0914b1bb11794b8038db4ed6eb7",
+    "experiments/course-02/young-modulus/assets/readme-diameter_sequence.png": "2f8304760836b68944b5e2ddc14732672b8abf4a2b9a6d8b6f8d0bbcc3814d39",
+    "experiments/course-02/string-vibration/assets/readme-overview.svg": "fe287dd4baed95df5b5650d3174f0389f4ccdd7fcea4fd286adcb591ded99db4",
+    "experiments/course-02/string-vibration/assets/readme-tension_log.png": "ea84860a92c09262bef40e09ea186b04345bbf67d6b9bd646b6fb9d228b278ce",
+    "experiments/course-02/string-vibration/assets/readme-frequency_log.png": "3a662d5d0a74fc9319df5b8e0d32e25d088ecf340a9bb4867879f369f4ff01e1",
+    "experiments/course-02/sound-speed/assets/readme-overview.svg": "efc9487cafb74185e0c4476edbb4d8d18c4739e082c31f7923f8136922e629b1",
+    "experiments/course-02/sound-speed/assets/readme-standing_sequence.png": "fb7ab514b871975907b165791e0b9fcb7cecad9c73bcdd5ffe3bfe552bbdbde4",
+    "experiments/course-02/sound-speed/assets/readme-phase_sequence.png": "27717b3adfd14ca41f983dabc33f1a6c999890813bd6698e142deb33f7630518",
+    "experiments/course-02/moment-of-inertia/assets/readme-overview.svg": "4c99cca8e45d5c13f7cd16c7662aeb762f77ba0ad8a171333aa598165ad32add",
+    "experiments/course-02/moment-of-inertia/assets/readme-parallel_axis.png": "97b0804e5c213a8a4db591a19f21b6ca3ad6bfa273973132f86a96f87ddcca1e",
+    "experiments/course-02/thermal-expansion/assets/readme-overview.svg": "eb4d464a9e196cd1ba1eb412de7374ed27b6997750ff6c558097619f34dba575",
+    "experiments/course-02/thermal-expansion/assets/readme-expansion-fit.png": "c9bb3bf130afcb02712c11144b8d400ee6377fc8e67969390e36f7436e4a289d",
+    "experiments/course-02/thermal-conductivity/assets/readme-overview.svg": "0dcf08c6ab23f9ef9764cdce7535a33345a0152e9368ce65430fe765e72f68ba",
+    "experiments/course-02/thermal-conductivity/assets/readme-center-fit.png": "a226e60e755fb65ed3f2990720a5bc366fb31226489d9ae31f3226e3938b5d26",
+    "experiments/course-02/thermal-conductivity/assets/readme-thermal-difference.png": "b4ffadb5631af8cb9e1da3fe18e821d72b930af285bec87af8280205c3dc9567",
+    "experiments/course-02/liquid-viscosity/assets/readme-overview.svg": "889168c80a792c0b166d01d1d11d82aae8f34977be92c23b3cdc873427393b0f",
+    "experiments/course-02/liquid-viscosity/assets/readme-cumulative-fit.png": "172ac5ab9b9f21c4ccc0380c37ac1fdeeefb7f606427439d46c92d8834752291",
+    "experiments/course-02/liquid-viscosity/assets/readme-single-time.png": "f2102bfeeb8423a06ff8a53cc9037f9e684920d8b43f2485de25fe2128268636",
+    "experiments/course-02/pohl-resonance/assets/readme-overview.svg": "e17578764d8d1920f4bb05325d3368f2da96b38182c7e2b9e40f6a0ec6a5f2e4",
+    "experiments/course-02/pohl-resonance/assets/readme-decay-fit.png": "54af3126435fefb883d1b339293f9f70c2217b05c14e3fe91629efa9d737c35d",
+    "experiments/course-02/pohl-resonance/assets/readme-forced-amplitude.png": "9ccbe81eaa796f785fb0a98ebdeadaab0095a46e65fe4cf087b494c1f1b3fccf",
+    "experiments/course-02/pohl-resonance/assets/readme-forced-phase.png": "0110eee614a3fde25e1c6700c1b301d740163c782d2ce1ed40da63608f5596f9",
+    "experiments/course-02/inertial-balance/assets/readme-overview.svg": "3644ddf2563bc3fc8107bc7c8849519fa1c9036fec36e64ebd76a7a162b3d64d",
+    "experiments/course-02/inertial-balance/assets/readme-balance-calibration.png": "1f3d0d6c9aec5510615a6601569d8b9bbe54a8a8b8de868d008cd031f2a06829",
+    "experiments/course-03/multimeter/assets/readme-overview.svg": "5d8c09c60e257a9aec235dbebf406559c6e93379e4674f81858b8a33ffe5dbe7",
+    "experiments/course-03/multimeter/assets/readme-resistance_digital_deviation.png": "2c2145c986e72f287675b5e61ca845648b39d8b9838f7975d1f11e29f0ad438c",
+    "experiments/course-03/multimeter/assets/readme-resistance_analog_deviation.png": "42fafdb6a399c14758752ffe7a3fe9e94d5c596da57c6de02b53e7f76310b631",
+    "experiments/course-03/multimeter/assets/readme-ohm_scale.png": "9dbe488ad3abcbda29992eebb0598775ba5131105a75bfb28e28f85cb4c71729",
+    "experiments/course-03/current-voltage-divider/assets/readme-overview.svg": "fce2fc65f0ff8ff0a4bdb9b80e34125b598da5c8ee5b653e7eff3a9aebb1d7f2",
+    "experiments/course-03/current-voltage-divider/assets/readme-current_K0p1.png": "759c74c09e2d389ffa6f71f84f77a71befb5d0f13b5869f04ea7c40efca76501",
+    "experiments/course-03/current-voltage-divider/assets/readme-voltage_K0p1.png": "0dfb2f3f7859a3c5db06b84753137c8316a1fd663c231a7ce90e08c4b98f47fb",
+    "experiments/course-03/current-voltage-divider/assets/readme-model_voltage_K10p0.png": "fed3893602e6769e40221de9adb9972320c54916f0cc0c45c0dc34eb1e98cc55",
+    "experiments/course-03/electrostatic-field/assets/readme-overview.svg": "a4d99c33a543e3c9c85f6cabcec3f1a8eabcef1fc09408d5e15a9ab6173b3587",
+    "experiments/course-03/electrostatic-field/assets/readme-linearized.png": "c8ea104e9859b05b6a8db8c28390409a87a1ef5c21de99a68c7eadbb943e1dd0",
+    "experiments/course-03/electrostatic-field/assets/readme-potential_profile.png": "53f7241d63b0fdf92cebc8251a0c6d9430dc92d30fb7308582cbab1be92a461e",
+    "experiments/course-03/electrostatic-field/assets/readme-field_profile.png": "0de1be3ea414eb0e29ec5365176fbf46fb63aaf97a522f4107d35fa33eb79ab8",
+    "experiments/course-03/meter-calibration/assets/readme-overview.svg": "315dffd7d83bd400c3da74f8188610587ff6dacdb970b2fab75ab55442570f13",
+    "experiments/course-03/meter-calibration/assets/readme-current_error.png": "9c9986be3a926a51ebe50d231b2f15dcd0e73c6bf94d54bb08bb0c17b4833b4e",
+    "experiments/course-03/meter-calibration/assets/readme-voltage_error.png": "1911355acd207b657e4c30fb7bfa4419c12b2193bc82a677890e4361bfbb7f3f",
+    "experiments/course-03/meter-calibration/assets/readme-ohm_model.png": "de4752e56b989669e7153a7cc49ebe329700e37c06be8ba0ae3256dab74e67b5",
+    "experiments/course-03/hall-effect/assets/readme-overview.svg": "64e56623d78f72cd1179bbbcea88b1dbf09ad3fca4e451d7f564b9a3bbe247b3",
+    "experiments/course-03/hall-effect/assets/readme-working_current.png": "0939e39f320bd9fd54f80fc53492dd46325d9590b5904fa9ba022076ea695310",
+    "experiments/course-03/hall-effect/assets/readme-magnet_current.png": "5ed3a51a55c04f1d856d1f6bdd9d4bdf4cb4c56e1ff408b7abf139f7699b75f4",
+    "experiments/course-03/hall-effect/assets/readme-relative_field.png": "e827456b5387a9067c2e11f520635b1e3c4edb2cf2dd07dce172c11211d63534",
+    "experiments/course-03/resistor-iv/assets/readme-overview.svg": "6077849a74f93145b79d2bac5d9cb764a3a4bab7564409d7b306645f53d14ad4",
+    "experiments/course-03/resistor-iv/assets/readme-internal_R1.png": "e5a66034ae09df09d217fca05aaffb707fa8edd4801210d42eebf4c8f7fb405f",
+    "experiments/course-03/resistor-iv/assets/readme-external_R1.png": "76e63392cd1f35c1a4e8365184f6cdd6268554860e38d1478cbaaf5c66c5d8c3",
+    "experiments/course-03/resistor-iv/assets/readme-diode_log.png": "e94e5ed34acf83467e3204748bc44a9adcfb847b790d534532b7d07b083867bf",
+    "experiments/course-03/magnetic-field/assets/readme-overview.svg": "10a65b1c2cf0119c431f69e23cdf24054385bda1c249b943d0fb96421627b44f",
+    "experiments/course-03/magnetic-field/assets/readme-single_300.png": "c899a6ff8280d7680e15ecebe84a5dec8512661991141e4827917be3d831e834",
+    "experiments/course-03/magnetic-field/assets/readme-double_300.png": "01b9e978e5825e7a6f2694f2d4be072b648ee471eddf6e9d22643d852c5e9d4f",
+    "experiments/course-03/magnetic-field/assets/readme-spacing_1.png": "4b16730bee47a6a42764c2167d691003d51611c9219c93c42c3238d482f06a62",
+    "experiments/course-03/oscilloscope/assets/readme-overview.svg": "830a23861d84dc379071d0ad40bcc1f393a93925e20b89873ba54f3623aa875a",
+    "experiments/course-03/oscilloscope/assets/readme-sine_wave.png": "1747e9e31f31cf1d336aa0c9a0b974756a21fb24d83f536b491599d90c8f3f06",
+    "experiments/course-03/oscilloscope/assets/readme-triangle_wave.png": "d4e8a5868dc4980580496506cc4e853835fca345e4df81e3a0fea13750bf3d97",
+    "experiments/course-03/oscilloscope/assets/readme-lissajous_2.png": "9e56f1c5908e192c364db2ccce8f564c9f3a10bb3ea8c39a644f770dd7585d26",
+    "experiments/course-03/wheatstone-bridge/assets/readme-overview.svg": "dadca4fb9760fc649da6a989fbb9fd50465b77446059e87493204d1c82e27eee",
+    "experiments/course-03/wheatstone-bridge/assets/readme-balance_M1.png": "382a49fca2ee9857d8d00ea5b1e8424b53b089e88328eeddc6d080074807672c",
+    "experiments/course-03/wheatstone-bridge/assets/readme-balance_M100.png": "a068628522c44fcc16d0b27ec66c1aa44502267050b96fd493b8eb55b8a54a22",
+    "experiments/course-03/kelvin-bridge/assets/readme-overview.svg": "a202709851d125133a3225e644875e08d15d2f23a0cdace36b51b550ac92be38",
+    "experiments/course-03/kelvin-bridge/assets/readme-R_length.png": "32a4361bc4da48893b7f15ee96ce49657bfcd3198ae9024373f4b13912795fba",
+    "experiments/course-03/kelvin-bridge/assets/readme-rho_length.png": "4c6a5c2e4667d83f74a1b3d3ca38a39b88f04a7c312825f5999259e9e2c9ea97",
+    "experiments/course-03/rlc-resonance/assets/readme-overview.svg": "06be39a64a82d6df66ab8cfae5204ec4cd98c96ccee6d4b4da4cdde502fc7129",
+    "experiments/course-03/rlc-resonance/assets/readme-C02_R1.png": "babfc92b5f0815a884abbc93514a4732896412ba93554240ca2237a2ce2fa5c0",
+    "experiments/course-03/rlc-resonance/assets/readme-C02_R2.png": "a0456487f488df1751b3ce4f905412113ae42a249e22486a841b79f70264b8dc",
+    "experiments/course-03/rlc-resonance/assets/readme-model_Q15.png": "dff0af5209dcea55c5fe6d712f3723c325249c7955f274fc38235343d608761c",
+    "experiments/course-03/ac-bridge/assets/readme-overview.svg": "a8f4a1d49cfe4aeba0eae7a399a6b509add240bd4f75b5b85211d00d627bbf3f",
+    "experiments/course-03/ac-bridge/assets/readme-capacitance.png": "a6ccdbb865a04ab308374620b39d1c6f524458872b25cb2fcc5dead3fa2756ef",
+    "experiments/course-03/ac-bridge/assets/readme-loss_resistance.png": "52ddb0bea5a800ee8b3386baa388556b339e1a761149f38a803952c1af63ca5e",
+    "experiments/course-03/photosensor/assets/readme-overview.svg": "a6369593074cbd1e50ecb62fbdee3eeb7326e0410c0f5ede217fbc1062f8e9b1",
+    "experiments/course-03/photosensor/assets/readme-current_distance_common_load.png": "2ffcb8e75cf5f6493574bfbb27e7316ff0052a7aadff6b6d6511582a28493451",
+    "experiments/course-03/photosensor/assets/readme-L0_circuit_difference.png": "dd44bff9c2c57ae547e112d3e01798ef05b94882e992701685af802b7e71fe21",
+    "experiments/course-03/photosensor/assets/readme-ideal_a10.png": "1c632b57509ad767cb4be61c5216c19958f522db6155374f47140bafde718e63",
+    "experiments/course-04/spectrometer/assets/readme-overview.svg": "81733f11bc50d68bc0829c4c7a95cee8622c2c7e45a0b2eb8942e3349913dfad",
+    "experiments/course-04/spectrometer/assets/readme-angle-repeat.png": "b738ba7fe928135de50ee0e76a19e69564290f013feede0bad576251f1fff08b",
+    "experiments/course-04/prism-apex/assets/readme-overview.svg": "6c72d48005c838da554a77297292e8d04999818df6fb3b992eb52ee79ce5fbce",
+    "experiments/course-04/prism-apex/assets/readme-angle-repeat.png": "8200776d97c73a1f1fa62c7884db506f859a5dea565196b4c1631fa5e3a7c0ba",
+    "experiments/course-04/prism-refractive-index/assets/readme-overview.svg": "9b824858c3ce17e7daf4f7365251fa0d38c333cbf7c8de19a7c6b230de1dba01",
+    "experiments/course-04/prism-refractive-index/assets/readme-angle-repeat.png": "597c57194562677209f5b92d21e38f7cf46d8f8f62d97c6368d8969849d28779",
+    "experiments/course-04/grazing-refraction/assets/readme-overview.svg": "26944e7413411dfe555203d3396035a7b5f195e13dc54bdbcddacf6e4b54122e",
+    "experiments/course-04/grazing-refraction/assets/readme-angle-repeat.png": "64e028ef5309feb3a97fedece0071ac3632e3cc98ec1f3427316d4f14a2b7764",
+    "experiments/course-04/transmission-grating/assets/readme-overview.svg": "def67677493a3a65d1341c46e6052fbbaedefc92620da1f21243a574f8da460b",
+    "experiments/course-04/transmission-grating/assets/readme-grating-angles.png": "72f63df1a5d0ecdef02de3f613cec9fe8ad2d103dd97c237c03b574cf23b9888",
+    "experiments/course-04/optical-magnification/assets/readme-overview.svg": "1f33045aae03e4f029278d5c1f5d33f4d488254c5dffe6e0477bff26aa40f9dc",
+    "experiments/course-04/optical-magnification/assets/readme-wire-repeat.png": "299257f79c5da3b38f7ac480032ecdab28cbb96e2b5fa6ad7fe7f861693f8987",
+    "experiments/course-04/newton-rings/assets/readme-overview.svg": "a3d8f34c26da679d6a5b7fe614ab4eb5ccb04f167afbdd56401429d929ae3aa8",
+    "experiments/course-04/newton-rings/assets/readme-ring-fit.png": "1ca6f9c060759c7d0765b661b822345eb0c0150dbb7b4f0bb8b27e78f3be9df1",
+    "experiments/course-04/newton-rings/assets/readme-wire-repeat.png": "cd89c7f83aa1359b9bcbf7800940e972d3c426d2a5187de8afe17fde3cdae362",
+    "experiments/course-04/michelson-interferometer/assets/readme-overview.svg": "bd2c8c6aeef37d7b4b7f362b9187ac82a44692bd4a1c09b8a09bc78cc7720f20",
+    "experiments/course-04/michelson-interferometer/assets/readme-wavelength-repeat.png": "d15f952f7c98b27dde7908f615b201c609bf6da102e2cba4b09693cdc5946867",
+    "experiments/course-04/thin-lens/assets/readme-overview.svg": "62c14839051b8cf4df7a077fa4b44b1f79c2f93a4b2874ffe21c602518574bf7",
+    "experiments/course-04/thin-lens/assets/readme-conjugates-repeat.png": "c3ac61c4391ddb44156d59bb5c9ad5782a394651860de7ce38faabcea486cbef",
+    "experiments/course-04/thin-lens/assets/readme-concave-repeat.png": "86753dcacf161638529755fce959653459d2459b31bb80b2478c1ae839692abe",
+    "experiments/course-04/polarization/assets/readme-overview.svg": "d3d8b957ec440408977ae6f19c3b3249f7623444ba6c27263fa91db1778d0425",
+    "experiments/course-04/polarization/assets/readme-malus-fit.png": "9c442290d9c9c08cd740125efaa178c50023ee833a08509ebbaa865e24205140",
+    "experiments/course-04/optical-rotation/assets/readme-overview.svg": "c0b071dae28a8602e10db25aef5be8ad5fbee3c6c1f78f663da6fbcb51163100",
+    "experiments/course-04/optical-rotation/assets/readme-rotation-repeat.png": "c97a73334516ad73a6f5d402e5d757e45fefc45a2217821943b504e5db5e7979",
+    "experiments/course-04/single-slit-diffraction/assets/readme-overview.svg": "ab2208950ac4a62303c38ddc61e3af1182fa21f307b6e3f96085200c7fb18698",
+    "experiments/course-04/single-slit-diffraction/assets/readme-dark-fit.png": "6acbd45c52cf55e8eb9c7170c0f6903676eb7ae8b3b966d65c268892614d27f3",
+    "experiments/course-04/single-slit-diffraction/assets/readme-scan-observed.png": "b98e4bb003426c8f2d92d0d45fe971f05425a874c363f9b8536ed3e2ef6bddeb",
+    "experiments/course-04/single-slit-diffraction/assets/readme-scan-model.png": "3cb7ce634fe2acf5d1d2645031cb3bc236c365f9248f12ca25cf5e5cbb17c71b",
+    "experiments/course-04/abbe-imaging/assets/readme-overview.svg": "7d1d0b9ba1a0e26b12e6befc3ad0e55c82f9982bb218a830e4dcc94181d53392",
+    "experiments/course-04/abbe-imaging/assets/readme-spectrum-fit.png": "d17f54021498dd7039f6b7a8d0aba38c9e684845270c279eb59c0620f5a481ce",
+    "experiments/course-04/abbe-imaging/assets/readme-filter-visibility.png": "ac8736f560b7f8dcdce18ca01d1e503294af8a9ecb85763d7648cf75b41b0b14",
+    "experiments/course-04/holography/assets/readme-overview.svg": "b9756b56cf90ee3823ee9f7ca07f32cf920f0f5147280b03651b1cf2d0ccf54b",
+    "experiments/course-04/holography/assets/readme-hologram-ratio.png": "f3bc8ae52346c4313d9ee6703481d5a894820cc7720314baafde7e298ebbbc32",
+    "experiments/course-04/holography/assets/readme-hologram-magnification.png": "c75ab4e3a7820c823c772bb0b49afb8e2bd8219737acae4fc2642567b20921f3",
+    "docs/simulation/series-validation.json": "2ae01a2872fffc4a5efa169e68dad344e5c00e67482f0682780e1d150f539706",
+    "simulations/pendulum/app.mjs": "a23570bab007ba715e5bb27c84770c26effd6d73f462a9406c7cd7e79d577e5f",
+    "simulations/pendulum/chart.mjs": "35b3acfdedc7cca02a05e05f388a102f938a2abf9277ce74e145e0d023e661bf",
+    "simulations/pendulum/lab.css": "1da437b9154adaf04e754c6409b7762850e20b2eefab137f3b2c7f0baf4c61e9",
+    "simulations/pendulum/model.mjs": "c6f9abf87da6ed6716227bdf690f9a2c1af4316489308ec9d756fa1ff7c0aaee",
+    "simulations/pendulum/observations.json": "8b2aace51023b2588f94ff4ef3870733d488d40b6ba022c02de0f91ed0be7e4c",
+    "docs/pendulum-references.json": "c3ca6854e3d0233fff4fb30c6e0176e57e3c0f6e7ca8a98f39bed110b8db6dcb",
+    "docs/pendulum-references.bib": "68c60d2e3a04a5c459e1d4c5700d985c3f1727f97e76d650e0afae31487fe576",
+    "docs/simulation/pendulum-reference.json": "762a814bc4e61bee81f2fd3c2b8a700052b512b9686119a3f9cb6a659c28980a",
+    "docs/simulation/rlc-resonance-frontend.json": "2769eff0e7c71e7f37c9748acc24668970c987783949b2661c82037a67cf0580",
+    "simulations/rlc-resonance/app.mjs": "0bdfb307ec5e3966332d83a7af9c54aa1ee02a88f423f362b70fa19105c857d5",
+    "simulations/rlc-resonance/chart.mjs": "c249b50b2e5d611eb32d23c7ded7da2c3d2e50967112443b51dfc0aa1fd594b2",
+    "simulations/rlc-resonance/lab.css": "e437cc4bea179e80dbe87acbf93a77c46df9d44d89c51287eb6f7ffb34df42ec",
+    "simulations/rlc-resonance/model-spec.json": "6c7c3a0d57b721f87a0905b92d4fbc2cba6b04a4c0f810d863a160b82ebe7027",
+    "simulations/rlc-resonance/model.mjs": "062174065348d336a5ee701514d32801f1118b3073d8eb93944e3867be4e61f8",
+    "simulations/rlc-resonance/observations.json": "1a3f099e84a5f36f71dd5610a180d59d21eda034150c7a3f6bb37fddef8ddb7f",
+    "docs/rlc-resonance-references.json": "4ed0ea5be6f47c4da682fece507d89ecfd9f4e12e245bb892252121451b3949f",
+    "docs/rlc-resonance-references.bib": "c56088943d95ed28fb8b17503987e37b4f6b0dd16cc1c7fc6e57e9a13047687a",
+    "docs/simulation/rlc-resonance-reference.json": "9e5efa8293cd532a88074e0a33e6ecbab7b9ed1f59e6e872d3b9fb5074f3cff3",
+    "docs/simulation/newton-rings-frontend.json": "e4a7d620380f0cb10bebda843b1c6fec0d16de65378e038a5ced6f48a8a4154d",
+    "simulations/newton-rings/app.mjs": "aa687617ef93d42aea6d4ceb33a3c74ab07e8b93a1a534d1cf8caecf06888670",
+    "simulations/newton-rings/chart.mjs": "64a2c6372011f18a5b10856f98abfe0093836be70db3a4362bddc69619a263dc",
+    "simulations/newton-rings/lab.css": "04c47b596897607b8f14bc77ccf802bfd7354dc93c90a3fac325e1336c9da586",
+    "simulations/newton-rings/model.mjs": "7f69cdd69e76ce40bf4ed2ef60858edf75461b0a1ad62ff7f199a237ee9230ee",
+    "simulations/newton-rings/observations.json": "5b866d7cf18d86ad1fa85aea06b72996457b01507fee39acc343e18c6b0a60d9",
+    "docs/newton-rings-references.json": "d6f701bd38731ae94eb476f6b9afdbdf49ba996d6eab01723c0ee89c3c9a9188",
+    "docs/newton-rings-references.bib": "2b6ba51b7d9d11f7fcac7abbf5fdf27b9c05d654210c644f5f6a18b3dff5b806",
+    "docs/simulation/newton-rings-reference.json": "c2ed28dcd7f54d6017216eb78a79dbcb129f14d7c4efc8fe6c49b2be224fdfda",
+    "docs/simulation/string-vibration-frontend.json": "480dba11c60b14580c645f2ed2d32828c3deb4ea7e07d8da0917ce9ecee25bfd",
+    "simulations/string-vibration/app.mjs": "994684ceaac79040baf0d27387883e400dad500a0ac94286af56eb619a39c9cb",
+    "simulations/string-vibration/chart.mjs": "c82ef793891457129411c144904f8fd2a61d67ac297f107beaf922bdf2934964",
+    "simulations/string-vibration/lab.css": "8a82b872776aeb4b23a981fede4d6f8ddd3eb15c661cefd9219669b91372ad16",
+    "simulations/string-vibration/model.mjs": "693e2b97128c108a3f47f238761105cd92b3a8ca05e28c68fb4f969af5f7c15c",
+    "simulations/string-vibration/observations.json": "25ff31943c00eedf731aff8e1a90ab205b0afdce184539ad8e58636237d22ed3",
+    "docs/string-vibration-references.json": "77a7f44e5dd745bc7278a32fa3c3787b17456f18cf07f3290606cf046e8c875e",
+    "docs/string-vibration-references.bib": "00d9d103971fe52d93ab9c300a920360ff8847f9cc449407e4347ea471cb3af9",
+    "docs/simulation/string-vibration-reference.json": "d236b485c019098c737e91f8e33598f0df6b889b20dc439f1ffaf01278802d34",
+    "docs/simulation/density-frontend.json": "bc68bba8b6dc0e533e02be39c3985b7a3975b1442fcd242f5be46a03544600a3",
+    "simulations/density/app.mjs": "8c28592cbea8bf0597e98feabe75cdee46aace9fd9496bdf7bf0438520f49f5c",
+    "simulations/density/chart.mjs": "c82ef793891457129411c144904f8fd2a61d67ac297f107beaf922bdf2934964",
+    "simulations/density/lab.css": "76a8d2af1c1b9d6a2b9d5dd4bef88e1455ddad05cf1d93435d94a5825a01d82f",
+    "simulations/density/model.mjs": "08749c6bad11f2400256c717e8571a34514635d3888ead6f7751a12611659ebf",
+    "simulations/density/observations.json": "4c7bd685dd0fb9b23e227e9c6d7eac4b16cad75a4246b899971482118dd6e98f",
+    "docs/density-references.json": "8f62aaa8b29b0725970431695d74c782b88225fdab6699b0e29393af06cec423",
+    "docs/density-references.bib": "271b9f26a8f616b132c0a353ea0387c7bd3c441d4139fb0d043b18c54e5e47cf",
+    "docs/simulation/density-reference.json": "e03dabeaf15fe8438a76392416fa778ceb3e769b092b32b7aa49ea5525b4efec",
+    "docs/simulation/collisions-frontend.json": "5d2da3e8fdc51899c487ad434c2f06eac8ca1dc0df2579ddbbade318ab216ed8",
+    "simulations/collisions/app.mjs": "948ef033a82e85798f0316628897b3b96a9a6e5d34972eb626b3d160bc5c9c54",
+    "simulations/collisions/chart.mjs": "c82ef793891457129411c144904f8fd2a61d67ac297f107beaf922bdf2934964",
+    "simulations/collisions/lab.css": "72d31d1a5021ce40610483f0cfc6a4da8262b10552e14731cb61d339efb2f5e0",
+    "simulations/collisions/model.mjs": "a8d8641d062bc2ca3277d9cd79f647b0420c32a36c86d9bf00dd3321205ab6b8",
+    "simulations/collisions/observations.json": "10514f6b8bfbbb2800f3cfcb85cfb737392447b6d9d52aeda65237f9d9273ef5",
+    "docs/collisions-references.json": "5d3b1d9310fac99b791ce0f7c293d60f3d3e4232ab632471a2fde93bb9cd6aa3",
+    "docs/collisions-references.bib": "35d6c0b3e565d06aa293b0c28442440cebbeb051f674f00fd9fd0d8f1fab4a07",
+    "docs/simulation/collisions-reference.json": "cf2746a38cbedb3ced667192510cd5603b57bb1844f6aac1ee8b68c3c1166664",
+    "docs/simulation/newton-second-law-frontend.json": "78bb566456860954fdeffcb9a0cb6f07a896671b22b8e6901e1644aea1ab3ebf",
+    "simulations/newton-second-law/app.mjs": "f10f165eb90aed15b310cdfe7f0d468bfe7ba5d65910b29dbc832f3d042b852f",
+    "simulations/newton-second-law/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/newton-second-law/lab.css": "2923d50518506aea46e2fe615c95f6d7d428b2d1975e8fb997f0f7d84dfbd7dc",
+    "simulations/newton-second-law/model.mjs": "eb53140817a489ceaedd03493629a17bc872c57f9644669acf0bb68c1fd21089",
+    "simulations/newton-second-law/observations.json": "0c66d19bcd8d1318fe187f030b3262506c758f2688839c3b76ffe589fdb73d9d",
+    "docs/newton-second-law-references.json": "905410ab9513a1a141461f3bc9c8402d3aec95b8a50ed86599506130887c8492",
+    "docs/newton-second-law-references.bib": "e6ee1ef43d20c967732d72c4107a7c040d2ecf2623b28f1544ed1506ae88a0c3",
+    "docs/simulation/newton-second-law-reference.json": "c2562a055c6cfdd668a7dfae36d67c771b7dd945f66d4e95cf7e1ba38a39ac29",
+    "docs/simulation/doppler-verification-frontend.json": "cb2980b2a9f78346ef33a2d8b258681eff7106d192f720c9fdd9f089073ad736",
+    "simulations/doppler-verification/app.mjs": "40787712cd146c6a8412e2db62443c725f0e7458d98558cedf6e59d8b340c32e",
+    "simulations/doppler-verification/chart.mjs": "f9a0b66185555009bbd44fb2a89dd9ef4f13fc7297798a4a3f9691290588704c",
+    "simulations/doppler-verification/lab.css": "cf56841e0acc54d25ded1a850c7b7d0930cf7406dd500934f04a8e68f11dd097",
+    "simulations/doppler-verification/model.mjs": "7cef71f0bc35dfd392e4de60b1ba0dc8e264dd4080343297d48adb54cd381342",
+    "simulations/doppler-verification/observations.json": "3129fde75173aa667e1a0c8337dd44ffba430486caa6175950736362e00fe19d",
+    "docs/doppler-verification-references.json": "df128e6d15c366a1823aa34b8348417a91f8f57bf9ceda61eaf456801fd25c0f",
+    "docs/doppler-verification-references.bib": "786e688e4570296e79aba0f175b36e47cad3d6a41985752d8a2e0f32bf970194",
+    "docs/simulation/doppler-verification-reference.json": "82fb3c258340e87d4050c91d90c04d19b2999f78321440724de77f8217e33652",
+    "docs/simulation/inertial-balance-frontend.json": "3cd315ac817af52b7f32bf104e092a1f9665f0efb2c071bc2f26abb6b93ac311",
+    "simulations/inertial-balance/app.mjs": "5ac405e97f015e83023290cd2d80bd8a3765a3f86ba5a8e0dc6955da9e826df9",
+    "simulations/inertial-balance/chart.mjs": "edb906f670c86c36474f145dd4e4040a1c5c1b0efe973662961cd42bc15fc50e",
+    "simulations/inertial-balance/lab.css": "cf56841e0acc54d25ded1a850c7b7d0930cf7406dd500934f04a8e68f11dd097",
+    "simulations/inertial-balance/model.mjs": "a9cf6dffa08bab8f2e0fcf20a9b3b2fa68f070b5eb8893a82373e3f2ef6b072b",
+    "simulations/inertial-balance/observations.json": "c8a2aee59dce52447b3ee85225ff3781f4c0f575f3d5f93257e287140a4e6c41",
+    "docs/inertial-balance-references.json": "e06ed534c42028436215b1a8f6ef3624f7c02d7478e81e9a0f152f83d1c457b8",
+    "docs/inertial-balance-references.bib": "1f58814c56536edd984bcc95a8b8e73acbf1808f7ee00a22958a761a4d8abb04",
+    "docs/simulation/inertial-balance-reference.json": "67c95280f466d0b05d60224d168d603cbbb765292c0893b4e31cc2ab98d86d72",
+    "docs/simulation/thin-lens-frontend.json": "e0a32e5736d30fab511cb5d1cf09f0c9179113505217d41c74e02f8414cdc730",
+    "simulations/thin-lens/app.mjs": "6edefa8cc6bc8ff210f0349bb91700fd3304822d5b3f54c36ab857856d4c48ec",
+    "simulations/thin-lens/chart.mjs": "e579faefec314cbb328463457b8027c26d3c830da56a483a5d1dba3698e57201",
+    "simulations/thin-lens/lab.css": "48ed8ac294f6e59b5030b86bb1759771c9438cb2eef10227aa86f3e80cc2d07d",
+    "simulations/thin-lens/model.mjs": "13655a921f9ab0bdf801b28de35f097c2f4d83510f2a86f3fbb44d4aed344814",
+    "simulations/thin-lens/observations.json": "f0d6bf9a84a75aaadbcac2b0b68186ea84778520fe705dec836f01c118cb882e",
+    "docs/thin-lens-references.json": "0ec521fc14a929bb79e4e0b0120039cb123530e1a5bebc18582d48c7f53bfaec",
+    "docs/thin-lens-references.bib": "7955d8c9bc8fec01421164b8ef9fe5d18ec40b9796808877c3a53632c28be34c",
+    "docs/simulation/thin-lens-reference.json": "8cbc1eef9545da7827d66842338feb9f175ebb2464aae22685cbf484e3c460e5",
+    "docs/simulation/single-slit-diffraction-frontend.json": "22fdba773c0c7967b08a3cf360c79fb5d36a4e71dfc1daf7e5f360357758c1c6",
+    "simulations/single-slit-diffraction/app.mjs": "b9e28f388b81249a5957cda8524510799cbda9a95d831b4a14c069eb8252348a",
+    "simulations/single-slit-diffraction/chart.mjs": "3f923dc9a51225ff63c7e6379aab231e5586654f7e43d67fe11530e21f893f07",
+    "simulations/single-slit-diffraction/lab.css": "cb522360179f29fdbe39c933213bc377b0ab4c2b577adb5d498706173c40f321",
+    "simulations/single-slit-diffraction/model.mjs": "792ee087eead4fc751640f2045be4ee029810d685d556c0e5802b31a8b7e5e86",
+    "simulations/single-slit-diffraction/observations.json": "773815a80d13c803abae6942257894e6cc8e884db627c1c971cb4e6a0992dbfd",
+    "docs/single-slit-diffraction-references.json": "deb98ebed698c14e4666cc007728216ce0417968349ccd30a6e830cb88326aeb",
+    "docs/single-slit-diffraction-references.bib": "1673c9a54645062d5c79b4fcab006d3add9b859c1bc512664a358ebe3237d1f9",
+    "docs/simulation/single-slit-diffraction-reference.json": "938d24baaf094f649dcf0c111cea9ef3ab7d8ad04d678e3f6b53e4aa98c410b5",
+    "docs/simulation/polarization-frontend.json": "19effc7da5adaa423c5a59c91af6d3fb73d155ef863a5f68f72c9b92a5678cee",
+    "simulations/polarization/app.mjs": "6cf5c3419cee65ea185e36fdf8093b72c6f56ccd3ae6babcda6f91374ead0905",
+    "simulations/polarization/chart.mjs": "d8ede33d60f3aa0fc4b0fe4f52ee4151d369927b1abb08b44507cde65135d90f",
+    "simulations/polarization/lab.css": "44775a742344aa00b5998f2697a5cf4129789e42174cc33a3346d4cd646f5428",
+    "simulations/polarization/model.mjs": "e0e0c9a71ea742242a3593c0403db9823e3026a35184a20cebde227012f31298",
+    "simulations/polarization/observations.json": "a9048b3d478f79d9161f7761dc93ebee1186e6707b39fe91ccb917a0c993c984",
+    "docs/polarization-references.json": "25e0b77b66b3c8baa884f98b08a4cc8971baf6cb492b6fc911fb12318f506161",
+    "docs/polarization-references.bib": "3f9fb9312b26c5308b02bcaad9130ffd85f703310cfc8c1b9f5eb539059456ad",
+    "docs/simulation/polarization-reference.json": "dc6c0e54f537d477b73a33347f225be5421dc95314c8a766ed92526ebc226ccf",
+    "docs/simulation/current-voltage-divider-frontend.json": "940de351b18795fc75d2448e238e03267f9e21dc11119d6fedf7dd9e94e5cc7e",
+    "simulations/current-voltage-divider/app.mjs": "5c4b32f2b1c869b67f7fd0c343c536940a7388adbd3a2fdc512309f5109aa727",
+    "simulations/current-voltage-divider/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/current-voltage-divider/diagram.mjs": "9ab68efa69fb2ec8c76918176eba48407647c8056d2f57831ab013ef7acde09a",
+    "simulations/current-voltage-divider/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/current-voltage-divider/model.mjs": "4d01a6a2cdb39662a3213dac38c758e961f9bbdffc73e9a72a9d1d413189de2d",
+    "simulations/current-voltage-divider/observations.json": "d3b46756a7985da13e5defe4df56f0f9aaa2d2537da0a06c7f3887cd8eee3e03",
+    "simulations/current-voltage-divider/ui-config.json": "9e5ce302a6d7a1e5f4e85738989a88003cb0680f2c26843a603dc4c5408bb4a7",
+    "docs/current-voltage-divider-references.json": "f7b307fb900244e666e8c53bf406845a94be668a977c9802d2aa2d263a32bc09",
+    "docs/current-voltage-divider-references.bib": "054615d2eac740faf2350548a50910887537fb54f5b97c17040c04b3a4c0cae8",
+    "docs/simulation/current-voltage-divider-reference.json": "1b407e55ca747910763ba98b589fcae44d5e19e786f60d8e7377bd7eb3b5ead4",
+    "docs/simulation/resistor-iv-frontend.json": "a985444454b58531d5ddc1ed0eaabbfb3a20c220a0163f6d7ea9d66e9f53b7be",
+    "simulations/resistor-iv/app.mjs": "5c4b32f2b1c869b67f7fd0c343c536940a7388adbd3a2fdc512309f5109aa727",
+    "simulations/resistor-iv/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/resistor-iv/diagram.mjs": "b3ff40b865451bf82be27d1be24802922600a4caa178a28151aa17bc4c098570",
+    "simulations/resistor-iv/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/resistor-iv/model.mjs": "5fc0acf17358b9f629cf549acc1f484fcda4b03111eab6500a88aef58ab048ee",
+    "simulations/resistor-iv/observations.json": "593f0990399a5a58ef67eeae63f6f2d6f6f9ce1f99d9f47c3d3723f30cabbd2d",
+    "simulations/resistor-iv/ui-config.json": "d10c4474ad117c96375aa0b2712fe9f5595fdeba12fe80ddf25d5dedb8589b6f",
+    "docs/resistor-iv-references.json": "24d62c230fe12e4f3cbe50e441f1548e905bd3c2d722c4ac465a69cfd92f26af",
+    "docs/resistor-iv-references.bib": "9bce22a567e382841150754fe3a57d88951de2d5b7a9c27771831a0a96320af8",
+    "docs/simulation/resistor-iv-reference.json": "fc0ac1c3335ade454333c2c6acc128f39d153f6eb57af2ecc42cc23ef4c74c0b",
+    "docs/simulation/wheatstone-bridge-frontend.json": "2ea3587a2b4f5c1c3391a253223d4945b14bdf0684ba9bdb7c64a971620be985",
+    "simulations/wheatstone-bridge/app.mjs": "ad789f021fb8766918acf476eee23262ee89a0af7580acbc7a80221c461b4afa",
+    "simulations/wheatstone-bridge/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/wheatstone-bridge/diagram.mjs": "5e71ba9c102e229339bdb858e52924b6927a83c25e04e9016fcf133388b5fa90",
+    "simulations/wheatstone-bridge/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/wheatstone-bridge/model.mjs": "b5696b34a71627a1b27678ba79e89699d30f0364a5a31abd797a912894544dbb",
+    "simulations/wheatstone-bridge/observations.json": "38fae7738ee2db78830b7c5f6b99abb5d6d1a9351ffe67d302cd43cf42e404b4",
+    "simulations/wheatstone-bridge/ui-config.json": "e151af16afee5b1b1e0910823557b895d0faf5b68322363daed7ee7d1db6a87c",
+    "docs/wheatstone-bridge-references.json": "7d7ec5939c1617db76768f23f5d175dac957adef2f5b050220ebe3f870e24bbe",
+    "docs/wheatstone-bridge-references.bib": "5945fe329b136772af1ba502ed453253125a36e2aa5f5c7da76a6e210ac052a1",
+    "docs/simulation/wheatstone-bridge-reference.json": "73c8376ffb39faf5c5fc8214f028a8a757f73a5b3dacd8387aba4144f3a57451",
+    "docs/simulation/ac-bridge-frontend.json": "9b6af5d543bee2bd6258eecae3dc7a3b20429c2e41993578b738ccbc74d658b7",
+    "simulations/ac-bridge/app.mjs": "fc58c5a9e3648bcbf7896f7025281a623681df7f01bcb607ceca7701030f78b6",
+    "simulations/ac-bridge/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/ac-bridge/diagram.mjs": "5fe1bc64e35481644953e48a0ad9c7d0bb9e4d09c894fd42575dbe4aac9fd784",
+    "simulations/ac-bridge/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/ac-bridge/model.mjs": "a4e3aeaca0ddc292dae3f7155f23bd61150a1d6020059feb9889ee8fde06a2c3",
+    "simulations/ac-bridge/observations.json": "09f66ecd3b476bb9fb2d0d07667997e8e09857f8789ee54d63f388fee5a6f189",
+    "simulations/ac-bridge/ui-config.json": "58288e1e417f0ecb7eca7d4e3e0da06332d207132d20cf7ab92309ac8846ff00",
+    "docs/ac-bridge-references.json": "946f11660285a84a6eea75c5031f6dc90b6e243ee6859612231a1fc157ea2a70",
+    "docs/ac-bridge-references.bib": "6a98400211e2afced59db2ca1eda35c4290d1a8be58403b7297d312bcebbb503",
+    "docs/simulation/ac-bridge-reference.json": "be16da8997b97311b56c3704f280b34986f091fd911b1c98ff66142cfaaf8890",
+    "docs/simulation/oscilloscope-frontend.json": "4b0388702844cf3eeb58d0cd42fbb0969e6cebfeeabce4aa7e11000d9e3051d0",
+    "simulations/oscilloscope/app.mjs": "5c4b32f2b1c869b67f7fd0c343c536940a7388adbd3a2fdc512309f5109aa727",
+    "simulations/oscilloscope/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/oscilloscope/diagram.mjs": "2bab84d0a687d90b1c5c8548a38bd89cb3be30d28de4e23dadf3b978dd0bf0ca",
+    "simulations/oscilloscope/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/oscilloscope/model.mjs": "ed81126d23fddc741fa8742c4f4700c01548f4b43b1ac6ea37243a3a457dc62c",
+    "simulations/oscilloscope/observations.json": "9ee28eaafd7812e31d47d186efe884569f80797fb615be6d550d3a92ac337627",
+    "simulations/oscilloscope/ui-config.json": "87de3b78f7dd5da0b756ad535254c3223afbd62df7f3f173e76f56f1bdee90db",
+    "docs/oscilloscope-references.json": "9100c82b4567a7c7ba7df68651e19bb9f6434cba8e8575c67ab4115c830639f2",
+    "docs/oscilloscope-references.bib": "8956b1f93aaaef3adafb0901c62ade908f428fe2b5748805213ae664b9145fbe",
+    "docs/simulation/oscilloscope-reference.json": "421e5658453d1ae854ff5b94a4d06bd16bd9fcb69f4473c9cfa3c97c58a9c73f",
+    "docs/simulation/multimeter-frontend.json": "9b64226adacee6ccafc95eee1a95c1c22fe44fb27c0507f1b40e2582bf5cd630",
+    "simulations/multimeter/app.mjs": "5fac93eaaa8dd90b4517321d079ed3905b84b2136ac3a66b80790faefa1a59cf",
+    "simulations/multimeter/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/multimeter/diagram.mjs": "e5dd8281803dd7209105a5b3ab973d1f071013bcdefe6692aecfd52bc8eecd49",
+    "simulations/multimeter/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/multimeter/model.mjs": "5d93851f71924577dc21fdf44e4838a8de67cabe162ad1a496d8477c563efbe8",
+    "simulations/multimeter/observations.json": "3cff8526a3147ea6db318fcad2c2d001868b285a5fac056d08606a0a40c3e3b1",
+    "simulations/multimeter/ui-config.json": "5ccf4d8b9b6996fc3d2b9728f0b965226bc9d7b2cec8a054cb23c1bed81687db",
+    "docs/multimeter-references.json": "ebc1ed243bdc06ca0bcefd088a09a33bf46a58930541ec2bcdf6a5c40552472e",
+    "docs/multimeter-references.bib": "c8d945aa8589752043215068a6de6767628bd8e45932ed43ca32c2a6ea90f842",
+    "docs/simulation/multimeter-reference.json": "7e0b6a0f70ae49ba9e43e6333638d85ffb0493c7f2e05b0e1aa077078a544e84",
+    "docs/simulation/meter-calibration-frontend.json": "893320c125e85afe18f52fa5eb539c15f2df2225581fccfaaccc8277d5a8e1c0",
+    "simulations/meter-calibration/app.mjs": "5c4b32f2b1c869b67f7fd0c343c536940a7388adbd3a2fdc512309f5109aa727",
+    "simulations/meter-calibration/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/meter-calibration/diagram.mjs": "8689695e282fdde53954d11e106dad386686b2df310426c6942304fd2193a9d6",
+    "simulations/meter-calibration/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/meter-calibration/model.mjs": "ca9032792fdb05596cf38fb41425eb2d68049810ff0c5942483025e285773ea0",
+    "simulations/meter-calibration/observations.json": "f098c3cf7fd5a39c41b0ae32fa326c4f928dff7c12800f4e0c038b912dbe4b8a",
+    "simulations/meter-calibration/ui-config.json": "d341060f1daa14083ea8e39a473e0c8bad9b50e05ca0f0aeba3936a1e3dccf3b",
+    "docs/meter-calibration-references.json": "3da9a3a6023d097da7c56545d5456df59a81c464fc4c7b39a0e288d68a32523a",
+    "docs/meter-calibration-references.bib": "c31cc87844421d805ed4fcbc3ce1aeb2535ca57bd93501c57849be8499ea2ccf",
+    "docs/simulation/meter-calibration-reference.json": "cd43cfa50d3d5c19777c9613486137283afdccc58fcb65b9fe8bdcd67d63df53",
+    "docs/simulation/kelvin-bridge-frontend.json": "eb8ed3731c57e5cca02a8953e26d856d5492f7f85908b531b62b8d74896778c2",
+    "simulations/kelvin-bridge/app.mjs": "0f94176f051ec7c545ff17ae04e5e869266628e33e103f6ab30535b8c1c0c098",
+    "simulations/kelvin-bridge/chart.mjs": "7661b7bfc2fe4ac33d2ab50733687b64f47c7110505e27c14c80c42c38df82dd",
+    "simulations/kelvin-bridge/diagram.mjs": "bcf443792b4e879c069897cdf52998e1e0238ec956833a5fff5d357f939ca640",
+    "simulations/kelvin-bridge/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/kelvin-bridge/model.mjs": "9f9841a2ebbac9dfb8ab38fce8a6d563cdaab9c74bb153529a4a529b22b735f6",
+    "simulations/kelvin-bridge/observations.json": "2ce74f4b689fd2600930a3457b272279b19b610393640fd5d7387dfc03abcd47",
+    "simulations/kelvin-bridge/ui-config.json": "ee53820428d5ceaa5b78589965c403529e7c7a2380855e661d323adcfa0564c9",
+    "docs/kelvin-bridge-references.json": "d345f26541abf98046400df1e90f4ed47b67ef5595ed4a142133d818be5917fd",
+    "docs/kelvin-bridge-references.bib": "5945fe329b136772af1ba502ed453253125a36e2aa5f5c7da76a6e210ac052a1",
+    "docs/simulation/kelvin-bridge-reference.json": "8412d84f4dd95638d23f63b280b6f22593c33f9b8dd36ca108c0c55d9fe6e947",
+    "docs/simulation/spectrometer-frontend.json": "47e816df44eb86f3168fe78d5cc6cf7167f6d3b72559cfc89b7906e967faf3a0",
+    "simulations/spectrometer/angles.mjs": "b25e2fa4341846209d68acaed83cf06b40c0b3902af9fbdaa94d8cdbb92796eb",
+    "simulations/spectrometer/app.mjs": "2ff14e45cbe7046be1389ecad9addd141693b7ebec5a66db76d67a3a6d0efc3e",
+    "simulations/spectrometer/chart.mjs": "3c7d1ee785ab0a9af179c711141fcdab2c271064d87b0cdf435515f5371adbc5",
+    "simulations/spectrometer/lab.css": "f09f3aa9916b0574f112d367ac0e713575f0e59ad9f239ee81e452953681e20c",
+    "simulations/spectrometer/model.mjs": "139753e2f75fa828b83645aa60f9bdd92f477114cf45c0a61779f19c51ea33a8",
+    "simulations/spectrometer/observations.json": "b71fcc1e3d390b89afaa7563ec7ca66981114f650725c897336f76159f4955e6",
+    "docs/spectrometer-references.json": "7540c43e5ce58682b39700810f3f9ea0c241938d263949d09112d045780ef424",
+    "docs/spectrometer-references.bib": "78e68c9698ae68fb02d22a09ae598da3931e5824d51489023e3d5997a3270308",
+    "docs/simulation/spectrometer-reference.json": "a39cf92ac653cc7907f3c5cd81c130982eb00ae04e33ec6dd0c277692dccda64",
+    "docs/simulation/prism-apex-frontend.json": "c13d8012ea43050859f66ab336a60e2dd1f8bc33bfdc15222265612cd4d74612",
+    "simulations/prism-apex/angles.mjs": "b25e2fa4341846209d68acaed83cf06b40c0b3902af9fbdaa94d8cdbb92796eb",
+    "simulations/prism-apex/app.mjs": "ca0545855a658438a65a123c5920ebe746e9a1144d21fb151ab64ba8dd2ea7ca",
+    "simulations/prism-apex/chart.mjs": "2cf283ea545418aed75f6175e6feb7c82983f7ed523e6b0ffb0e0723fcf1b5d7",
+    "simulations/prism-apex/lab.css": "f09f3aa9916b0574f112d367ac0e713575f0e59ad9f239ee81e452953681e20c",
+    "simulations/prism-apex/model.mjs": "352b74e91b7aee7996355f22806249bb9040c010ebf305881cc7d4b994bb7df1",
+    "simulations/prism-apex/observations.json": "aae96c31e86190407abd4e66cf52979285f835a71ad2ab0b5ea06167fcfa5a95",
+    "docs/prism-apex-references.json": "8f3c410c88a2a0828937e4ba6c31add78b0003ca8f410413eef020c99642625c",
+    "docs/prism-apex-references.bib": "78e68c9698ae68fb02d22a09ae598da3931e5824d51489023e3d5997a3270308",
+    "docs/simulation/prism-apex-reference.json": "f4b7f638a32e8268016f317074d6017505390bc054046ddf52cdec7c73669ae6",
+    "docs/simulation/prism-refractive-index-frontend.json": "0306bde8048ebb3ca1eacced8cfb446bed5238766386433f083772d80f201c85",
+    "simulations/prism-refractive-index/angles.mjs": "b25e2fa4341846209d68acaed83cf06b40c0b3902af9fbdaa94d8cdbb92796eb",
+    "simulations/prism-refractive-index/app.mjs": "563cb13387ba4ad884fdb77ed731e86e33a08c262a7743325a70118b2bbe1817",
+    "simulations/prism-refractive-index/chart.mjs": "2cf283ea545418aed75f6175e6feb7c82983f7ed523e6b0ffb0e0723fcf1b5d7",
+    "simulations/prism-refractive-index/lab.css": "f09f3aa9916b0574f112d367ac0e713575f0e59ad9f239ee81e452953681e20c",
+    "simulations/prism-refractive-index/model.mjs": "6d816752f0bef9b74f47be30cabac8d95c41d837bedd536ee09cef457065c0e2",
+    "simulations/prism-refractive-index/observations.json": "d6d6c8b41af519a665eec21ea98b42bbc7e6554ff4251025929489490eb3b98e",
+    "docs/prism-refractive-index-references.json": "2d8f6271ce11f8f99003735025c7a08ea4bad526ee348e164166392d548995a3",
+    "docs/prism-refractive-index-references.bib": "2d716d8b38a5883f6bee3ea6205b26fc2cb047326d3bca882bd2a0906a45e81f",
+    "docs/simulation/prism-refractive-index-reference.json": "af14c449eee657a6ff2ac4ee2fd78d2ebc969809e821ca5fc8e342024f20c4e5",
+    "docs/simulation/grazing-refraction-frontend.json": "2459fa43571bdb1fd5465fae2a68a2b227d29a90ee9a179c90dd9578ca87657b",
+    "simulations/grazing-refraction/angles.mjs": "b25e2fa4341846209d68acaed83cf06b40c0b3902af9fbdaa94d8cdbb92796eb",
+    "simulations/grazing-refraction/app.mjs": "47ea61fd5a04cfeff004685b6d678fc73fe9be54cd66f967b0234450cd6daf94",
+    "simulations/grazing-refraction/chart.mjs": "2cf283ea545418aed75f6175e6feb7c82983f7ed523e6b0ffb0e0723fcf1b5d7",
+    "simulations/grazing-refraction/lab.css": "f09f3aa9916b0574f112d367ac0e713575f0e59ad9f239ee81e452953681e20c",
+    "simulations/grazing-refraction/model.mjs": "91612d2b5da3404b04fb142cccc2c952f935c1aac8a55c65ae317e7babb820d2",
+    "simulations/grazing-refraction/observations.json": "4a2089c696bd737f929405c83cea4063146ef7aa15cedafc239bc89da332b597",
+    "docs/grazing-refraction-references.json": "19dbfb8c7f533fc38065bef07ace8b12780efbafa471327cb495658ddfc508f1",
+    "docs/grazing-refraction-references.bib": "e4fee46b6d69ee09e884a12e21ae59cdbae644c1079a2511f9992577a56f5dc1",
+    "docs/simulation/grazing-refraction-reference.json": "b1f894909c2b38435e101119d277a8bf86c259803eaf4e63bb49d5c774e96cf3",
+    "docs/simulation/transmission-grating-frontend.json": "93b7f987719e632dd982aa4305a35fbb2179d3ca0d34cf9efae155994378fd8e",
+    "simulations/transmission-grating/angles.mjs": "b25e2fa4341846209d68acaed83cf06b40c0b3902af9fbdaa94d8cdbb92796eb",
+    "simulations/transmission-grating/app.mjs": "f90fe87d588a225dc626363cce375211f63a0b59b4c40e108a8c088ce594447b",
+    "simulations/transmission-grating/chart.mjs": "53dc5dccd61884835f77d055b64435aaaa7c7e27b41033f59d2b7153f38f9afd",
+    "simulations/transmission-grating/lab.css": "6752aacc953e020b61d8d1ebfa1e1f88044684c18da66bdf2083ad2ad2a74e19",
+    "simulations/transmission-grating/model.mjs": "5720e861b60fddbf6a9add47cf3f93e327824db4d82a267cbbdf7869288a0127",
+    "simulations/transmission-grating/observations.json": "ddf823c893831ef6e925c4954be490c962a9faed728ac5fc34aefe653ac89c70",
+    "docs/transmission-grating-references.json": "2afe8ceccf169c1f3e6298b9d855370067e3ce439c273a3575017f1a7f79d155",
+    "docs/transmission-grating-references.bib": "0d202beafc5c1ece08e9f7582abc483bf0772e427f128eb9ef4beb6faa15b74e",
+    "docs/simulation/transmission-grating-reference.json": "4e473e2d15199ecbe9f900762b8fd033d9880a7a2f21b28c2ce5331bda8ab65f",
+    "docs/simulation/optical-magnification-frontend.json": "4703200ed6a7e1b0977d104e586f74d0d28cc56da1919a23d843ec797abe1242",
+    "simulations/optical-magnification/app.mjs": "b9a61f50ef90a77112f8b876b3e4eb684e8f9363e870903a86ec59f477156d18",
+    "simulations/optical-magnification/chart.mjs": "9136d2179a339c4d0f9a128f4fcb16d012516b580c7f03e857a628a542ef4ae6",
+    "simulations/optical-magnification/lab.css": "7b715f3e4500a5604b1661170877b50fab8b8ecefa55d9dbccae57ebe7284726",
+    "simulations/optical-magnification/model.mjs": "243764caac58dd1e774fe6c029e93391a1b5be53f1b58eb5b547f666fd860f33",
+    "simulations/optical-magnification/observations.json": "784df51887f92e367d430c6b0f71d0633767ef8053828f49bd7197e58c250bfd",
+    "docs/optical-magnification-references.json": "f310b56ba0e218a055a72964d5b7f45385313ad7f860c17645a0c5bf6d598219",
+    "docs/optical-magnification-references.bib": "b58f19baec70afaa0a0daf08ebf00a3ae9fd6da1d2b3dca85d7f9350c9cb8bf4",
+    "docs/simulation/optical-magnification-reference.json": "3f25d9bc98d5e132abee527973f9e35b47322b45656aff2ca0f3efa12f8b7242",
+    "docs/simulation/optical-rotation-frontend.json": "9589d401c3771d7ba1f1c728e6f2043ddafd6621f0cfad59e04fd5ae45bfb218",
+    "simulations/optical-rotation/app.mjs": "a9bd8c76e1c38f2fcc08a5d9b2451da4ede66e9a59c8023fb5cfb12e51563232",
+    "simulations/optical-rotation/chart.mjs": "4b6b62b126df5dc0c9f0f1de88c252a3eaf606fd73f84f81c2a6ef98e3227a1a",
+    "simulations/optical-rotation/lab.css": "d49a0441c85d1c723605c901a2a6e8a38d85bfac1ff3d70ca145783c1a603e30",
+    "simulations/optical-rotation/model.mjs": "cbbeabbf083e5c01ffa33f3670767fda882f07ac8bc71752606747da9bb37ae1",
+    "simulations/optical-rotation/observations.json": "dc43bc38027b33b4c6035cd72042ff7c299e6e71143ef8263a0146ffc417fded",
+    "docs/optical-rotation-references.json": "2e7b01c6f0dd60f3cab623323e1ff507d7d0553443b64a92024b671dc5196085",
+    "docs/optical-rotation-references.bib": "ebc9a260de361d888dadf8a150d1aabc6a6c5750721c17a6b92532bc6615f958",
+    "docs/simulation/optical-rotation-reference.json": "71b5510a9d9606b26b2cce82e59d9f50be910bfd3664cfbe1f1da76325769cc1",
+    "docs/simulation/michelson-interferometer-frontend.json": "bcc120b89c70efa484ebd08bf1d61f9f6fe60ddfe9160a915f185d1f74efa85d",
+    "simulations/michelson-interferometer/app.mjs": "9ab967160ebd5abe875790439f99d0dfbc4cd9265697bab126de851928d60694",
+    "simulations/michelson-interferometer/chart.mjs": "749c2ac73739c15955a77acfea0d24a5358ce3a607c165eeaf525cc23d24dfc6",
+    "simulations/michelson-interferometer/lab.css": "563b5c59678bccbd142ae8ed2702da7e32a2a80acf5806434cf7cecc2d0b8927",
+    "simulations/michelson-interferometer/model.mjs": "431b17991ce7f2324c4d3535311dd55b54110a59ffca4c648146e592745a2eee",
+    "simulations/michelson-interferometer/observations.json": "f710ad2baf55913bf490c41c02c6c72d3383e02eddce58c8b21204629568f25f",
+    "docs/michelson-interferometer-references.json": "06d591797f083b7a35853a6c3f1dd5001cb97bdb57c9335ebf56a0d71edc1ffc",
+    "docs/michelson-interferometer-references.bib": "4c27668646b851fb7a7ff428cfbdafdef63657afca18d056198ad55f5235767b",
+    "docs/simulation/michelson-interferometer-reference.json": "788e4ba9694b1a9da68d649c021f1b8a3ef13c892b2f64eb888436739851c1bf",
+    "docs/simulation/doppler-application-frontend.json": "3bf0f6ec08a58a113f5eda267f20683461aa4a943a3bb224a930a48898579e45",
+    "simulations/doppler-application/app.mjs": "571313b99530a4c5ba84b8378b15cf3017e15f51a33b1d10b0e9f32bb5aa0e02",
+    "simulations/doppler-application/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/doppler-application/lab.css": "ae5bb75f91e0dae6ea97aea7324ddde9936b991be8b8bd236d495b4f9303a66e",
+    "simulations/doppler-application/model.mjs": "61df11205a04373f4ee9d64b89c9be45af382c42e75dd30b475dc212409403e6",
+    "simulations/doppler-application/observations.json": "fb95af9a68ca9dfb6090e68462735eeedb0ffe782f6b30e7a266da8a44fe78a5",
+    "docs/doppler-application-references.json": "d8334a86ff7e44e862381f95df3bac1517b33811af19d585f68fe79a1deecd12",
+    "docs/doppler-application-references.bib": "213a3426fe44a444dde9ce121de6ad70723c69fb25c1a2c703e238abc8cae10e",
+    "docs/simulation/doppler-application-reference.json": "c911b0e23f39e7c3f99bbc46aacb2f34a651f237d2fc13fbd81ef580202a94db",
+    "docs/simulation/sound-speed-frontend.json": "3c4890ad928607f7a10e7cd24b2684a546f7eb2919f8dbfdde475defc8180700",
+    "simulations/sound-speed/app.mjs": "e597e76fbb24289ad84137e15afdd73e6431e31ffab70a28478e15ee0db2802a",
+    "simulations/sound-speed/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/sound-speed/lab.css": "43caec74c3dc9ff7972cd6b1e0868ce9931878c41627c0337cbd04512b771b21",
+    "simulations/sound-speed/model.mjs": "f993f74b0f149a43088fb08f99771ac50333545b36a436fcc4292e1a49d90944",
+    "simulations/sound-speed/observations.json": "3119d080025a9ba6df0de3d3c5fd4df7bd07f842b90f10744c66bda0f1388ddd",
+    "docs/sound-speed-references.json": "4f6ebedf38517e3ba38d66d2d887c4c02c02068d51ef7083886638216f5788df",
+    "docs/sound-speed-references.bib": "f59b7bf24f9d00995cda224cbcac653e54d42213a4229b4239fc718db0e97e33",
+    "docs/simulation/sound-speed-reference.json": "61e145ce2a2fbf6c1bad5a4467d21664ea608cda5516d04c59f346382abebcf7",
+    "docs/simulation/moment-of-inertia-frontend.json": "5e54ceecada0ceb4f12355906f2837f770c9fe97b47422d5d995419fbe4c93a2",
+    "simulations/moment-of-inertia/app.mjs": "c803b200b80a5ae2c26c728192f73fa28328d649fc8547a3549be93b24db447b",
+    "simulations/moment-of-inertia/chart.mjs": "8a8b914f78368b6412fc0c4a262ded19c7c487425e18762a932550fd70687a21",
+    "simulations/moment-of-inertia/lab.css": "5dca8d65eef37213b6fb7e74d15a19e18a38584d271d0a1d309dfb2a5128f0bf",
+    "simulations/moment-of-inertia/model.mjs": "d8c5e749c968b9e312f813b275aa5007ba26ca838ebe56537198e0bbab2622c5",
+    "simulations/moment-of-inertia/observations.json": "7149a0120e5fe8e825ce20f654eb9eccec3076a1672154f73d7ec4f736e7c166",
+    "docs/moment-of-inertia-references.json": "8b7879a74b7e82743a7690b47d75fc445293721dd3fabcd26ceed698cb1b01c8",
+    "docs/moment-of-inertia-references.bib": "46105bd6196452b444239667d6f7516756c2b41aa0864d6fb28932da40a1072a",
+    "docs/simulation/moment-of-inertia-reference.json": "797e1095c0e607f30bb1f10586899539034cb9757bc0d6c1b9b0810a0c1a1c12",
+    "docs/simulation/pohl-resonance-frontend.json": "a3083b516e8dad776d486cb4e3b044cdd4846b90274e00c3779e9b9119187537",
+    "simulations/pohl-resonance/app.mjs": "7e7997e9f7331e4f69fa8f3f34caf8cbf07c46a5212c004f2af835b9c34360b7",
+    "simulations/pohl-resonance/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/pohl-resonance/lab.css": "8758670120e01748193138cf832cc963f0d9003195ff1f80358556663dca5c62",
+    "simulations/pohl-resonance/model.mjs": "dd17fef4235b83c8a068204012e736b952e5ac9ef409d6514795c3dea3165e6e",
+    "simulations/pohl-resonance/observations.json": "d58752d0cb41722e1c5e25ea571bb4653898bb1d6218ec0f4cdf9ff7e53f0a14",
+    "docs/pohl-resonance-references.json": "9a48550af5ad3b39a33d18a4142f9059b7a840ff183756ce97b409a1ee914826",
+    "docs/pohl-resonance-references.bib": "668db34df66adc954aa43842acba0af5db4495c14cb1f7c4fe6df2645329999c",
+    "docs/simulation/pohl-resonance-reference.json": "43f6bb2171e1d65ef89888d943e851d97b3119f27c216fd8b3ebad4f21a51a43",
+    "docs/simulation/electrostatic-field-frontend.json": "daa6aac987f6a5ea3b3b455e6b99a9c34fa3598439243c9112d9b5a7c5d646e5",
+    "simulations/electrostatic-field/app.mjs": "5c4b32f2b1c869b67f7fd0c343c536940a7388adbd3a2fdc512309f5109aa727",
+    "simulations/electrostatic-field/chart.mjs": "701c38c99d6db1df0ac90500005477498abd4cb0449c77311e3dd39ebf9d5849",
+    "simulations/electrostatic-field/diagram.mjs": "2b5181d291c16759388c54f8450e1d3d626e0a424569d711cc42f383c2700513",
+    "simulations/electrostatic-field/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/electrostatic-field/model.mjs": "220ec3cbdc2ca3f6729fea1f780f25f3cdddf87908888bf348b76b6bc2e72a92",
+    "simulations/electrostatic-field/observations.json": "7a7d37d1b49d0e228c456024d753e6bdc462a9a4039d7e3a92769311fb92e420",
+    "simulations/electrostatic-field/ui-config.json": "3334100593490482d26d543e18ec2bdb6d08613a592e9770c9ef6eb0473a9050",
+    "docs/electrostatic-field-references.json": "bd684ba859cd8f108501d33df8faf7acf1568ea088102ca8dc2b53f933f3b586",
+    "docs/electrostatic-field-references.bib": "d7f43f1da15d6a3356c2bca59722b01e6e221ee5bb4311ab0b982580a42683af",
+    "docs/simulation/electrostatic-field-reference.json": "080e9cb5468283c7e96bff7256397521d12a6d3017711888d582e55356d25ff8",
+    "docs/simulation/magnetic-field-frontend.json": "58d03223a4d14b5294b3471672d8ad47f732379ff25e11c7f0a2be83c2b53393",
+    "simulations/magnetic-field/app.mjs": "5c4b32f2b1c869b67f7fd0c343c536940a7388adbd3a2fdc512309f5109aa727",
+    "simulations/magnetic-field/chart.mjs": "701c38c99d6db1df0ac90500005477498abd4cb0449c77311e3dd39ebf9d5849",
+    "simulations/magnetic-field/diagram.mjs": "d3ce9acf4a65ff772d0bc54758c07a79fde9f83a5d5d05caa0010c91c1e785fe",
+    "simulations/magnetic-field/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/magnetic-field/model.mjs": "803df9763e72bf9ed772c54c3e481d6aed37e69b0f42fe3c3364b21f1b74ad3d",
+    "simulations/magnetic-field/observations.json": "f9d94c355bb726e160673d2447a425caf2dd15fc83c6e5434611cb63a7e58afe",
+    "simulations/magnetic-field/ui-config.json": "2d38e26b8910822438d175f0c7eb7cfd7025400dc80ec085ef358a04e384fc4f",
+    "docs/magnetic-field-references.json": "7c62d11b386261802da0db58cfa9eafcba2cba16fe6c42e190053102a18a8fc9",
+    "docs/magnetic-field-references.bib": "539ef158a2310e883eaf5f5c0ff4e9d7f08a74c5ef5cde4167835615370c4a2f",
+    "docs/simulation/magnetic-field-reference.json": "883f1b37b2ba57660c66de564f29f77ce85d3087aaaf01fd1333811f20e50ceb",
+    "docs/simulation/hall-effect-frontend.json": "e1c525c792a7145176a0406444f427485a66a8f8e163a20cfa81752a51d4e13f",
+    "simulations/hall-effect/app.mjs": "5c4b32f2b1c869b67f7fd0c343c536940a7388adbd3a2fdc512309f5109aa727",
+    "simulations/hall-effect/chart.mjs": "701c38c99d6db1df0ac90500005477498abd4cb0449c77311e3dd39ebf9d5849",
+    "simulations/hall-effect/diagram.mjs": "17967749611da22e59bb681190c9326a41fbe7f8d74a51ad133d1b7349c2ac63",
+    "simulations/hall-effect/lab.css": "d007905ee689191cb3d99caebe74d1e5e924b6fd068c7a81d2417c75219b6169",
+    "simulations/hall-effect/model.mjs": "b13a0fa41d3f296de093a980c80e3b8fbce6fba2c4ea038a6e86c8d002a8bde0",
+    "simulations/hall-effect/observations.json": "0a9b24a976629c2fd4a42add76a6e19b295d478011bddb457907fcbb7328bc9f",
+    "simulations/hall-effect/ui-config.json": "35130cf835d134341eb25173526567d2b488643e49b36e79a0c67d51aa58c9bd",
+    "docs/hall-effect-references.json": "9f24c5e21313c6225226f8ffb55cbc0580797954be054e072059fc72c3f3ddd7",
+    "docs/hall-effect-references.bib": "0de53c293d6297bf8e8d7d6153084a1c4140815dce8d8c6c14bcae7fad0a6ec2",
+    "docs/simulation/hall-effect-reference.json": "257e4009d5b57afe9db1e0f216419b92e0bb2cbe4a6d29db94d288075cae4c30",
+    "docs/simulation/young-modulus-frontend.json": "345d807fa5fa64ea4fff27fd0d33c400245813d07b389c4ba11c6d70cdbe7403",
+    "simulations/young-modulus/app.mjs": "26d9fd0b9ab627855a2cdf26aad649f9e358f4e5e14c6bdbe0ea322ab60273bb",
+    "simulations/young-modulus/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/young-modulus/lab.css": "f7cf64cf269d459e3a70dd4fa9f51571cf5015331cd1807c6ccf0bc0fd66f1b7",
+    "simulations/young-modulus/model.mjs": "342f0998f21586cd54fca9198ebcfc33355062986696d875d8a83dc6d217ca01",
+    "simulations/young-modulus/observations.json": "ded8817355b80e3f93083ffb7e3a6b6b33735c18aca9d368e0a6ae70546fcc4f",
+    "docs/young-modulus-references.json": "f8191e42ca184c4c483d2e5533448fa730fc0830d11805d73daad4e5572863ac",
+    "docs/young-modulus-references.bib": "c75e83e199ad6d576bfaf0ec2969843085ba1bb6cd10fca702bdbf58afc73c67",
+    "docs/simulation/young-modulus-reference.json": "e85dfc4f2c0a6ae4476b696f75fecf2fd5c40877e80812c6a72dfc62d890fc70",
+    "docs/simulation/surface-tension-frontend.json": "985a637c68b04821d7532fcf060a123b887b710b2a567c1cfcb545c5ddde8cc1",
+    "simulations/surface-tension/app.mjs": "0501f9b55f9d5b555379c9a784f0a857f7d14d0ced02945eafc65dea2fc992ea",
+    "simulations/surface-tension/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/surface-tension/lab.css": "2c5b746ab06a64988cbe2bd6ab693c8d00fd28562847716f828b43ef067b4238",
+    "simulations/surface-tension/model.mjs": "0ace7c37a725eb73d413df25fdc3b7a298c4f8525255eda91fd3d85c7d5d6e39",
+    "simulations/surface-tension/observations.json": "c87dceda9238d239b03cfd8111bc1bfc32969440d6cb44ceedbfae7592c23a1a",
+    "docs/surface-tension-references.json": "7c3fee765bd211c519b72ca83c05d986ad6ffa7d0a3bafb378583ed3e2dde7aa",
+    "docs/surface-tension-references.bib": "131c26fb799890e854eb7ef14748562697ccc3e9c163b8f45cc356eaad5bfcbd",
+    "docs/simulation/surface-tension-reference.json": "ed924acbb93503c4ca5355e3f5452309bdb0bed4419c123f2e9e1f8f5e167fff",
+    "docs/simulation/thermal-expansion-frontend.json": "0c79dde786cc2920d14fbd2469eceaf8568dcc16404f3bd4842d86fde577bdb3",
+    "simulations/thermal-expansion/app.mjs": "9e74f0b9440631f365d983af569fd67c9ba4c5f25e788b9a138977349bc139fa",
+    "simulations/thermal-expansion/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/thermal-expansion/lab.css": "f0a82e1e5c0a440fbb08cbf95828d94b1078a126f242301e43de65d763bca229",
+    "simulations/thermal-expansion/model.mjs": "aab64c7c4565fdc8ee7fd6edc6dfbe2b5406095fa90e5bf726d343058701a58c",
+    "simulations/thermal-expansion/observations.json": "23a72b36461859cc9a1812127875847ac9279ea3cac58ea8eacc151191f9772f",
+    "docs/thermal-expansion-references.json": "2cc5bdceeca0c1127a562fb6c71a34e1f3a1ebae92b7e0fd4df296e8d49e2fae",
+    "docs/thermal-expansion-references.bib": "d48eb3a297eb8bc9fd3a3fdd20b09db91355499c8a24a394d82d7b58d721b9b9",
+    "docs/simulation/thermal-expansion-reference.json": "4a267596ea3ad55b05cdf4bd5bdc7f76e163188859d82fa03d3bf9136939e879",
+    "docs/simulation/liquid-viscosity-frontend.json": "513d81bb6b729234de5a1ca96828820a7e5b53925297d7834f628974ceea16e8",
+    "simulations/liquid-viscosity/app.mjs": "f4ab0cf0e0f5ee0dcab21c7b205aa0b09c9e75996a8efbcda904c59f4cd9c0a7",
+    "simulations/liquid-viscosity/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/liquid-viscosity/lab.css": "f3d39a8870750ed022902ea90f1f4bf3d1365a0a631609dd18b3fc72d06088c3",
+    "simulations/liquid-viscosity/model.mjs": "1218e0837e898dadcd58604c06d7e5d7993a532bff0ed0bed51d002c0784a141",
+    "simulations/liquid-viscosity/observations.json": "58b75239566b9f55ef1fc3ccc9be16b94e467cd059326b331f74890711dd6be2",
+    "docs/liquid-viscosity-references.json": "ef0fa1c3fc5d237a53e66c5b2347e5a6c77e72888e213680eaa10a132f271379",
+    "docs/liquid-viscosity-references.bib": "463d173fc868e0336c11daca7efe42ff28b63ddd7321b57253b33a905ec6884f",
+    "docs/simulation/liquid-viscosity-reference.json": "6458fea19a64b1e8e5988ec49befff2b73cbea8be26114146cd88246bc9c44b6",
+    "docs/simulation/vaporization-heat-frontend.json": "f6fcfe58f139495cd659513e2914fdb2680202ed5b6617e2e64db476c22d92eb",
+    "simulations/vaporization-heat/app.mjs": "1abac1b826f9c2cc173d015b10b17be302210758c1238f44eece6c57e74c1205",
+    "simulations/vaporization-heat/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/vaporization-heat/lab.css": "61f67764e9a822b526dca998efc210b46874b3d1ec7ef4f9ad309aa318888e75",
+    "simulations/vaporization-heat/model.mjs": "a02f72de7b5d7b4d300f831d9e54937e2151aaf84ac81524f44da0f52c26674e",
+    "simulations/vaporization-heat/observations.json": "6bcaf135af496f037fe42da0c33e4fe38160b3f184bf9a5dad0c1ee54a015ca3",
+    "docs/vaporization-heat-references.json": "2d465f934bbea6af40d89d70ddbe77b29981f0bec882138fd7249f4bc17825e7",
+    "docs/vaporization-heat-references.bib": "98a5c43eb6809a603c5eaa07f174927d8c9fe97802e372bd9b7ecbd574b22284",
+    "docs/simulation/vaporization-heat-reference.json": "826e205a8e8f6b9883a33a9a27c77627b3291ef5ee1f821e7b43f9dcf1587cdd",
+    "docs/simulation/mechanical-equivalent-heat-frontend.json": "4de35735c5830c0ebf9b88732039bffb337e4a887bfbe7b912f335a49c027582",
+    "simulations/mechanical-equivalent-heat/app.mjs": "84f6230efd49b71076d9ad8f86f0af04d70e3792e4023944a0f60cb8cc015992",
+    "simulations/mechanical-equivalent-heat/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/mechanical-equivalent-heat/lab.css": "2a62e4554c59c001dc86d622c5030a2b0984797fe60a53d322ec1cf02d81d3b3",
+    "simulations/mechanical-equivalent-heat/model.mjs": "8b52b7154a5e1425a8d3527d04c8d4c0364a68f16c06c9c8a422bf1dbaaa8f73",
+    "simulations/mechanical-equivalent-heat/observations.json": "a83539ae033449ca7fa2568a1cbcd3feed5ef13c62a754a4b0599f5510ad338f",
+    "docs/mechanical-equivalent-heat-references.json": "9d2f8c606b538514f5dafd366c90c85c87c901aae8136be435dd2ead5e4632a9",
+    "docs/mechanical-equivalent-heat-references.bib": "f23fa2b39f4f9e8d69284c83367fec1aab0893ccb18b50f0fa4abc0416e8af30",
+    "docs/simulation/mechanical-equivalent-heat-reference.json": "823c1996441ae08e30d605b7e1ba32935d99b1944a97c503786478727ffc7e64",
+    "docs/simulation/thermal-conductivity-frontend.json": "026ed9130aa2a6b8d9db55b4ef8a33c6ed2d1618e2fa1d9036576b81c2c1cde4",
+    "simulations/thermal-conductivity/app.mjs": "7e4b81327cfc4db9cb4806ef276459ca4d7b76da0d9ca5d06aa840863fe93627",
+    "simulations/thermal-conductivity/chart.mjs": "d9de3df2659ebe798d162b1aaaa42686654346c822e72edf9c1a515302532942",
+    "simulations/thermal-conductivity/lab.css": "7847737a3f1a320bb8e2f60e992e7b4acf8bb1cb23e97561ac2ed9bc8f7691fa",
+    "simulations/thermal-conductivity/model.mjs": "09a610aa106e9940f38750d167458beadf05c817614494e4afd3cf155eee39cc",
+    "simulations/thermal-conductivity/observations.json": "a9dfff8ba7383263eaacc1c013061b8f08dbd368451b004b6c06c51b448d17be",
+    "docs/thermal-conductivity-references.json": "81b50f5d91dd4b541f75b22d1bd73e962cf52295de386e861777f6c173fb2cf9",
+    "docs/thermal-conductivity-references.bib": "40ca9e2132e5ee72ec2130c2b3a2b027877470fde98a6cd38c743175742bd506",
+    "docs/simulation/thermal-conductivity-reference.json": "9a9830942d15eeaf76dde59732ef01d47e992dcacddf09950e55768aa393ec68",
+    "docs/simulation/photosensor-frontend.json": "c5f3aca7b9954bd96eb7935bffab9051db84a87d054aa4b7d7c35f04ed40852d",
+    "simulations/photosensor/app.mjs": "48794a846bef9db545df878983faf89a3aa7c9843a18bf7182bee1f4395ccea7",
+    "simulations/photosensor/chart.mjs": "a46884a1989da9c768b9cd95a7e520f8da9a7d28a2d75efb2461c40187488ccb",
+    "simulations/photosensor/lab.css": "6560b500d0e36d2653215f08fa18b24e225af5dc105213b04ccb3c79edcf1f68",
+    "simulations/photosensor/model.mjs": "9a397e57c10304451297496e71b2319597c19ad0ef23e83f42ae7b68b787ab6c",
+    "simulations/photosensor/observations.json": "0f8319d36a9bb3749ac1679beb8b5863949644363c86ad93152be35928c52c6e",
+    "docs/photosensor-references.json": "8eb6f84a7c84206968bc3151bbecff996299ab74d8314a27e0edb72295e76884",
+    "docs/photosensor-references.bib": "555ea8817aefb4d85fdf129cf8c07d8d0f56ba6487ee990e5a978ce96fbebd42",
+    "docs/simulation/photosensor-reference.json": "576341de3b9c3d3bdccd99de845225d8498a91ddb6aaf7f48eb73c4658b776fb",
+    "docs/simulation/abbe-imaging-frontend.json": "e2a1f65ff29e75afcfc4a58ed5abeead27509e2bbffb92ea20bacff9d757fe9c",
+    "simulations/abbe-imaging/app.mjs": "20fa5d19d81d38c48611ed5f11683a59ec8c8dbc42d4a5bc8beb12173b4c2895",
+    "simulations/abbe-imaging/chart.mjs": "94c48a43c413d34f5295eaaa84c81f319caf4ff76f707fb743a23e67ee65fa98",
+    "simulations/abbe-imaging/fft.mjs": "9617a6ca4a9598de3c3abaeb6f290f51c1377c8ac2878bde97f4e50a37eac7aa",
+    "simulations/abbe-imaging/lab.css": "93b317c2056cc0bc32df54083d64ed938cc76691138d4354067d039c9bd78ee8",
+    "simulations/abbe-imaging/model.mjs": "35721b4c58a7e2510877f60b71c07501569b5540bd2d41679587c3d968ba206a",
+    "simulations/abbe-imaging/observations.json": "9869ddbf237ba47eb34de98284839920a624ac35487f6952f9f286f1f2a891ff",
+    "docs/abbe-imaging-references.json": "abeec4ba03bb29e749773a3ae2f713a7649b7441137b5b806cfdfe47f4e8b3c1",
+    "docs/abbe-imaging-references.bib": "4ca1ed8749d9766727a229244498350977928099b63ef7b711261fb20c0a44ae",
+    "docs/simulation/abbe-imaging-reference.json": "96149e1c841749bf7edbce715ca5bc820b45dc04c13097ea3ca2085425d10e2c",
+    "docs/simulation/holography-frontend.json": "8381dcd9e59727dee3876b9cc233befa7075476bd1845f92826c6bfc9c99be9a",
+    "simulations/holography/app.mjs": "7bc2f538a152117ca531fbe37095705975e2fef0662e422fc27e2bc6b0e9586c",
+    "simulations/holography/chart.mjs": "94c48a43c413d34f5295eaaa84c81f319caf4ff76f707fb743a23e67ee65fa98",
+    "simulations/holography/fft.mjs": "9617a6ca4a9598de3c3abaeb6f290f51c1377c8ac2878bde97f4e50a37eac7aa",
+    "simulations/holography/lab.css": "aa021200be8fa774b810042ddd0dba5148d42dce4214d76590f192671d07ec50",
+    "simulations/holography/model.mjs": "212bc532f76e6c85ad0d326c6475d384960dd06b83982f5f7ded73f8cc40da1c",
+    "simulations/holography/observations.json": "9f2ec28232cecdea87777e5c8f69839d6a137365e0206fa66078d0b870b22634",
+    "docs/holography-references.json": "8d7a173afa419618aff4ab982b9f2d205d7312cd1a4fc60dee2d6e1a3f0006ab",
+    "docs/holography-references.bib": "bd77eb685854f46d10bdbea7564e6c404d9c93cf5317020975b22a41e6a8f275",
+    "docs/simulation/holography-reference.json": "2cfa804d1d3b561d0e9306ee1230113dd7aa3972fe94da44770089fd9ffdaa96",
+    "llm.txt": "cb656dfd66401e815b4db92d7c66c958ce4c09e048484d494da1526054f8237b",
+    "AGENTS.md": "e05654d9ef9f921fcbbacf5e9fde703b04ac6f2f7df1c1d9d87c03e6d43eeb06",
+    "docs/abbe-imaging-model-evidence.md": "bd86b602771d091e3f018e5d33e24640f73595da714ac94cd1ba24e3d6b8f6c6",
+    "docs/ac-bridge-model-evidence.md": "98a7c188cfd227004b0b652289044c7161a29cce98ee888a7d71c4319c9fdd7e",
+    "docs/agent-catalog.md": "a75de77706862be174fc4107196e5ee9ac59028c033f3e186b4912af14ff4fce",
+    "docs/collisions-model-evidence.md": "196526e665caa7c4f6a94b2c5239b5ceaad83aa1e8d06d9867a2100edf96e8e1",
+    "docs/current-voltage-divider-model-evidence.md": "c492b1ae52b47ad4bf0c5f1a0205da2a36ee121fbf47c372d24af49890e20fa7",
+    "docs/data-and-methods.md": "ae4580a14cbd8c3c49a5e7dea9302d4772d45d115a06fee16695e83e3d18eb03",
+    "docs/density-model-evidence.md": "069c1b439d3e3d356b80f31ab212cad838721da85eaddeb6ed3ca7b45e84233b",
+    "docs/development.md": "5bffd8aa6a8bf7426265a20d6d5e7871a6fcbcbf4b2c61ca58e680fef19c92d1",
+    "docs/doppler-application-model-evidence.md": "fc453b06cd3c76f994df85ae00abad7061769f12026d92a4caf2147857d9318c",
+    "docs/doppler-verification-model-evidence.md": "5a3a51ba1311c96e2fb6d62e80c1e8ea79baf1ae035e976ba0bfeecd59118caf",
+    "docs/electrostatic-field-model-evidence.md": "22715185827cd95c15a5423c97eddd71164b0ee9accc58ae5b89f2dc9166bb16",
+    "docs/grazing-refraction-model-evidence.md": "04f98fc3b214c7e4f8cebaca520e2e1862c40b4ccfcecde4f7cc1a9b44b474c6",
+    "docs/hall-effect-model-evidence.md": "f0820843598757caf4e26e6573668ead2ce4d24092e521963609de1f1ae461d2",
+    "docs/holography-model-evidence.md": "cc4672586413ef215dbf6f190b7af66067b3d8ee1cc4de31faf919802cc142a3",
+    "docs/inertial-balance-model-evidence.md": "5adcae5a2fd34012e21a26155d5b7e9c799f09c1cd41e9de012cecfc99a4a060",
+    "docs/kelvin-bridge-model-evidence.md": "9232a7a978add201aa84998c519164390fac402cf84d7caf6e83e335a75e54f2",
+    "docs/liquid-viscosity-model-evidence.md": "07800923fa0182b4d1497fa2f38f42a5ef1e4e87814f781cec28bb34e13300aa",
+    "docs/magnetic-field-model-evidence.md": "8984c4c4d4e00d7f091fd1be78b26e7e9bc89fe6d6f5d36cc406ca31b2daf8ca",
+    "docs/mechanical-equivalent-heat-model-evidence.md": "d64e84ff38960fee58f3087755e7769873756b75eedb918bc8af359efe9c9ebe",
+    "docs/meter-calibration-model-evidence.md": "c36626e312719191016e5bc35b4b16ccd3a2ebb371b5e257c3d3690e1997203c",
+    "docs/michelson-interferometer-model-evidence.md": "086686183ed73b4bf10e674b861dace617b478bb29d8c7df1eeba7fab607d617",
+    "docs/moment-of-inertia-model-evidence.md": "79d11b9cfdcaf0cf46b382d23a4c4a7c1ffa3b200cb9631a301446bdc083fa1e",
+    "docs/multimeter-model-evidence.md": "6c67c8d252d29ad574c1900e03f4619afdbb14a9b19d7c2f1f146ef774629b82",
+    "docs/newton-rings-model-evidence.md": "6fc2117bf90179704e0d387dfaae4a79f18d453027a62cad6458bde438cd5dd6",
+    "docs/newton-second-law-model-evidence.md": "78c114687adc2d35f0136895d076bbee54c223f2c552ac8f7e0dde1c7b598c78",
+    "docs/optical-magnification-model-evidence.md": "b31bfc9d69e93837863d7cdd6d816234b13708a9ff082b511a81432131ac0948",
+    "docs/optical-rotation-model-evidence.md": "46e5effdb06e3797eac3a749e2dd3e26f0338b0a0ea3ee72bbb025834f3a30b2",
+    "docs/oscilloscope-model-evidence.md": "e48c741f201adb98a27477fa9b4948749f3653cbb9cb17988538423b761128e0",
+    "docs/photosensor-model-evidence.md": "31684bbef0e0bc05a745fbf9413040c065cc0fa480007ced8bf265374834d196",
+    "docs/pohl-resonance-model-evidence.md": "27084ca363d1f265bcf3ba5d44d0d26ed7424e9d804ed606ac8563c7e53849d2",
+    "docs/polarization-model-evidence.md": "9ba3c15afbbd9b00b21c84f45c6dbe03ea88a3f2671ad747f12f94a4ac7c1920",
+    "docs/prism-apex-model-evidence.md": "a3a34251c74e85059bfb9ca99d652079b1779c98da0eddb4c41ef94196a640f9",
+    "docs/prism-refractive-index-model-evidence.md": "73943403e9247d8fa7917aed703be7ee08afd265919ab0ef5d52d3d231c48746",
+    "docs/resistor-iv-model-evidence.md": "0ed588be3cdd3dab170383f838e071cd42656b43b7f073bdf443db544b800920",
+    "docs/rlc-resonance-model-evidence.md": "356b7cd70c2539516900e935684c53f3edd49dd06842a3094bfcf3100457d1d8",
+    "docs/simulation-validation.md": "e1c104bc47dda510296fcdaca31069385ef9873c097fae8d26580777c109105e",
+    "docs/single-slit-diffraction-model-evidence.md": "3182e89e95d7f0a3153ada5c76378f847c1a9676646b4beb67708cb5169c4545",
+    "docs/sound-speed-model-evidence.md": "f055fcc2211d1bb9d5f4c80a5ea282412bc2eab16619c612b1fda5aa9e49b028",
+    "docs/spectrometer-model-evidence.md": "7d8b45f2618ea5348de22c8b98f532c6f2611b228fad5214e6d9f3bdf6873ae9",
+    "docs/string-vibration-model-evidence.md": "2ddedb6b835fca5d4a6383a85a6722cf61a574375c6bdc1df417c959bb958011",
+    "docs/surface-tension-model-evidence.md": "07af54ab524bd4ed087f90130b94914eaa547a95bc959b991f6656ca0565173e",
+    "docs/thermal-conductivity-model-evidence.md": "6acbe3f2b702a03b5ddd3e276a6031dca6486eed99190ef701ccaff6f5c4c059",
+    "docs/thermal-expansion-model-evidence.md": "54496c9712bcf5b6cc6199f20241032b4d17fdc8a18c13c91cb7491e4740be63",
+    "docs/thin-lens-model-evidence.md": "760b24aee22c2c2731af64065a8a1309f86a8089d3f8cc6e74e01e3698f5d455",
+    "docs/transmission-grating-model-evidence.md": "4d8186bd21f13434d0aad7312717587af257c247c284328e499d37b08570c82a",
+    "docs/vaporization-heat-model-evidence.md": "c89473deb4cb7d2cfd015ba073a32c76c0db59667cf3385f872ddc3830974292",
+    "docs/wheatstone-bridge-model-evidence.md": "5ab73c59fbf97e701da69711a6131f2cdb9bfe1ceff3f4465ca27d29b4e5a542",
+    "docs/young-modulus-model-evidence.md": "fbb97a9a21d3f933f2f6458746465821441590eaf67c859593f4cd93ffe70516",
+    "docs/baseline-integrity.json": "0cd5382879a55880964842a4873a22922bf373e1ba0f7f4029153f1882281951",
+    "pdf/manifest.csv": "01afa9ba082e65d9434d503047cec41c8cf65d18d2c5d2974a3d941828aa69f6",
+    "pdf/verification.json": "017438a7932a0828976e7749ce8e87e1d34f1a84e5c3d1a3bd4392b5b1f423a1"
+  },
+  "published_markdown": {
+    "docs/agent-guide.md": {
+      "source_sha256": "ddb39702b05b20ab11b4a0aa07e472c824f1739cb7452233b351927d5072db2d",
+      "site_sha256": "a94d346816231483c98d124bfe271c05285abf4435e4d6b993ae06aa7a0856a9",
+      "links": [
+        {
+          "relative": "../README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/README.md"
+        },
+        {
+          "relative": "../experiments/registry.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/registry.json"
+        },
+        {
+          "relative": "../experiments/course-01/density/report/report.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/report/report.md"
+        },
+        {
+          "relative": "../experiments/course-01/density/data/provenance.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/data/provenance.json"
+        },
+        {
+          "relative": "../experiments/course-01/density/results/python.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/results/python.json"
+        }
+      ]
+    },
+    "docs/agent-reproduction.md": {
+      "source_sha256": "aea58ade126abb2ec9ed9cf0af51d006e8914c48ea5df27c1f2458529aa6113a",
+      "site_sha256": "89e2955c74ad648cc56d0cc93f5e4d64f7989bc0359ed06212d77f15bc59ae99",
+      "links": [
+        {
+          "relative": "../experiments/registry.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/registry.json"
+        },
+        {
+          "relative": "../requirements-windows.lock.txt",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/requirements-windows.lock.txt"
+        },
+        {
+          "relative": "../pyproject.toml",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/pyproject.toml"
+        },
+        {
+          "relative": "../.github/workflows/python.yml",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/.github/workflows/python.yml"
+        },
+        {
+          "relative": "../README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/README.md"
+        }
+      ]
+    },
+    "docs/agent.en.md": {
+      "source_sha256": "b979fc96c1e2214a33643a4c3238df1c5ad10ae6488ad1332aaffa964779f6fc",
+      "site_sha256": "00307237f972855c0921070885610b9a2dd3c5a8dffcf1fba179c438a32deef1",
+      "links": [
+        {
+          "relative": "../README.en.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/README.en.md"
+        }
+      ]
+    },
+    "docs/agent.md": {
+      "source_sha256": "334a8742f0a2e4251f645d1b066bb7d34f5762c44c5555b34871084e658d7d2e",
+      "site_sha256": "1bfa93715a09050bbdde848952bdd979a08071d819cc03eebfec3ad63a7d5328",
+      "links": [
+        {
+          "relative": "../README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/README.md"
+        }
+      ]
+    },
+    "docs/delivery-summary.md": {
+      "source_sha256": "41980d7baeb45d64c0fcb7790e78bd893c6aae3f3a4a99dd365aa52534ee3a15",
+      "site_sha256": "a5880e9fcaa13dfd8c642895736529c2caeb8f2e5ba8d40f430505d018cd663b",
+      "links": [
+        {
+          "relative": "../experiments/course-01/pendulum/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/doppler-verification/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-verification/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/doppler-application/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/newton-second-law/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/newton-second-law/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/collisions/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/collisions/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/mechanical-equivalent-heat/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/mechanical-equivalent-heat/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/density/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/vaporization-heat/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/vaporization-heat/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/surface-tension/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/surface-tension/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/young-modulus/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/young-modulus/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/string-vibration/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/string-vibration/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/sound-speed/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/sound-speed/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/moment-of-inertia/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/moment-of-inertia/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/thermal-expansion/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-expansion/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/thermal-conductivity/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/liquid-viscosity/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/liquid-viscosity/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/pohl-resonance/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/inertial-balance/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/inertial-balance/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/multimeter/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/multimeter/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/current-voltage-divider/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/current-voltage-divider/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/electrostatic-field/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/meter-calibration/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/meter-calibration/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/hall-effect/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/resistor-iv/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/magnetic-field/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/oscilloscope/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/wheatstone-bridge/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/wheatstone-bridge/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/kelvin-bridge/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/rlc-resonance/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/rlc-resonance/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/ac-bridge/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/ac-bridge/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/photosensor/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/photosensor/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/spectrometer/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/prism-apex/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-apex/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/prism-refractive-index/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/prism-refractive-index/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/grazing-refraction/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/grazing-refraction/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/transmission-grating/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/optical-magnification/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/newton-rings/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/newton-rings/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/michelson-interferometer/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/michelson-interferometer/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/thin-lens/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/thin-lens/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/polarization/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/polarization/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/optical-rotation/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-rotation/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/single-slit-diffraction/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/abbe-imaging/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/abbe-imaging/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/holography/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/holography/README.md"
+        }
+      ]
+    },
+    "docs/discovery.md": {
+      "source_sha256": "b07cd15f90faf4d9bc29a1b6ad3affe35621166ffda2b48ce200627afe4f249e",
+      "site_sha256": "1472d14224acc5987a571f9f017a0bcc3735a3bde742db6d35cd0034eeb7f09e",
+      "links": [
+        {
+          "relative": "../experiments/registry.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/registry.json"
+        }
+      ]
+    },
+    "docs/experiment-index.md": {
+      "source_sha256": "299a4e6fde8d0f7610dc8e84aec771a0ec1ab39f5db348bcbe45744964287fdc",
+      "site_sha256": "7b4a0a19e486a2847fc43d418db1014b5654151afe08857cc5e04e1f66baf96c",
+      "links": [
+        {
+          "relative": "../README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/README.md"
+        }
+      ]
+    },
+    "docs/pages.md": {
+      "source_sha256": "cff000b334426b298d9bfbc2d24d262bb07c79e2a02094d1dca732e371d1f0a7",
+      "site_sha256": "779e2e0b0b311178935c0a3c4f80dc0cb0b69ae36937fe88699151e024cd4c51",
+      "links": [
+        {
+          "relative": "../.github/workflows/pages.yml",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/.github/workflows/pages.yml"
+        }
+      ]
+    },
+    "docs/pendulum-model-evidence.md": {
+      "source_sha256": "d6dfe674d44c82f8d5beb03485a064566b40d89300c7b43746816e059a8cfd11",
+      "site_sha256": "ab89482ce7f2cc2ec371e24c4ee26de537dc7b046facab4a7b271c02d08dc03f",
+      "links": [
+        {
+          "relative": "../experiments/course-01/pendulum/experiment.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/experiment.json"
+        },
+        {
+          "relative": "../experiments/course-01/pendulum/data/measurements.csv",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/data/measurements.csv"
+        },
+        {
+          "relative": "../experiments/course-01/pendulum/data/diameters.csv",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/data/diameters.csv"
+        },
+        {
+          "relative": "../experiments/course-01/pendulum/data/provenance.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/data/provenance.json"
+        },
+        {
+          "relative": "../experiments/course-01/pendulum/results/python.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/results/python.json"
+        }
+      ]
+    },
+    "docs/releasing.md": {
+      "source_sha256": "3b4ef2c9e88f7dfe14b4bab13290d227d494d8daa3e202341006bd6e34159fd5",
+      "site_sha256": "b6e4c6c0776beeabd892d93566e97d86a3c57f4a6217f6951922463e0e29aadf",
+      "links": [
+        {
+          "relative": "../LICENSING.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/LICENSING.md"
+        }
+      ]
+    },
+    "docs/series-scientific-guide.md": {
+      "source_sha256": "77859a05d5d5f9ae9f74a59065ef1f23adf5a1a5303b3865367f4fea967cada6",
+      "site_sha256": "8c47f91945241bcdf3e51b07d51d3de35e72076d02a9cfa3da0584ef342bd629",
+      "links": [
+        {
+          "relative": "../simulations/registry.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/simulations/registry.json"
+        }
+      ]
+    },
+    "docs/usage.md": {
+      "source_sha256": "95c657c84076ff6fc733bc249855702b5e0c4a821ffaa136f781508dc8fa1dd1",
+      "site_sha256": "0555544216a881a2ac2545094574c308bb5a4bd318c13ab8e0af58d4f9c663c8",
+      "links": [
+        {
+          "relative": "../README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/README.md"
+        },
+        {
+          "relative": "../experiments/course-01/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/README.md"
+        },
+        {
+          "relative": "../experiments/course-02/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/README.md"
+        },
+        {
+          "relative": "../experiments/course-03/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/README.md"
+        },
+        {
+          "relative": "../experiments/course-04/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/README.md"
+        },
+        {
+          "relative": "../experiments/registry.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/registry.json"
+        }
+      ]
+    },
+    "docs/virtual-lab-agent-guide.md": {
+      "source_sha256": "123e7c5838f2753e5e388800165e99d374781bd71a674c257efa9b6b6e328493",
+      "site_sha256": "d6600fe824bd0e16a7c1690aca83cc584d2a4935fb0c8740723dea664c5a4165",
+      "links": [
+        {
+          "relative": "../simulations/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/simulations/README.md"
+        },
+        {
+          "relative": "../simulations/registry.json",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/simulations/registry.json"
+        },
+        {
+          "relative": "../scripts/build_pages.py",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/scripts/build_pages.py"
+        },
+        {
+          "relative": "../scripts/agent_catalog.py",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/scripts/agent_catalog.py"
+        }
+      ]
+    },
+    "docs/virtual-lab-development.md": {
+      "source_sha256": "d3c9f174bc6ffbfb448985d1f9215c65170bd36dc70099caf158352a64b47313",
+      "site_sha256": "664fbdd8de28f2b7725a5136c23c24cd059694ac7480b66731339ef63ebf0407",
+      "links": [
+        {
+          "relative": "../scripts/validate_pendulum_simulation.py",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/scripts/validate_pendulum_simulation.py"
+        }
+      ]
+    },
+    "docs/virtual-lab-rollout.md": {
+      "source_sha256": "f3b1e8e8d8cac5f2d81605fa4d5d582c0c177600adc224d80eb76f15fcdca023",
+      "site_sha256": "f8adb7479341f1ba362099e903eac6968ad89e279710757153ef9c53c3b99e36",
+      "links": [
+        {
+          "relative": "../simulations/README.md",
+          "url": "https://github.com/yuxuan6426/general-physics-lab/blob/main/simulations/README.md"
+        }
+      ]
+    }
+  },
+  "source_html": [
+    {
+      "path": "simulations/pendulum/index.html",
+      "sha256": "4ddf704cc67c2a6d2874b87a3488d97e3e6c9d1598db93200993a08f7d6d66c7"
+    },
+    {
+      "path": "simulations/rlc-resonance/index.html",
+      "sha256": "7b00687e30afa2f4a5c28252b7849673e21a4a30821bee50bdcf6546231b822f"
+    },
+    {
+      "path": "simulations/newton-rings/index.html",
+      "sha256": "398b69bf9b429dca641c1a280bd97d83100413a6ebc6f19b794d50bfb18898b0"
+    },
+    {
+      "path": "simulations/string-vibration/index.html",
+      "sha256": "c07236fe49ca164f86e1540197d17dc61bea295b34c4aebc072330661f791822"
+    },
+    {
+      "path": "simulations/density/index.html",
+      "sha256": "34e8b25fe5a504f6362c6274d60775e438ad066a353febdd1bcc4c3197cf4247"
+    },
+    {
+      "path": "simulations/collisions/index.html",
+      "sha256": "bedda72fe61d14f676c3a67d071bed99f982bb915fc6b3a2103a8c1dc6709b99"
+    },
+    {
+      "path": "simulations/newton-second-law/index.html",
+      "sha256": "fe10007191e4735a94b82ffc675b8a308bac9ca02586074716bb5a7123b2928f"
+    },
+    {
+      "path": "simulations/doppler-verification/index.html",
+      "sha256": "2bf2b08577d09a29c07bbb442f99ee28ffa6caedc3289a5c12988fd6eaaac82e"
+    },
+    {
+      "path": "simulations/inertial-balance/index.html",
+      "sha256": "a3059598ae35fb15df4d98957d508549b45c55b38322067915bd6c5dffe0023a"
+    },
+    {
+      "path": "simulations/thin-lens/index.html",
+      "sha256": "36a41d151e8c69f2633179282b7cb0c7b1c899121eafa629d8002d465cd9a2ba"
+    },
+    {
+      "path": "simulations/single-slit-diffraction/index.html",
+      "sha256": "6de4752dbdff86923f656a2a9cbe7c4ab7c2fc5ff245b41c5b446d70146b6718"
+    },
+    {
+      "path": "simulations/polarization/index.html",
+      "sha256": "2b2869d6b90d30ef04f2239831d2275aa37d987049053927db6d17fe4eaf0125"
+    },
+    {
+      "path": "simulations/current-voltage-divider/index.html",
+      "sha256": "965f4f51afb541fc14721ebcf0e3d0f6c338c7d6240d723093d23ddfd7c53efd"
+    },
+    {
+      "path": "simulations/resistor-iv/index.html",
+      "sha256": "05ae2ca3b50e4b75873e57696766c23d6afacd988d0a62bd983d0fcb0fb1eae7"
+    },
+    {
+      "path": "simulations/wheatstone-bridge/index.html",
+      "sha256": "616ae811ab025e2ccc9b950da9446e70f7b502a12436f5cf167937bf5d0416fa"
+    },
+    {
+      "path": "simulations/ac-bridge/index.html",
+      "sha256": "7d030a6bf1d49cf8db78f81e0bb38b0f4f5888d37816c89029180b087b71c27c"
+    },
+    {
+      "path": "simulations/oscilloscope/index.html",
+      "sha256": "ee5037181e40681f996c51fe81cab46362af96379b4411465d5aa3999488fb51"
+    },
+    {
+      "path": "simulations/multimeter/index.html",
+      "sha256": "4dd09ae91ebba43cb4185e9afb907b7ca01909cb67bb6cd8817b9dc0195388f7"
+    },
+    {
+      "path": "simulations/meter-calibration/index.html",
+      "sha256": "bef7852e5be91a83d6b30b4c7273aa117427b40c7b088bda1c7c3eb2217fc37e"
+    },
+    {
+      "path": "simulations/kelvin-bridge/index.html",
+      "sha256": "ab3a9eb820f20dd673591f0b0491ab4ac8ebd32c74644d8bdb5c2bbb04d2bf14"
+    },
+    {
+      "path": "simulations/spectrometer/index.html",
+      "sha256": "ac4e7f2daf168ea8061d59c504c16e3f2f5dfe85cb9efdd9b10004ed70bc5347"
+    },
+    {
+      "path": "simulations/prism-apex/index.html",
+      "sha256": "f890dc2724d897f0de1ad728c0d93f6c12513efbe9ac5a1773bef559b7713e51"
+    },
+    {
+      "path": "simulations/prism-refractive-index/index.html",
+      "sha256": "1f0246ebe405408416f47d946efa31b27c626ab31ca85f2cdf50db071b31c98e"
+    },
+    {
+      "path": "simulations/grazing-refraction/index.html",
+      "sha256": "fc6637106a5ea2741f0e6332bec114efc333a3608cdb1060aa3011e9492cb78e"
+    },
+    {
+      "path": "simulations/transmission-grating/index.html",
+      "sha256": "8f041680088eb30ea392c8c287401ef1d9048a28537bc9db0450444c198d21ce"
+    },
+    {
+      "path": "simulations/optical-magnification/index.html",
+      "sha256": "3ac4b5280a5b7fd3f8d8b8bd8f84328aac3e2848a9d270a393fb68914e93dcc1"
+    },
+    {
+      "path": "simulations/optical-rotation/index.html",
+      "sha256": "d5d2ddb1e7fa6b5b742026f21638a52ddbee1fd95d1863cf264590784d5dab2a"
+    },
+    {
+      "path": "simulations/michelson-interferometer/index.html",
+      "sha256": "5c9140e9bf97f8b918eac7b3305dd4af70927476b3333f2976b67d9048ebe79e"
+    },
+    {
+      "path": "simulations/doppler-application/index.html",
+      "sha256": "14aee1181db26157e0a317aba660224958c0f9a5712f7a106124db2ed94584a1"
+    },
+    {
+      "path": "simulations/sound-speed/index.html",
+      "sha256": "54858d77a0b7c8b2e6204b7a50b15afac3c5629f3a21045b18253ad079b188ad"
+    },
+    {
+      "path": "simulations/moment-of-inertia/index.html",
+      "sha256": "1aab52126a734bce032e0a8b5eadb3a6f380b8d573bf380683892d8d51a7c3b4"
+    },
+    {
+      "path": "simulations/pohl-resonance/index.html",
+      "sha256": "ad7b45d015243103fc97b800ed98f24598765a88d57d8dc06e6831ebeb919893"
+    },
+    {
+      "path": "simulations/electrostatic-field/index.html",
+      "sha256": "dfa2ccb1486955f9e10124473a0af7f6bca0e149ebe66a8b250152fcc4ad9d3b"
+    },
+    {
+      "path": "simulations/magnetic-field/index.html",
+      "sha256": "44cb3d97c2fe738dd66de88a2c6fee91124c1176fbb729aa4799c65baed152a6"
+    },
+    {
+      "path": "simulations/hall-effect/index.html",
+      "sha256": "5dcef6071a7d1250449733bd7d9f3f26c9fec70bd87f50bcb0a59b1ef490fdcf"
+    },
+    {
+      "path": "simulations/young-modulus/index.html",
+      "sha256": "4de6f2fe19592f581ee968ee144500e41cd1fd392506beb0d226ff8682120450"
+    },
+    {
+      "path": "simulations/surface-tension/index.html",
+      "sha256": "e8ddd84829b4cf65a7b4b03abbb57663efadbb574fddfdd8291c24b6f7f3bb96"
+    },
+    {
+      "path": "simulations/thermal-expansion/index.html",
+      "sha256": "de8baf86a93446d5a6df535aae337b7ec8f3694ee6231f825a3778d30850266b"
+    },
+    {
+      "path": "simulations/liquid-viscosity/index.html",
+      "sha256": "9a4e86d41de0da3a2339598bb4cc155e5b64a5fdaa7b28557b71a64ef826cd49"
+    },
+    {
+      "path": "simulations/vaporization-heat/index.html",
+      "sha256": "1da20fba46167a58961e6b2d437c8a006d21bf41b60127cd7e623cc083b9d9cb"
+    },
+    {
+      "path": "simulations/mechanical-equivalent-heat/index.html",
+      "sha256": "d786f8ae15ef84e44cbf1777d88c605ba0ac2ff7fe0105a4e2292d3c2dae3586"
+    },
+    {
+      "path": "simulations/thermal-conductivity/index.html",
+      "sha256": "dc8ef7ab9d52790095c5519fd89b3ffda80fc5df22fe947b293444e9843640ca"
+    },
+    {
+      "path": "simulations/photosensor/index.html",
+      "sha256": "682ae3a925cc107bb3d016b13c3e2b4aa38494a9aa9ae599790087cf8f0a4194"
+    },
+    {
+      "path": "simulations/abbe-imaging/index.html",
+      "sha256": "1fabad1c945f6c0c29814deca06da4ae6c85ebc988f352c9b62de286b8f4da1f"
+    },
+    {
+      "path": "simulations/holography/index.html",
+      "sha256": "67ddfd2d09b06c954a1e0fdbf6b46d066828bf7345191cdea95b61e5b4be1fab"
+    },
+    {
+      "path": "experiments/course-01/pendulum/notebooks/analysis.html",
+      "sha256": "84506f190220a9351695ea086a113b160789b0fe2284c9239bf25ec59afd9d2f"
+    },
+    {
+      "path": "experiments/course-01/pendulum/report/report.html",
+      "sha256": "396f98bf2a53a802e787a9501fd3472181d1c2074b34690a2a6e77bfbecaa013"
+    },
+    {
+      "path": "experiments/course-01/doppler-verification/notebooks/analysis.html",
+      "sha256": "98babb90b969b6e3c7d20d75d2bc25bec509c96c08e11523679ac42ce75c6185"
+    },
+    {
+      "path": "experiments/course-01/doppler-verification/report/report.html",
+      "sha256": "be05b6dbfc92b24c1df68c321a2156bfa9a767648e04aafc5c0ea25ef766fb2c"
+    },
+    {
+      "path": "experiments/course-01/doppler-application/notebooks/analysis.html",
+      "sha256": "f6186bbb87be79ef48592ad34b8206ded8b1d1d5bf3419a1a7604952c2262098"
+    },
+    {
+      "path": "experiments/course-01/doppler-application/report/report.html",
+      "sha256": "5e5f5e7c6e3af303219f91bf1d0e3f7f61acb6a7db436cc4ddd4cd95b381d92f"
+    },
+    {
+      "path": "experiments/course-01/newton-second-law/notebooks/analysis.html",
+      "sha256": "5327434c016d452f48fb6df693ef5b83c87574df27b231e6370be3d383d8e558"
+    },
+    {
+      "path": "experiments/course-01/newton-second-law/report/report.html",
+      "sha256": "d7c0ca23a501ec326f3c2a5c23a98f8c4d042ec7750f2788bed68fbf2edef29c"
+    },
+    {
+      "path": "experiments/course-01/collisions/notebooks/analysis.html",
+      "sha256": "c50cad54d7737c493a41124d07ce67758bf3d092539452e3258cbb4fe3458a35"
+    },
+    {
+      "path": "experiments/course-01/collisions/report/report.html",
+      "sha256": "3b5121b5caa4392e58116b5e1bc065d574c5b87841cbcaed091b8b6eed234cfe"
+    },
+    {
+      "path": "experiments/course-01/mechanical-equivalent-heat/notebooks/analysis.html",
+      "sha256": "b813b2655b3b502e7dda55d32459a002c48a6293f41718ae193c6395bfaa945c"
+    },
+    {
+      "path": "experiments/course-01/mechanical-equivalent-heat/report/report.html",
+      "sha256": "3cfb67d1cfc45f8a5f50a282691ca6fdf2ccdc32165746c2732af966f84216bb"
+    },
+    {
+      "path": "experiments/course-01/density/notebooks/analysis.html",
+      "sha256": "d344e0508871fd2c8cd3a2c4eae58119d292778ec6c9d311009ab4f628ac5cf1"
+    },
+    {
+      "path": "experiments/course-01/density/report/report.html",
+      "sha256": "507931b7430e1d50850b6540db42749eea10b204fe83ffd5af79a994cdf113d3"
+    },
+    {
+      "path": "experiments/course-01/vaporization-heat/notebooks/analysis.html",
+      "sha256": "afdf9b2085dfdadebd2874d274c46b2dc409577ff43e39768eac1d0c7a6d77b6"
+    },
+    {
+      "path": "experiments/course-01/vaporization-heat/report/report.html",
+      "sha256": "aa5a57d5be2030ccaae83e5eb019e3bb015b9165fc21a9d7543498240511f4b3"
+    },
+    {
+      "path": "experiments/course-02/surface-tension/notebooks/analysis.html",
+      "sha256": "ea1daa23dd39146322a0e97395e1904c9cc9138a4fb1f034b28338782822ce92"
+    },
+    {
+      "path": "experiments/course-02/surface-tension/report/report.html",
+      "sha256": "54eb9c7d3ab8e2e5102c85a59ae5eacda0d231e59180a4315c53b6bc7dcddd0b"
+    },
+    {
+      "path": "experiments/course-02/young-modulus/notebooks/analysis.html",
+      "sha256": "3b7d8cd3d0c5f2221e35ae6bdde37dd6fe6e35f58cd8521426ce091d00e950f7"
+    },
+    {
+      "path": "experiments/course-02/young-modulus/report/report.html",
+      "sha256": "94672643e3434f0c6cb0753a59a4926f169b8863c088c58393f637111de0fde7"
+    },
+    {
+      "path": "experiments/course-02/string-vibration/notebooks/analysis.html",
+      "sha256": "5fbf653387724d34917d6f7b3fe7b2933df3159e394fe35d77b78dbaeb907677"
+    },
+    {
+      "path": "experiments/course-02/string-vibration/report/report.html",
+      "sha256": "daeb38b6850b7332bca7265da870719012ad3089f055147a5a3be41d91a7aae3"
+    },
+    {
+      "path": "experiments/course-02/sound-speed/notebooks/analysis.html",
+      "sha256": "24d990de8af39da5c5a5030d94b6620c5a63e426c5e74bd26826475452393400"
+    },
+    {
+      "path": "experiments/course-02/sound-speed/report/report.html",
+      "sha256": "9ed07a1f39376e538e27c424e7931c01757d41b36622ac682303c5403c066ab0"
+    },
+    {
+      "path": "experiments/course-02/moment-of-inertia/notebooks/analysis.html",
+      "sha256": "f4520372dec2f3c3f2061452bc84736159e6fba3334047ec59119db19fc79bdf"
+    },
+    {
+      "path": "experiments/course-02/moment-of-inertia/report/report.html",
+      "sha256": "5d5fb93140b3aa2496cca5539d09bd26ba8cac0e4ae4f222f8fe7aa16c56ce7e"
+    },
+    {
+      "path": "experiments/course-02/thermal-expansion/notebooks/analysis.html",
+      "sha256": "863338811f5b70a225305d6cee930c8ab68d1f6dafb3260c0edc070cb5435f3d"
+    },
+    {
+      "path": "experiments/course-02/thermal-expansion/report/report.html",
+      "sha256": "7c52e2b67fd4ab7179301a57590abb73deba6d1c65f1de0ee5a9793fea99cfc9"
+    },
+    {
+      "path": "experiments/course-02/thermal-conductivity/notebooks/analysis.html",
+      "sha256": "f9d24007c688d50c2dc815f2ca2d80d398f2303602e3029a5e1efac43201bfaf"
+    },
+    {
+      "path": "experiments/course-02/thermal-conductivity/report/report.html",
+      "sha256": "9ebfc59c31fd56569452c34c6df89ac2aacc33b0d99d9e28938391245c0fa866"
+    },
+    {
+      "path": "experiments/course-02/liquid-viscosity/notebooks/analysis.html",
+      "sha256": "fdbd04aa786de65172997ad2971da3f26ad09df96d810447b959cbf1b1d44496"
+    },
+    {
+      "path": "experiments/course-02/liquid-viscosity/report/report.html",
+      "sha256": "226a75165be238f6d36013e9037c71e272ca8efacac41515f6ee5e64394b9989"
+    },
+    {
+      "path": "experiments/course-02/pohl-resonance/notebooks/analysis.html",
+      "sha256": "ee51f1764e1ed2c6da8aea7de4c50308e6ec60d5b7856001e33ec0430de38d26"
+    },
+    {
+      "path": "experiments/course-02/pohl-resonance/report/report.html",
+      "sha256": "76154a7048dd47734f85d500fd8bcbb8aa5d95fd4c22f4d9d991f19e1bb3251d"
+    },
+    {
+      "path": "experiments/course-02/inertial-balance/notebooks/analysis.html",
+      "sha256": "24f72b5efb5fc490c841694aafe87860c90a6d131f32c01dcbd3af360ea1aea4"
+    },
+    {
+      "path": "experiments/course-02/inertial-balance/report/report.html",
+      "sha256": "56dba73300e834041336ef5b671d2b0635e30dd876a137a14f14e4e8e325a71a"
+    },
+    {
+      "path": "experiments/course-03/multimeter/notebooks/analysis.html",
+      "sha256": "2219fb50ed9e089fbe878068004f1f4b4110d16589c86c204ebb6420254f8a76"
+    },
+    {
+      "path": "experiments/course-03/multimeter/report/report.html",
+      "sha256": "5d17ba289542142a2f46beb8f8a717d8525d81d4dec45e6fe22f0b5e53568ea3"
+    },
+    {
+      "path": "experiments/course-03/current-voltage-divider/notebooks/analysis.html",
+      "sha256": "a06506558677648b7a03bea8ea3bdc542445ada50c95b9b6ab45e5f212e49124"
+    },
+    {
+      "path": "experiments/course-03/current-voltage-divider/report/report.html",
+      "sha256": "4f481f5a41013dc2072b22d2de28de17465f126090a4d4ba95e320fc35967f6a"
+    },
+    {
+      "path": "experiments/course-03/electrostatic-field/notebooks/analysis.html",
+      "sha256": "02c21c61f5dd083c7afafb1d9ac3f701d2452feebdd5ba7ea2610e57cad8856c"
+    },
+    {
+      "path": "experiments/course-03/electrostatic-field/report/report.html",
+      "sha256": "f0318573078ed69816ba1a98f193327d8ffd384cb1ad5bcc26233b3f994ce24e"
+    },
+    {
+      "path": "experiments/course-03/meter-calibration/notebooks/analysis.html",
+      "sha256": "a08c00bab065c5c418af1c5ec6707527fb535606a4dcba432749a146207041af"
+    },
+    {
+      "path": "experiments/course-03/meter-calibration/report/report.html",
+      "sha256": "1f64e18cde1124286e39685aa000a61624c05b02a29042c39bcb5e83ab1d5cba"
+    },
+    {
+      "path": "experiments/course-03/hall-effect/notebooks/analysis.html",
+      "sha256": "bd827865275023d4bba0f21580d91e7be116592e58668ee4478fb538bee5c89f"
+    },
+    {
+      "path": "experiments/course-03/hall-effect/report/report.html",
+      "sha256": "fe24c923e0231b19142b966ee78503b264cdf927a87ca04738d7627df380dbdf"
+    },
+    {
+      "path": "experiments/course-03/resistor-iv/notebooks/analysis.html",
+      "sha256": "fbd0bdac97e7ef18cf4631141d36bd880299bbd48f12adee54cbd06fd166c235"
+    },
+    {
+      "path": "experiments/course-03/resistor-iv/report/report.html",
+      "sha256": "89a6f145946f7445730fdcbc052403fb1bd5a4303598b4ef015eb6f28dd8205b"
+    },
+    {
+      "path": "experiments/course-03/magnetic-field/notebooks/analysis.html",
+      "sha256": "a23e8836f2bea1a3d0e1e56cdaa6fc6d9cafb1c267e4eead06eb39c1cb31e43c"
+    },
+    {
+      "path": "experiments/course-03/magnetic-field/report/report.html",
+      "sha256": "2e9e87090d7ef55febf16a2548a2ededcd53af1418aed0b2b9fe95f559f2a8e6"
+    },
+    {
+      "path": "experiments/course-03/oscilloscope/notebooks/analysis.html",
+      "sha256": "b1d8d34c76a4a9117290d3e4f014ccb2472fe773170d95d73aad0d496d2fd357"
+    },
+    {
+      "path": "experiments/course-03/oscilloscope/report/report.html",
+      "sha256": "46e45f7680caca99fd88b81b0ac1d11c5ef26ab186c2659e8120f2e5f4f3419b"
+    },
+    {
+      "path": "experiments/course-03/wheatstone-bridge/notebooks/analysis.html",
+      "sha256": "26e780d0c2a1ee82254926083a6a440c13bb796f110403fc7ba2a95588afd3cc"
+    },
+    {
+      "path": "experiments/course-03/wheatstone-bridge/report/report.html",
+      "sha256": "500533c02bd14606fc2f8bf9f3abdc9bc35df238b7d7d9316f7f8ecbe4180f95"
+    },
+    {
+      "path": "experiments/course-03/kelvin-bridge/notebooks/analysis.html",
+      "sha256": "810a8d7b597db6d9087c5bb095d5977452568b647dfc9cacf356306c7389e625"
+    },
+    {
+      "path": "experiments/course-03/kelvin-bridge/report/report.html",
+      "sha256": "b4bf722f9d5299ce9abf64e0ca40df4f9fa3d4cd7995dbcced050ac67a688a93"
+    },
+    {
+      "path": "experiments/course-03/rlc-resonance/notebooks/analysis.html",
+      "sha256": "ebce5b09b176db90e71f96f82a2e613c54847c06a14ac8f8d74a2c8a4511aeb4"
+    },
+    {
+      "path": "experiments/course-03/rlc-resonance/report/report.html",
+      "sha256": "590d032e61c2fa9af8db51c11edfb8b3198c239500f65af27625ad196cf9cede"
+    },
+    {
+      "path": "experiments/course-03/ac-bridge/notebooks/analysis.html",
+      "sha256": "d21b716509d14d82d2d54c4b1c906bb66a6287e5b3ee077636c9eef85b9ff37b"
+    },
+    {
+      "path": "experiments/course-03/ac-bridge/report/report.html",
+      "sha256": "1ff241c258669b2d22ac0fe6208dba58e8579384c28484da61bc9b501e5f00c1"
+    },
+    {
+      "path": "experiments/course-03/photosensor/notebooks/analysis.html",
+      "sha256": "c977d7e61095e05e3ea13cbb0518efa11dc87b65f8a5e69205c2325643b47492"
+    },
+    {
+      "path": "experiments/course-03/photosensor/report/report.html",
+      "sha256": "4bdc90539b5c0c7bd817e82690b356463a25cd2122f6224b3cd5420261e52776"
+    },
+    {
+      "path": "experiments/course-04/spectrometer/notebooks/analysis.html",
+      "sha256": "f80a9dee1c822b97d950568b44c71925abbe0d38c00ad58064bd89e9d3aa6ed5"
+    },
+    {
+      "path": "experiments/course-04/spectrometer/report/report.html",
+      "sha256": "1fa1ddd7e38e1d06b45987bde46e187845bf92468347eafa5be5f4bd6ee56baa"
+    },
+    {
+      "path": "experiments/course-04/prism-apex/notebooks/analysis.html",
+      "sha256": "a098608187c731b488f7235565516ed8b9c51038161c08f3465b0f68c3332cfc"
+    },
+    {
+      "path": "experiments/course-04/prism-apex/report/report.html",
+      "sha256": "0e47ed66f6ebad0211067a43505ea1ed27e32e2649434a38ba07478c1761936b"
+    },
+    {
+      "path": "experiments/course-04/prism-refractive-index/notebooks/analysis.html",
+      "sha256": "c338032805ccc194e1f2c61715b385608a156ae91639a8861c3bddfb4c9495af"
+    },
+    {
+      "path": "experiments/course-04/prism-refractive-index/report/report.html",
+      "sha256": "9fd7221709cd445ce06b2045cdeaa7ff7ef7a01a16af0d615d4ac98dddd8e3a2"
+    },
+    {
+      "path": "experiments/course-04/grazing-refraction/notebooks/analysis.html",
+      "sha256": "3cbc976da67d800acc257eba7a062b696606a7e5b8e28fcf0b8931966a60f77f"
+    },
+    {
+      "path": "experiments/course-04/grazing-refraction/report/report.html",
+      "sha256": "b20b94425c9f0e076fbf0887602967cda521a6e063ea78aba62f08ca7c175fe1"
+    },
+    {
+      "path": "experiments/course-04/transmission-grating/notebooks/analysis.html",
+      "sha256": "9ccbd2a758d05846233227b2f2f6f079558c2ee7912aa923e64f6aad0c81f2e1"
+    },
+    {
+      "path": "experiments/course-04/transmission-grating/report/report.html",
+      "sha256": "2dea737a2c40e2c4720efdd5c306752e5579031ee3d1f331ee708bc0d277a446"
+    },
+    {
+      "path": "experiments/course-04/optical-magnification/notebooks/analysis.html",
+      "sha256": "009e5a95a1d43dfe698e201bca6c6aef8a1aa5e15e0343b49c0ed5f9e6c87bb4"
+    },
+    {
+      "path": "experiments/course-04/optical-magnification/report/report.html",
+      "sha256": "187f8fed683f80a105aef91d09b7792d26562720165339f572e5c4b2608299ec"
+    },
+    {
+      "path": "experiments/course-04/newton-rings/notebooks/analysis.html",
+      "sha256": "fc0271ed6d567aaccd16119095d77790d7470153930216b0b9ce0019e51b0802"
+    },
+    {
+      "path": "experiments/course-04/newton-rings/report/report.html",
+      "sha256": "45f9a2aadea9830787ab27dd522c5293ea873aac3ad0d71337eb1055283e91f1"
+    },
+    {
+      "path": "experiments/course-04/michelson-interferometer/notebooks/analysis.html",
+      "sha256": "303994dac94c49bf47d78912861f344e66c34fd44ae42b06c4f49aa00fb7d0dd"
+    },
+    {
+      "path": "experiments/course-04/michelson-interferometer/report/report.html",
+      "sha256": "07b62bcd41ca1e20c5b52a2715e30f950df96df8ab0b8da50732ce4622047760"
+    },
+    {
+      "path": "experiments/course-04/thin-lens/notebooks/analysis.html",
+      "sha256": "1d82459b102954bd229befd5ade5aab64e0ff2df698a80f960dd833271aa3bc5"
+    },
+    {
+      "path": "experiments/course-04/thin-lens/report/report.html",
+      "sha256": "2fbcc76148d465641c2a17ea6db95e3769237e313b586e972367f6cfc58b0a76"
+    },
+    {
+      "path": "experiments/course-04/polarization/notebooks/analysis.html",
+      "sha256": "633a081bc9466bb51dccacc88fab0682ff0ef3c13ceadb486ad6d73192e768c2"
+    },
+    {
+      "path": "experiments/course-04/polarization/report/report.html",
+      "sha256": "6235e2620b0ed5568c6900273cbabb7d4c38153f502cfab8eabf5b2c4d396d14"
+    },
+    {
+      "path": "experiments/course-04/optical-rotation/notebooks/analysis.html",
+      "sha256": "17bd6f1e8368082b674c7ce21f93040e0dbc027de0bb3f08d438ef4a6f7257a9"
+    },
+    {
+      "path": "experiments/course-04/optical-rotation/report/report.html",
+      "sha256": "9ae0d9e06a8e6cf3141984e235f9c72934e0b5680f1e13e79244d7f22ab2b1a9"
+    },
+    {
+      "path": "experiments/course-04/single-slit-diffraction/notebooks/analysis.html",
+      "sha256": "64f580d16fd314baf4fc1fd8d3a21e0b7386f70f08a258dd20952b95e6933085"
+    },
+    {
+      "path": "experiments/course-04/single-slit-diffraction/report/report.html",
+      "sha256": "3b30d324389d4dcda218962be804f43a9856100f19c14eb272c6011c2e363dca"
+    },
+    {
+      "path": "experiments/course-04/abbe-imaging/notebooks/analysis.html",
+      "sha256": "e91f1ba93749e04814e7585b16e0c5ebc148668a761e2e8c1b0055f245e9cd27"
+    },
+    {
+      "path": "experiments/course-04/abbe-imaging/report/report.html",
+      "sha256": "6b03c641b016ac0f1c4d8d66bcf66f66608f83775da70e67f9208f10447409e9"
+    },
+    {
+      "path": "experiments/course-04/holography/notebooks/analysis.html",
+      "sha256": "06e66d42c68e8858517821b69dead54ee1b16e6310703db6a6374126934f3c7e"
+    },
+    {
+      "path": "experiments/course-04/holography/report/report.html",
+      "sha256": "1af4c8e31de510723738ed6eed6744c3ec74d2d51aaa63bcd153eb33cde850f2"
+    }
+  ],
+  "pages": [
+    "docs/abbe-imaging-model-evidence.html",
+    "docs/ac-bridge-model-evidence.html",
+    "docs/agent-catalog.html",
+    "docs/agent-guide.html",
+    "docs/agent-reproduction.html",
+    "docs/agent.en.html",
+    "docs/agent.html",
+    "docs/collisions-model-evidence.html",
+    "docs/current-voltage-divider-model-evidence.html",
+    "docs/data-and-methods.html",
+    "docs/delivery-summary.html",
+    "docs/density-model-evidence.html",
+    "docs/development.html",
+    "docs/discovery.html",
+    "docs/doppler-application-model-evidence.html",
+    "docs/doppler-verification-model-evidence.html",
+    "docs/electrostatic-field-model-evidence.html",
+    "docs/experiment-index.html",
+    "docs/grazing-refraction-model-evidence.html",
+    "docs/hall-effect-model-evidence.html",
+    "docs/holography-model-evidence.html",
+    "docs/inertial-balance-model-evidence.html",
+    "docs/kelvin-bridge-model-evidence.html",
+    "docs/liquid-viscosity-model-evidence.html",
+    "docs/magnetic-field-model-evidence.html",
+    "docs/mechanical-equivalent-heat-model-evidence.html",
+    "docs/meter-calibration-model-evidence.html",
+    "docs/michelson-interferometer-model-evidence.html",
+    "docs/moment-of-inertia-model-evidence.html",
+    "docs/multimeter-model-evidence.html",
+    "docs/newton-rings-model-evidence.html",
+    "docs/newton-second-law-model-evidence.html",
+    "docs/optical-magnification-model-evidence.html",
+    "docs/optical-rotation-model-evidence.html",
+    "docs/oscilloscope-model-evidence.html",
+    "docs/pages.html",
+    "docs/pendulum-model-evidence.html",
+    "docs/photosensor-model-evidence.html",
+    "docs/pohl-resonance-model-evidence.html",
+    "docs/polarization-model-evidence.html",
+    "docs/prism-apex-model-evidence.html",
+    "docs/prism-refractive-index-model-evidence.html",
+    "docs/releasing.html",
+    "docs/resistor-iv-model-evidence.html",
+    "docs/rlc-resonance-model-evidence.html",
+    "docs/series-scientific-guide.html",
+    "docs/simulation-validation.html",
+    "docs/single-slit-diffraction-model-evidence.html",
+    "docs/sound-speed-model-evidence.html",
+    "docs/spectrometer-model-evidence.html",
+    "docs/string-vibration-model-evidence.html",
+    "docs/surface-tension-model-evidence.html",
+    "docs/thermal-conductivity-model-evidence.html",
+    "docs/thermal-expansion-model-evidence.html",
+    "docs/thin-lens-model-evidence.html",
+    "docs/transmission-grating-model-evidence.html",
+    "docs/usage.html",
+    "docs/vaporization-heat-model-evidence.html",
+    "docs/virtual-lab-agent-guide.html",
+    "docs/virtual-lab-development.html",
+    "docs/virtual-lab-rollout.html",
+    "docs/wheatstone-bridge-model-evidence.html",
+    "docs/young-modulus-model-evidence.html",
+    "experiments/course-01/collisions/index.html",
+    "experiments/course-01/collisions/notebooks/analysis.html",
+    "experiments/course-01/collisions/report/report.html",
+    "experiments/course-01/density/index.html",
+    "experiments/course-01/density/notebooks/analysis.html",
+    "experiments/course-01/density/report/report.html",
+    "experiments/course-01/doppler-application/index.html",
+    "experiments/course-01/doppler-application/notebooks/analysis.html",
+    "experiments/course-01/doppler-application/report/report.html",
+    "experiments/course-01/doppler-verification/index.html",
+    "experiments/course-01/doppler-verification/notebooks/analysis.html",
+    "experiments/course-01/doppler-verification/report/report.html",
+    "experiments/course-01/index.html",
+    "experiments/course-01/mechanical-equivalent-heat/index.html",
+    "experiments/course-01/mechanical-equivalent-heat/notebooks/analysis.html",
+    "experiments/course-01/mechanical-equivalent-heat/report/report.html",
+    "experiments/course-01/newton-second-law/index.html",
+    "experiments/course-01/newton-second-law/notebooks/analysis.html",
+    "experiments/course-01/newton-second-law/report/report.html",
+    "experiments/course-01/pendulum/index.html",
+    "experiments/course-01/pendulum/notebooks/analysis.html",
+    "experiments/course-01/pendulum/report/report.html",
+    "experiments/course-01/vaporization-heat/index.html",
+    "experiments/course-01/vaporization-heat/notebooks/analysis.html",
+    "experiments/course-01/vaporization-heat/report/report.html",
+    "experiments/course-02/index.html",
+    "experiments/course-02/inertial-balance/index.html",
+    "experiments/course-02/inertial-balance/notebooks/analysis.html",
+    "experiments/course-02/inertial-balance/report/report.html",
+    "experiments/course-02/liquid-viscosity/index.html",
+    "experiments/course-02/liquid-viscosity/notebooks/analysis.html",
+    "experiments/course-02/liquid-viscosity/report/report.html",
+    "experiments/course-02/moment-of-inertia/index.html",
+    "experiments/course-02/moment-of-inertia/notebooks/analysis.html",
+    "experiments/course-02/moment-of-inertia/report/report.html",
+    "experiments/course-02/pohl-resonance/index.html",
+    "experiments/course-02/pohl-resonance/notebooks/analysis.html",
+    "experiments/course-02/pohl-resonance/report/report.html",
+    "experiments/course-02/sound-speed/index.html",
+    "experiments/course-02/sound-speed/notebooks/analysis.html",
+    "experiments/course-02/sound-speed/report/report.html",
+    "experiments/course-02/string-vibration/index.html",
+    "experiments/course-02/string-vibration/notebooks/analysis.html",
+    "experiments/course-02/string-vibration/report/report.html",
+    "experiments/course-02/surface-tension/index.html",
+    "experiments/course-02/surface-tension/notebooks/analysis.html",
+    "experiments/course-02/surface-tension/report/report.html",
+    "experiments/course-02/thermal-conductivity/index.html",
+    "experiments/course-02/thermal-conductivity/notebooks/analysis.html",
+    "experiments/course-02/thermal-conductivity/report/report.html",
+    "experiments/course-02/thermal-expansion/index.html",
+    "experiments/course-02/thermal-expansion/notebooks/analysis.html",
+    "experiments/course-02/thermal-expansion/report/report.html",
+    "experiments/course-02/young-modulus/index.html",
+    "experiments/course-02/young-modulus/notebooks/analysis.html",
+    "experiments/course-02/young-modulus/report/report.html",
+    "experiments/course-03/ac-bridge/index.html",
+    "experiments/course-03/ac-bridge/notebooks/analysis.html",
+    "experiments/course-03/ac-bridge/report/report.html",
+    "experiments/course-03/current-voltage-divider/index.html",
+    "experiments/course-03/current-voltage-divider/notebooks/analysis.html",
+    "experiments/course-03/current-voltage-divider/report/report.html",
+    "experiments/course-03/electrostatic-field/index.html",
+    "experiments/course-03/electrostatic-field/notebooks/analysis.html",
+    "experiments/course-03/electrostatic-field/report/report.html",
+    "experiments/course-03/hall-effect/index.html",
+    "experiments/course-03/hall-effect/notebooks/analysis.html",
+    "experiments/course-03/hall-effect/report/report.html",
+    "experiments/course-03/index.html",
+    "experiments/course-03/kelvin-bridge/index.html",
+    "experiments/course-03/kelvin-bridge/notebooks/analysis.html",
+    "experiments/course-03/kelvin-bridge/report/report.html",
+    "experiments/course-03/magnetic-field/index.html",
+    "experiments/course-03/magnetic-field/notebooks/analysis.html",
+    "experiments/course-03/magnetic-field/report/report.html",
+    "experiments/course-03/meter-calibration/index.html",
+    "experiments/course-03/meter-calibration/notebooks/analysis.html",
+    "experiments/course-03/meter-calibration/report/report.html",
+    "experiments/course-03/multimeter/index.html",
+    "experiments/course-03/multimeter/notebooks/analysis.html",
+    "experiments/course-03/multimeter/report/report.html",
+    "experiments/course-03/oscilloscope/index.html",
+    "experiments/course-03/oscilloscope/notebooks/analysis.html",
+    "experiments/course-03/oscilloscope/report/report.html",
+    "experiments/course-03/photosensor/index.html",
+    "experiments/course-03/photosensor/notebooks/analysis.html",
+    "experiments/course-03/photosensor/report/report.html",
+    "experiments/course-03/resistor-iv/index.html",
+    "experiments/course-03/resistor-iv/notebooks/analysis.html",
+    "experiments/course-03/resistor-iv/report/report.html",
+    "experiments/course-03/rlc-resonance/index.html",
+    "experiments/course-03/rlc-resonance/notebooks/analysis.html",
+    "experiments/course-03/rlc-resonance/report/report.html",
+    "experiments/course-03/wheatstone-bridge/index.html",
+    "experiments/course-03/wheatstone-bridge/notebooks/analysis.html",
+    "experiments/course-03/wheatstone-bridge/report/report.html",
+    "experiments/course-04/abbe-imaging/index.html",
+    "experiments/course-04/abbe-imaging/notebooks/analysis.html",
+    "experiments/course-04/abbe-imaging/report/report.html",
+    "experiments/course-04/grazing-refraction/index.html",
+    "experiments/course-04/grazing-refraction/notebooks/analysis.html",
+    "experiments/course-04/grazing-refraction/report/report.html",
+    "experiments/course-04/holography/index.html",
+    "experiments/course-04/holography/notebooks/analysis.html",
+    "experiments/course-04/holography/report/report.html",
+    "experiments/course-04/index.html",
+    "experiments/course-04/michelson-interferometer/index.html",
+    "experiments/course-04/michelson-interferometer/notebooks/analysis.html",
+    "experiments/course-04/michelson-interferometer/report/report.html",
+    "experiments/course-04/newton-rings/index.html",
+    "experiments/course-04/newton-rings/notebooks/analysis.html",
+    "experiments/course-04/newton-rings/report/report.html",
+    "experiments/course-04/optical-magnification/index.html",
+    "experiments/course-04/optical-magnification/notebooks/analysis.html",
+    "experiments/course-04/optical-magnification/report/report.html",
+    "experiments/course-04/optical-rotation/index.html",
+    "experiments/course-04/optical-rotation/notebooks/analysis.html",
+    "experiments/course-04/optical-rotation/report/report.html",
+    "experiments/course-04/polarization/index.html",
+    "experiments/course-04/polarization/notebooks/analysis.html",
+    "experiments/course-04/polarization/report/report.html",
+    "experiments/course-04/prism-apex/index.html",
+    "experiments/course-04/prism-apex/notebooks/analysis.html",
+    "experiments/course-04/prism-apex/report/report.html",
+    "experiments/course-04/prism-refractive-index/index.html",
+    "experiments/course-04/prism-refractive-index/notebooks/analysis.html",
+    "experiments/course-04/prism-refractive-index/report/report.html",
+    "experiments/course-04/single-slit-diffraction/index.html",
+    "experiments/course-04/single-slit-diffraction/notebooks/analysis.html",
+    "experiments/course-04/single-slit-diffraction/report/report.html",
+    "experiments/course-04/spectrometer/index.html",
+    "experiments/course-04/spectrometer/notebooks/analysis.html",
+    "experiments/course-04/spectrometer/report/report.html",
+    "experiments/course-04/thin-lens/index.html",
+    "experiments/course-04/thin-lens/notebooks/analysis.html",
+    "experiments/course-04/thin-lens/report/report.html",
+    "experiments/course-04/transmission-grating/index.html",
+    "experiments/course-04/transmission-grating/notebooks/analysis.html",
+    "experiments/course-04/transmission-grating/report/report.html",
+    "experiments/index.html",
+    "index.html",
+    "licensing.html",
+    "pdf/index.html",
+    "simulations/abbe-imaging/index.html",
+    "simulations/ac-bridge/index.html",
+    "simulations/collisions/index.html",
+    "simulations/current-voltage-divider/index.html",
+    "simulations/density/index.html",
+    "simulations/doppler-application/index.html",
+    "simulations/doppler-verification/index.html",
+    "simulations/electrostatic-field/index.html",
+    "simulations/grazing-refraction/index.html",
+    "simulations/hall-effect/index.html",
+    "simulations/holography/index.html",
+    "simulations/index.html",
+    "simulations/inertial-balance/index.html",
+    "simulations/kelvin-bridge/index.html",
+    "simulations/liquid-viscosity/index.html",
+    "simulations/magnetic-field/index.html",
+    "simulations/mechanical-equivalent-heat/index.html",
+    "simulations/meter-calibration/index.html",
+    "simulations/michelson-interferometer/index.html",
+    "simulations/moment-of-inertia/index.html",
+    "simulations/multimeter/index.html",
+    "simulations/newton-rings/index.html",
+    "simulations/newton-second-law/index.html",
+    "simulations/optical-magnification/index.html",
+    "simulations/optical-rotation/index.html",
+    "simulations/oscilloscope/index.html",
+    "simulations/pendulum/index.html",
+    "simulations/photosensor/index.html",
+    "simulations/pohl-resonance/index.html",
+    "simulations/polarization/index.html",
+    "simulations/prism-apex/index.html",
+    "simulations/prism-refractive-index/index.html",
+    "simulations/resistor-iv/index.html",
+    "simulations/rlc-resonance/index.html",
+    "simulations/single-slit-diffraction/index.html",
+    "simulations/sound-speed/index.html",
+    "simulations/spectrometer/index.html",
+    "simulations/string-vibration/index.html",
+    "simulations/surface-tension/index.html",
+    "simulations/thermal-conductivity/index.html",
+    "simulations/thermal-expansion/index.html",
+    "simulations/thin-lens/index.html",
+    "simulations/transmission-grating/index.html",
+    "simulations/vaporization-heat/index.html",
+    "simulations/wheatstone-bridge/index.html",
+    "simulations/young-modulus/index.html",
+    "third-party-notices.html"
+  ],
+  "vendor_files": 1959,
+  "plot_math_labels": [
+    {
+      "page": "experiments/course-02/string-vibration/notebooks/analysis.html",
+      "plot_id": "3ec1ce59-ddf4-4387-8266-da6e602c5cd0",
+      "field": "yaxis.title.text",
+      "axis_class": "ytitle",
+      "tex": "\\text{归一化位移}\\;y/A",
+      "accessible_text": "归一化位移 y/A",
+      "font_size": 16
+    }
+  ],
+  "simulations": [
+    {
+      "experiment_id": "course-01/pendulum",
+      "page": "simulations/pendulum/index.html",
+      "resources": {
+        "simulation_html": "simulations/pendulum/index.html",
+        "simulation_model": "simulations/pendulum/model.mjs",
+        "simulation_controller": "simulations/pendulum/app.mjs",
+        "simulation_charts": "simulations/pendulum/chart.mjs",
+        "simulation_styles": "simulations/pendulum/lab.css",
+        "simulation_observations": "simulations/pendulum/observations.json",
+        "model_evidence": "docs/pendulum-model-evidence.md",
+        "references_json": "docs/pendulum-references.json",
+        "references_bibtex": "docs/pendulum-references.bib",
+        "simulation_validation": "docs/simulation/pendulum-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/rlc-resonance",
+      "page": "simulations/rlc-resonance/index.html",
+      "resources": {
+        "simulation_html": "simulations/rlc-resonance/index.html",
+        "simulation_model": "simulations/rlc-resonance/model.mjs",
+        "simulation_controller": "simulations/rlc-resonance/app.mjs",
+        "simulation_charts": "simulations/rlc-resonance/chart.mjs",
+        "simulation_styles": "simulations/rlc-resonance/lab.css",
+        "simulation_observations": "simulations/rlc-resonance/observations.json",
+        "model_evidence": "docs/rlc-resonance-model-evidence.md",
+        "references_json": "docs/rlc-resonance-references.json",
+        "references_bibtex": "docs/rlc-resonance-references.bib",
+        "simulation_validation": "docs/simulation/rlc-resonance-reference.json",
+        "simulation_model_spec": "simulations/rlc-resonance/model-spec.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/newton-rings",
+      "page": "simulations/newton-rings/index.html",
+      "resources": {
+        "simulation_html": "simulations/newton-rings/index.html",
+        "simulation_model": "simulations/newton-rings/model.mjs",
+        "simulation_controller": "simulations/newton-rings/app.mjs",
+        "simulation_charts": "simulations/newton-rings/chart.mjs",
+        "simulation_styles": "simulations/newton-rings/lab.css",
+        "simulation_observations": "simulations/newton-rings/observations.json",
+        "model_evidence": "docs/newton-rings-model-evidence.md",
+        "references_json": "docs/newton-rings-references.json",
+        "references_bibtex": "docs/newton-rings-references.bib",
+        "simulation_validation": "docs/simulation/newton-rings-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/string-vibration",
+      "page": "simulations/string-vibration/index.html",
+      "resources": {
+        "simulation_html": "simulations/string-vibration/index.html",
+        "simulation_model": "simulations/string-vibration/model.mjs",
+        "simulation_controller": "simulations/string-vibration/app.mjs",
+        "simulation_charts": "simulations/string-vibration/chart.mjs",
+        "simulation_styles": "simulations/string-vibration/lab.css",
+        "simulation_observations": "simulations/string-vibration/observations.json",
+        "model_evidence": "docs/string-vibration-model-evidence.md",
+        "references_json": "docs/string-vibration-references.json",
+        "references_bibtex": "docs/string-vibration-references.bib",
+        "simulation_validation": "docs/simulation/string-vibration-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-01/density",
+      "page": "simulations/density/index.html",
+      "resources": {
+        "simulation_html": "simulations/density/index.html",
+        "simulation_model": "simulations/density/model.mjs",
+        "simulation_controller": "simulations/density/app.mjs",
+        "simulation_charts": "simulations/density/chart.mjs",
+        "simulation_styles": "simulations/density/lab.css",
+        "simulation_observations": "simulations/density/observations.json",
+        "model_evidence": "docs/density-model-evidence.md",
+        "references_json": "docs/density-references.json",
+        "references_bibtex": "docs/density-references.bib",
+        "simulation_validation": "docs/simulation/density-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-01/collisions",
+      "page": "simulations/collisions/index.html",
+      "resources": {
+        "simulation_html": "simulations/collisions/index.html",
+        "simulation_model": "simulations/collisions/model.mjs",
+        "simulation_controller": "simulations/collisions/app.mjs",
+        "simulation_charts": "simulations/collisions/chart.mjs",
+        "simulation_styles": "simulations/collisions/lab.css",
+        "simulation_observations": "simulations/collisions/observations.json",
+        "model_evidence": "docs/collisions-model-evidence.md",
+        "references_json": "docs/collisions-references.json",
+        "references_bibtex": "docs/collisions-references.bib",
+        "simulation_validation": "docs/simulation/collisions-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-01/newton-second-law",
+      "page": "simulations/newton-second-law/index.html",
+      "resources": {
+        "simulation_html": "simulations/newton-second-law/index.html",
+        "simulation_model": "simulations/newton-second-law/model.mjs",
+        "simulation_controller": "simulations/newton-second-law/app.mjs",
+        "simulation_charts": "simulations/newton-second-law/chart.mjs",
+        "simulation_styles": "simulations/newton-second-law/lab.css",
+        "simulation_observations": "simulations/newton-second-law/observations.json",
+        "model_evidence": "docs/newton-second-law-model-evidence.md",
+        "references_json": "docs/newton-second-law-references.json",
+        "references_bibtex": "docs/newton-second-law-references.bib",
+        "simulation_validation": "docs/simulation/newton-second-law-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-01/doppler-verification",
+      "page": "simulations/doppler-verification/index.html",
+      "resources": {
+        "simulation_html": "simulations/doppler-verification/index.html",
+        "simulation_model": "simulations/doppler-verification/model.mjs",
+        "simulation_controller": "simulations/doppler-verification/app.mjs",
+        "simulation_charts": "simulations/doppler-verification/chart.mjs",
+        "simulation_styles": "simulations/doppler-verification/lab.css",
+        "simulation_observations": "simulations/doppler-verification/observations.json",
+        "model_evidence": "docs/doppler-verification-model-evidence.md",
+        "references_json": "docs/doppler-verification-references.json",
+        "references_bibtex": "docs/doppler-verification-references.bib",
+        "simulation_validation": "docs/simulation/doppler-verification-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/inertial-balance",
+      "page": "simulations/inertial-balance/index.html",
+      "resources": {
+        "simulation_html": "simulations/inertial-balance/index.html",
+        "simulation_model": "simulations/inertial-balance/model.mjs",
+        "simulation_controller": "simulations/inertial-balance/app.mjs",
+        "simulation_charts": "simulations/inertial-balance/chart.mjs",
+        "simulation_styles": "simulations/inertial-balance/lab.css",
+        "simulation_observations": "simulations/inertial-balance/observations.json",
+        "model_evidence": "docs/inertial-balance-model-evidence.md",
+        "references_json": "docs/inertial-balance-references.json",
+        "references_bibtex": "docs/inertial-balance-references.bib",
+        "simulation_validation": "docs/simulation/inertial-balance-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/thin-lens",
+      "page": "simulations/thin-lens/index.html",
+      "resources": {
+        "simulation_html": "simulations/thin-lens/index.html",
+        "simulation_model": "simulations/thin-lens/model.mjs",
+        "simulation_controller": "simulations/thin-lens/app.mjs",
+        "simulation_charts": "simulations/thin-lens/chart.mjs",
+        "simulation_styles": "simulations/thin-lens/lab.css",
+        "simulation_observations": "simulations/thin-lens/observations.json",
+        "model_evidence": "docs/thin-lens-model-evidence.md",
+        "references_json": "docs/thin-lens-references.json",
+        "references_bibtex": "docs/thin-lens-references.bib",
+        "simulation_validation": "docs/simulation/thin-lens-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/single-slit-diffraction",
+      "page": "simulations/single-slit-diffraction/index.html",
+      "resources": {
+        "simulation_html": "simulations/single-slit-diffraction/index.html",
+        "simulation_model": "simulations/single-slit-diffraction/model.mjs",
+        "simulation_controller": "simulations/single-slit-diffraction/app.mjs",
+        "simulation_charts": "simulations/single-slit-diffraction/chart.mjs",
+        "simulation_styles": "simulations/single-slit-diffraction/lab.css",
+        "simulation_observations": "simulations/single-slit-diffraction/observations.json",
+        "model_evidence": "docs/single-slit-diffraction-model-evidence.md",
+        "references_json": "docs/single-slit-diffraction-references.json",
+        "references_bibtex": "docs/single-slit-diffraction-references.bib",
+        "simulation_validation": "docs/simulation/single-slit-diffraction-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/polarization",
+      "page": "simulations/polarization/index.html",
+      "resources": {
+        "simulation_html": "simulations/polarization/index.html",
+        "simulation_model": "simulations/polarization/model.mjs",
+        "simulation_controller": "simulations/polarization/app.mjs",
+        "simulation_charts": "simulations/polarization/chart.mjs",
+        "simulation_styles": "simulations/polarization/lab.css",
+        "simulation_observations": "simulations/polarization/observations.json",
+        "model_evidence": "docs/polarization-model-evidence.md",
+        "references_json": "docs/polarization-references.json",
+        "references_bibtex": "docs/polarization-references.bib",
+        "simulation_validation": "docs/simulation/polarization-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/current-voltage-divider",
+      "page": "simulations/current-voltage-divider/index.html",
+      "resources": {
+        "simulation_html": "simulations/current-voltage-divider/index.html",
+        "simulation_model": "simulations/current-voltage-divider/model.mjs",
+        "simulation_controller": "simulations/current-voltage-divider/app.mjs",
+        "simulation_charts": "simulations/current-voltage-divider/chart.mjs",
+        "simulation_styles": "simulations/current-voltage-divider/lab.css",
+        "simulation_observations": "simulations/current-voltage-divider/observations.json",
+        "model_evidence": "docs/current-voltage-divider-model-evidence.md",
+        "references_json": "docs/current-voltage-divider-references.json",
+        "references_bibtex": "docs/current-voltage-divider-references.bib",
+        "simulation_validation": "docs/simulation/current-voltage-divider-reference.json",
+        "simulation_diagram": "simulations/current-voltage-divider/diagram.mjs",
+        "simulation_ui_config": "simulations/current-voltage-divider/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/resistor-iv",
+      "page": "simulations/resistor-iv/index.html",
+      "resources": {
+        "simulation_html": "simulations/resistor-iv/index.html",
+        "simulation_model": "simulations/resistor-iv/model.mjs",
+        "simulation_controller": "simulations/resistor-iv/app.mjs",
+        "simulation_charts": "simulations/resistor-iv/chart.mjs",
+        "simulation_styles": "simulations/resistor-iv/lab.css",
+        "simulation_observations": "simulations/resistor-iv/observations.json",
+        "model_evidence": "docs/resistor-iv-model-evidence.md",
+        "references_json": "docs/resistor-iv-references.json",
+        "references_bibtex": "docs/resistor-iv-references.bib",
+        "simulation_validation": "docs/simulation/resistor-iv-reference.json",
+        "simulation_diagram": "simulations/resistor-iv/diagram.mjs",
+        "simulation_ui_config": "simulations/resistor-iv/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/wheatstone-bridge",
+      "page": "simulations/wheatstone-bridge/index.html",
+      "resources": {
+        "simulation_html": "simulations/wheatstone-bridge/index.html",
+        "simulation_model": "simulations/wheatstone-bridge/model.mjs",
+        "simulation_controller": "simulations/wheatstone-bridge/app.mjs",
+        "simulation_charts": "simulations/wheatstone-bridge/chart.mjs",
+        "simulation_styles": "simulations/wheatstone-bridge/lab.css",
+        "simulation_observations": "simulations/wheatstone-bridge/observations.json",
+        "model_evidence": "docs/wheatstone-bridge-model-evidence.md",
+        "references_json": "docs/wheatstone-bridge-references.json",
+        "references_bibtex": "docs/wheatstone-bridge-references.bib",
+        "simulation_validation": "docs/simulation/wheatstone-bridge-reference.json",
+        "simulation_diagram": "simulations/wheatstone-bridge/diagram.mjs",
+        "simulation_ui_config": "simulations/wheatstone-bridge/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/ac-bridge",
+      "page": "simulations/ac-bridge/index.html",
+      "resources": {
+        "simulation_html": "simulations/ac-bridge/index.html",
+        "simulation_model": "simulations/ac-bridge/model.mjs",
+        "simulation_controller": "simulations/ac-bridge/app.mjs",
+        "simulation_charts": "simulations/ac-bridge/chart.mjs",
+        "simulation_styles": "simulations/ac-bridge/lab.css",
+        "simulation_observations": "simulations/ac-bridge/observations.json",
+        "model_evidence": "docs/ac-bridge-model-evidence.md",
+        "references_json": "docs/ac-bridge-references.json",
+        "references_bibtex": "docs/ac-bridge-references.bib",
+        "simulation_validation": "docs/simulation/ac-bridge-reference.json",
+        "simulation_diagram": "simulations/ac-bridge/diagram.mjs",
+        "simulation_ui_config": "simulations/ac-bridge/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/oscilloscope",
+      "page": "simulations/oscilloscope/index.html",
+      "resources": {
+        "simulation_html": "simulations/oscilloscope/index.html",
+        "simulation_model": "simulations/oscilloscope/model.mjs",
+        "simulation_controller": "simulations/oscilloscope/app.mjs",
+        "simulation_charts": "simulations/oscilloscope/chart.mjs",
+        "simulation_styles": "simulations/oscilloscope/lab.css",
+        "simulation_observations": "simulations/oscilloscope/observations.json",
+        "model_evidence": "docs/oscilloscope-model-evidence.md",
+        "references_json": "docs/oscilloscope-references.json",
+        "references_bibtex": "docs/oscilloscope-references.bib",
+        "simulation_validation": "docs/simulation/oscilloscope-reference.json",
+        "simulation_diagram": "simulations/oscilloscope/diagram.mjs",
+        "simulation_ui_config": "simulations/oscilloscope/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/multimeter",
+      "page": "simulations/multimeter/index.html",
+      "resources": {
+        "simulation_html": "simulations/multimeter/index.html",
+        "simulation_model": "simulations/multimeter/model.mjs",
+        "simulation_controller": "simulations/multimeter/app.mjs",
+        "simulation_charts": "simulations/multimeter/chart.mjs",
+        "simulation_styles": "simulations/multimeter/lab.css",
+        "simulation_observations": "simulations/multimeter/observations.json",
+        "model_evidence": "docs/multimeter-model-evidence.md",
+        "references_json": "docs/multimeter-references.json",
+        "references_bibtex": "docs/multimeter-references.bib",
+        "simulation_validation": "docs/simulation/multimeter-reference.json",
+        "simulation_diagram": "simulations/multimeter/diagram.mjs",
+        "simulation_ui_config": "simulations/multimeter/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/meter-calibration",
+      "page": "simulations/meter-calibration/index.html",
+      "resources": {
+        "simulation_html": "simulations/meter-calibration/index.html",
+        "simulation_model": "simulations/meter-calibration/model.mjs",
+        "simulation_controller": "simulations/meter-calibration/app.mjs",
+        "simulation_charts": "simulations/meter-calibration/chart.mjs",
+        "simulation_styles": "simulations/meter-calibration/lab.css",
+        "simulation_observations": "simulations/meter-calibration/observations.json",
+        "model_evidence": "docs/meter-calibration-model-evidence.md",
+        "references_json": "docs/meter-calibration-references.json",
+        "references_bibtex": "docs/meter-calibration-references.bib",
+        "simulation_validation": "docs/simulation/meter-calibration-reference.json",
+        "simulation_diagram": "simulations/meter-calibration/diagram.mjs",
+        "simulation_ui_config": "simulations/meter-calibration/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/kelvin-bridge",
+      "page": "simulations/kelvin-bridge/index.html",
+      "resources": {
+        "simulation_html": "simulations/kelvin-bridge/index.html",
+        "simulation_model": "simulations/kelvin-bridge/model.mjs",
+        "simulation_controller": "simulations/kelvin-bridge/app.mjs",
+        "simulation_charts": "simulations/kelvin-bridge/chart.mjs",
+        "simulation_styles": "simulations/kelvin-bridge/lab.css",
+        "simulation_observations": "simulations/kelvin-bridge/observations.json",
+        "model_evidence": "docs/kelvin-bridge-model-evidence.md",
+        "references_json": "docs/kelvin-bridge-references.json",
+        "references_bibtex": "docs/kelvin-bridge-references.bib",
+        "simulation_validation": "docs/simulation/kelvin-bridge-reference.json",
+        "simulation_diagram": "simulations/kelvin-bridge/diagram.mjs",
+        "simulation_ui_config": "simulations/kelvin-bridge/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/spectrometer",
+      "page": "simulations/spectrometer/index.html",
+      "resources": {
+        "simulation_html": "simulations/spectrometer/index.html",
+        "simulation_model": "simulations/spectrometer/model.mjs",
+        "simulation_controller": "simulations/spectrometer/app.mjs",
+        "simulation_charts": "simulations/spectrometer/chart.mjs",
+        "simulation_styles": "simulations/spectrometer/lab.css",
+        "simulation_observations": "simulations/spectrometer/observations.json",
+        "model_evidence": "docs/spectrometer-model-evidence.md",
+        "references_json": "docs/spectrometer-references.json",
+        "references_bibtex": "docs/spectrometer-references.bib",
+        "simulation_validation": "docs/simulation/spectrometer-reference.json",
+        "simulation_angles": "simulations/spectrometer/angles.mjs"
+      }
+    },
+    {
+      "experiment_id": "course-04/prism-apex",
+      "page": "simulations/prism-apex/index.html",
+      "resources": {
+        "simulation_html": "simulations/prism-apex/index.html",
+        "simulation_model": "simulations/prism-apex/model.mjs",
+        "simulation_controller": "simulations/prism-apex/app.mjs",
+        "simulation_charts": "simulations/prism-apex/chart.mjs",
+        "simulation_styles": "simulations/prism-apex/lab.css",
+        "simulation_observations": "simulations/prism-apex/observations.json",
+        "model_evidence": "docs/prism-apex-model-evidence.md",
+        "references_json": "docs/prism-apex-references.json",
+        "references_bibtex": "docs/prism-apex-references.bib",
+        "simulation_validation": "docs/simulation/prism-apex-reference.json",
+        "simulation_angles": "simulations/prism-apex/angles.mjs"
+      }
+    },
+    {
+      "experiment_id": "course-04/prism-refractive-index",
+      "page": "simulations/prism-refractive-index/index.html",
+      "resources": {
+        "simulation_html": "simulations/prism-refractive-index/index.html",
+        "simulation_model": "simulations/prism-refractive-index/model.mjs",
+        "simulation_controller": "simulations/prism-refractive-index/app.mjs",
+        "simulation_charts": "simulations/prism-refractive-index/chart.mjs",
+        "simulation_styles": "simulations/prism-refractive-index/lab.css",
+        "simulation_observations": "simulations/prism-refractive-index/observations.json",
+        "model_evidence": "docs/prism-refractive-index-model-evidence.md",
+        "references_json": "docs/prism-refractive-index-references.json",
+        "references_bibtex": "docs/prism-refractive-index-references.bib",
+        "simulation_validation": "docs/simulation/prism-refractive-index-reference.json",
+        "simulation_angles": "simulations/prism-refractive-index/angles.mjs"
+      }
+    },
+    {
+      "experiment_id": "course-04/grazing-refraction",
+      "page": "simulations/grazing-refraction/index.html",
+      "resources": {
+        "simulation_html": "simulations/grazing-refraction/index.html",
+        "simulation_model": "simulations/grazing-refraction/model.mjs",
+        "simulation_controller": "simulations/grazing-refraction/app.mjs",
+        "simulation_charts": "simulations/grazing-refraction/chart.mjs",
+        "simulation_styles": "simulations/grazing-refraction/lab.css",
+        "simulation_observations": "simulations/grazing-refraction/observations.json",
+        "model_evidence": "docs/grazing-refraction-model-evidence.md",
+        "references_json": "docs/grazing-refraction-references.json",
+        "references_bibtex": "docs/grazing-refraction-references.bib",
+        "simulation_validation": "docs/simulation/grazing-refraction-reference.json",
+        "simulation_angles": "simulations/grazing-refraction/angles.mjs"
+      }
+    },
+    {
+      "experiment_id": "course-04/transmission-grating",
+      "page": "simulations/transmission-grating/index.html",
+      "resources": {
+        "simulation_html": "simulations/transmission-grating/index.html",
+        "simulation_model": "simulations/transmission-grating/model.mjs",
+        "simulation_controller": "simulations/transmission-grating/app.mjs",
+        "simulation_charts": "simulations/transmission-grating/chart.mjs",
+        "simulation_styles": "simulations/transmission-grating/lab.css",
+        "simulation_observations": "simulations/transmission-grating/observations.json",
+        "model_evidence": "docs/transmission-grating-model-evidence.md",
+        "references_json": "docs/transmission-grating-references.json",
+        "references_bibtex": "docs/transmission-grating-references.bib",
+        "simulation_validation": "docs/simulation/transmission-grating-reference.json",
+        "simulation_angles": "simulations/transmission-grating/angles.mjs"
+      }
+    },
+    {
+      "experiment_id": "course-04/optical-magnification",
+      "page": "simulations/optical-magnification/index.html",
+      "resources": {
+        "simulation_html": "simulations/optical-magnification/index.html",
+        "simulation_model": "simulations/optical-magnification/model.mjs",
+        "simulation_controller": "simulations/optical-magnification/app.mjs",
+        "simulation_charts": "simulations/optical-magnification/chart.mjs",
+        "simulation_styles": "simulations/optical-magnification/lab.css",
+        "simulation_observations": "simulations/optical-magnification/observations.json",
+        "model_evidence": "docs/optical-magnification-model-evidence.md",
+        "references_json": "docs/optical-magnification-references.json",
+        "references_bibtex": "docs/optical-magnification-references.bib",
+        "simulation_validation": "docs/simulation/optical-magnification-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/optical-rotation",
+      "page": "simulations/optical-rotation/index.html",
+      "resources": {
+        "simulation_html": "simulations/optical-rotation/index.html",
+        "simulation_model": "simulations/optical-rotation/model.mjs",
+        "simulation_controller": "simulations/optical-rotation/app.mjs",
+        "simulation_charts": "simulations/optical-rotation/chart.mjs",
+        "simulation_styles": "simulations/optical-rotation/lab.css",
+        "simulation_observations": "simulations/optical-rotation/observations.json",
+        "model_evidence": "docs/optical-rotation-model-evidence.md",
+        "references_json": "docs/optical-rotation-references.json",
+        "references_bibtex": "docs/optical-rotation-references.bib",
+        "simulation_validation": "docs/simulation/optical-rotation-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/michelson-interferometer",
+      "page": "simulations/michelson-interferometer/index.html",
+      "resources": {
+        "simulation_html": "simulations/michelson-interferometer/index.html",
+        "simulation_model": "simulations/michelson-interferometer/model.mjs",
+        "simulation_controller": "simulations/michelson-interferometer/app.mjs",
+        "simulation_charts": "simulations/michelson-interferometer/chart.mjs",
+        "simulation_styles": "simulations/michelson-interferometer/lab.css",
+        "simulation_observations": "simulations/michelson-interferometer/observations.json",
+        "model_evidence": "docs/michelson-interferometer-model-evidence.md",
+        "references_json": "docs/michelson-interferometer-references.json",
+        "references_bibtex": "docs/michelson-interferometer-references.bib",
+        "simulation_validation": "docs/simulation/michelson-interferometer-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-01/doppler-application",
+      "page": "simulations/doppler-application/index.html",
+      "resources": {
+        "simulation_html": "simulations/doppler-application/index.html",
+        "simulation_model": "simulations/doppler-application/model.mjs",
+        "simulation_controller": "simulations/doppler-application/app.mjs",
+        "simulation_charts": "simulations/doppler-application/chart.mjs",
+        "simulation_styles": "simulations/doppler-application/lab.css",
+        "simulation_observations": "simulations/doppler-application/observations.json",
+        "model_evidence": "docs/doppler-application-model-evidence.md",
+        "references_json": "docs/doppler-application-references.json",
+        "references_bibtex": "docs/doppler-application-references.bib",
+        "simulation_validation": "docs/simulation/doppler-application-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/sound-speed",
+      "page": "simulations/sound-speed/index.html",
+      "resources": {
+        "simulation_html": "simulations/sound-speed/index.html",
+        "simulation_model": "simulations/sound-speed/model.mjs",
+        "simulation_controller": "simulations/sound-speed/app.mjs",
+        "simulation_charts": "simulations/sound-speed/chart.mjs",
+        "simulation_styles": "simulations/sound-speed/lab.css",
+        "simulation_observations": "simulations/sound-speed/observations.json",
+        "model_evidence": "docs/sound-speed-model-evidence.md",
+        "references_json": "docs/sound-speed-references.json",
+        "references_bibtex": "docs/sound-speed-references.bib",
+        "simulation_validation": "docs/simulation/sound-speed-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/moment-of-inertia",
+      "page": "simulations/moment-of-inertia/index.html",
+      "resources": {
+        "simulation_html": "simulations/moment-of-inertia/index.html",
+        "simulation_model": "simulations/moment-of-inertia/model.mjs",
+        "simulation_controller": "simulations/moment-of-inertia/app.mjs",
+        "simulation_charts": "simulations/moment-of-inertia/chart.mjs",
+        "simulation_styles": "simulations/moment-of-inertia/lab.css",
+        "simulation_observations": "simulations/moment-of-inertia/observations.json",
+        "model_evidence": "docs/moment-of-inertia-model-evidence.md",
+        "references_json": "docs/moment-of-inertia-references.json",
+        "references_bibtex": "docs/moment-of-inertia-references.bib",
+        "simulation_validation": "docs/simulation/moment-of-inertia-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/pohl-resonance",
+      "page": "simulations/pohl-resonance/index.html",
+      "resources": {
+        "simulation_html": "simulations/pohl-resonance/index.html",
+        "simulation_model": "simulations/pohl-resonance/model.mjs",
+        "simulation_controller": "simulations/pohl-resonance/app.mjs",
+        "simulation_charts": "simulations/pohl-resonance/chart.mjs",
+        "simulation_styles": "simulations/pohl-resonance/lab.css",
+        "simulation_observations": "simulations/pohl-resonance/observations.json",
+        "model_evidence": "docs/pohl-resonance-model-evidence.md",
+        "references_json": "docs/pohl-resonance-references.json",
+        "references_bibtex": "docs/pohl-resonance-references.bib",
+        "simulation_validation": "docs/simulation/pohl-resonance-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/electrostatic-field",
+      "page": "simulations/electrostatic-field/index.html",
+      "resources": {
+        "simulation_html": "simulations/electrostatic-field/index.html",
+        "simulation_model": "simulations/electrostatic-field/model.mjs",
+        "simulation_controller": "simulations/electrostatic-field/app.mjs",
+        "simulation_charts": "simulations/electrostatic-field/chart.mjs",
+        "simulation_styles": "simulations/electrostatic-field/lab.css",
+        "simulation_observations": "simulations/electrostatic-field/observations.json",
+        "model_evidence": "docs/electrostatic-field-model-evidence.md",
+        "references_json": "docs/electrostatic-field-references.json",
+        "references_bibtex": "docs/electrostatic-field-references.bib",
+        "simulation_validation": "docs/simulation/electrostatic-field-reference.json",
+        "simulation_diagram": "simulations/electrostatic-field/diagram.mjs",
+        "simulation_ui_config": "simulations/electrostatic-field/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/magnetic-field",
+      "page": "simulations/magnetic-field/index.html",
+      "resources": {
+        "simulation_html": "simulations/magnetic-field/index.html",
+        "simulation_model": "simulations/magnetic-field/model.mjs",
+        "simulation_controller": "simulations/magnetic-field/app.mjs",
+        "simulation_charts": "simulations/magnetic-field/chart.mjs",
+        "simulation_styles": "simulations/magnetic-field/lab.css",
+        "simulation_observations": "simulations/magnetic-field/observations.json",
+        "model_evidence": "docs/magnetic-field-model-evidence.md",
+        "references_json": "docs/magnetic-field-references.json",
+        "references_bibtex": "docs/magnetic-field-references.bib",
+        "simulation_validation": "docs/simulation/magnetic-field-reference.json",
+        "simulation_diagram": "simulations/magnetic-field/diagram.mjs",
+        "simulation_ui_config": "simulations/magnetic-field/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/hall-effect",
+      "page": "simulations/hall-effect/index.html",
+      "resources": {
+        "simulation_html": "simulations/hall-effect/index.html",
+        "simulation_model": "simulations/hall-effect/model.mjs",
+        "simulation_controller": "simulations/hall-effect/app.mjs",
+        "simulation_charts": "simulations/hall-effect/chart.mjs",
+        "simulation_styles": "simulations/hall-effect/lab.css",
+        "simulation_observations": "simulations/hall-effect/observations.json",
+        "model_evidence": "docs/hall-effect-model-evidence.md",
+        "references_json": "docs/hall-effect-references.json",
+        "references_bibtex": "docs/hall-effect-references.bib",
+        "simulation_validation": "docs/simulation/hall-effect-reference.json",
+        "simulation_diagram": "simulations/hall-effect/diagram.mjs",
+        "simulation_ui_config": "simulations/hall-effect/ui-config.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/young-modulus",
+      "page": "simulations/young-modulus/index.html",
+      "resources": {
+        "simulation_html": "simulations/young-modulus/index.html",
+        "simulation_model": "simulations/young-modulus/model.mjs",
+        "simulation_controller": "simulations/young-modulus/app.mjs",
+        "simulation_charts": "simulations/young-modulus/chart.mjs",
+        "simulation_styles": "simulations/young-modulus/lab.css",
+        "simulation_observations": "simulations/young-modulus/observations.json",
+        "model_evidence": "docs/young-modulus-model-evidence.md",
+        "references_json": "docs/young-modulus-references.json",
+        "references_bibtex": "docs/young-modulus-references.bib",
+        "simulation_validation": "docs/simulation/young-modulus-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/surface-tension",
+      "page": "simulations/surface-tension/index.html",
+      "resources": {
+        "simulation_html": "simulations/surface-tension/index.html",
+        "simulation_model": "simulations/surface-tension/model.mjs",
+        "simulation_controller": "simulations/surface-tension/app.mjs",
+        "simulation_charts": "simulations/surface-tension/chart.mjs",
+        "simulation_styles": "simulations/surface-tension/lab.css",
+        "simulation_observations": "simulations/surface-tension/observations.json",
+        "model_evidence": "docs/surface-tension-model-evidence.md",
+        "references_json": "docs/surface-tension-references.json",
+        "references_bibtex": "docs/surface-tension-references.bib",
+        "simulation_validation": "docs/simulation/surface-tension-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/thermal-expansion",
+      "page": "simulations/thermal-expansion/index.html",
+      "resources": {
+        "simulation_html": "simulations/thermal-expansion/index.html",
+        "simulation_model": "simulations/thermal-expansion/model.mjs",
+        "simulation_controller": "simulations/thermal-expansion/app.mjs",
+        "simulation_charts": "simulations/thermal-expansion/chart.mjs",
+        "simulation_styles": "simulations/thermal-expansion/lab.css",
+        "simulation_observations": "simulations/thermal-expansion/observations.json",
+        "model_evidence": "docs/thermal-expansion-model-evidence.md",
+        "references_json": "docs/thermal-expansion-references.json",
+        "references_bibtex": "docs/thermal-expansion-references.bib",
+        "simulation_validation": "docs/simulation/thermal-expansion-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/liquid-viscosity",
+      "page": "simulations/liquid-viscosity/index.html",
+      "resources": {
+        "simulation_html": "simulations/liquid-viscosity/index.html",
+        "simulation_model": "simulations/liquid-viscosity/model.mjs",
+        "simulation_controller": "simulations/liquid-viscosity/app.mjs",
+        "simulation_charts": "simulations/liquid-viscosity/chart.mjs",
+        "simulation_styles": "simulations/liquid-viscosity/lab.css",
+        "simulation_observations": "simulations/liquid-viscosity/observations.json",
+        "model_evidence": "docs/liquid-viscosity-model-evidence.md",
+        "references_json": "docs/liquid-viscosity-references.json",
+        "references_bibtex": "docs/liquid-viscosity-references.bib",
+        "simulation_validation": "docs/simulation/liquid-viscosity-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-01/vaporization-heat",
+      "page": "simulations/vaporization-heat/index.html",
+      "resources": {
+        "simulation_html": "simulations/vaporization-heat/index.html",
+        "simulation_model": "simulations/vaporization-heat/model.mjs",
+        "simulation_controller": "simulations/vaporization-heat/app.mjs",
+        "simulation_charts": "simulations/vaporization-heat/chart.mjs",
+        "simulation_styles": "simulations/vaporization-heat/lab.css",
+        "simulation_observations": "simulations/vaporization-heat/observations.json",
+        "model_evidence": "docs/vaporization-heat-model-evidence.md",
+        "references_json": "docs/vaporization-heat-references.json",
+        "references_bibtex": "docs/vaporization-heat-references.bib",
+        "simulation_validation": "docs/simulation/vaporization-heat-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-01/mechanical-equivalent-heat",
+      "page": "simulations/mechanical-equivalent-heat/index.html",
+      "resources": {
+        "simulation_html": "simulations/mechanical-equivalent-heat/index.html",
+        "simulation_model": "simulations/mechanical-equivalent-heat/model.mjs",
+        "simulation_controller": "simulations/mechanical-equivalent-heat/app.mjs",
+        "simulation_charts": "simulations/mechanical-equivalent-heat/chart.mjs",
+        "simulation_styles": "simulations/mechanical-equivalent-heat/lab.css",
+        "simulation_observations": "simulations/mechanical-equivalent-heat/observations.json",
+        "model_evidence": "docs/mechanical-equivalent-heat-model-evidence.md",
+        "references_json": "docs/mechanical-equivalent-heat-references.json",
+        "references_bibtex": "docs/mechanical-equivalent-heat-references.bib",
+        "simulation_validation": "docs/simulation/mechanical-equivalent-heat-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-02/thermal-conductivity",
+      "page": "simulations/thermal-conductivity/index.html",
+      "resources": {
+        "simulation_html": "simulations/thermal-conductivity/index.html",
+        "simulation_model": "simulations/thermal-conductivity/model.mjs",
+        "simulation_controller": "simulations/thermal-conductivity/app.mjs",
+        "simulation_charts": "simulations/thermal-conductivity/chart.mjs",
+        "simulation_styles": "simulations/thermal-conductivity/lab.css",
+        "simulation_observations": "simulations/thermal-conductivity/observations.json",
+        "model_evidence": "docs/thermal-conductivity-model-evidence.md",
+        "references_json": "docs/thermal-conductivity-references.json",
+        "references_bibtex": "docs/thermal-conductivity-references.bib",
+        "simulation_validation": "docs/simulation/thermal-conductivity-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-03/photosensor",
+      "page": "simulations/photosensor/index.html",
+      "resources": {
+        "simulation_html": "simulations/photosensor/index.html",
+        "simulation_model": "simulations/photosensor/model.mjs",
+        "simulation_controller": "simulations/photosensor/app.mjs",
+        "simulation_charts": "simulations/photosensor/chart.mjs",
+        "simulation_styles": "simulations/photosensor/lab.css",
+        "simulation_observations": "simulations/photosensor/observations.json",
+        "model_evidence": "docs/photosensor-model-evidence.md",
+        "references_json": "docs/photosensor-references.json",
+        "references_bibtex": "docs/photosensor-references.bib",
+        "simulation_validation": "docs/simulation/photosensor-reference.json"
+      }
+    },
+    {
+      "experiment_id": "course-04/abbe-imaging",
+      "page": "simulations/abbe-imaging/index.html",
+      "resources": {
+        "simulation_html": "simulations/abbe-imaging/index.html",
+        "simulation_model": "simulations/abbe-imaging/model.mjs",
+        "simulation_controller": "simulations/abbe-imaging/app.mjs",
+        "simulation_charts": "simulations/abbe-imaging/chart.mjs",
+        "simulation_styles": "simulations/abbe-imaging/lab.css",
+        "simulation_observations": "simulations/abbe-imaging/observations.json",
+        "model_evidence": "docs/abbe-imaging-model-evidence.md",
+        "references_json": "docs/abbe-imaging-references.json",
+        "references_bibtex": "docs/abbe-imaging-references.bib",
+        "simulation_validation": "docs/simulation/abbe-imaging-reference.json",
+        "simulation_fft": "simulations/abbe-imaging/fft.mjs"
+      }
+    },
+    {
+      "experiment_id": "course-04/holography",
+      "page": "simulations/holography/index.html",
+      "resources": {
+        "simulation_html": "simulations/holography/index.html",
+        "simulation_model": "simulations/holography/model.mjs",
+        "simulation_controller": "simulations/holography/app.mjs",
+        "simulation_charts": "simulations/holography/chart.mjs",
+        "simulation_styles": "simulations/holography/lab.css",
+        "simulation_observations": "simulations/holography/observations.json",
+        "model_evidence": "docs/holography-model-evidence.md",
+        "references_json": "docs/holography-references.json",
+        "references_bibtex": "docs/holography-references.bib",
+        "simulation_validation": "docs/simulation/holography-reference.json",
+        "simulation_fft": "simulations/holography/fft.mjs"
+      }
+    }
+  ]
+}

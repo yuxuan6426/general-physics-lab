@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>直流双臂电桥测低电阻 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/kelvin-bridge/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/kelvin-bridge/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/kelvin-bridge/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/kelvin-bridge/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/kelvin-bridge/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/kelvin-bridge-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="直流双臂电桥测低电阻">直流双臂电桥测低电阻</h1>
+<p><strong>把电流端和电位端分开，从毫欧读数求导体电阻率。</strong></p>
+<p>使用开尔文双臂电桥测量同一导体不同长度的低电阻。由四端接法、比率臂与圆截面几何求电阻率，同时比较逐长度平均和含截距拟合，理解共用直径带来的敏感性。</p>
+<p><a href="/general-physics-lab/experiments/course-03/kelvin-bridge/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/kelvin-bridge/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/KelvinBridgeLab/Notebooks/KelvinBridgeLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="直流双臂电桥测低电阻：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/kelvin-bridge/assets/readme-overview.svg"/></p>
+<p>图 1　采用四端低阻接法 → 测量不同导体长度 → 由截面积求电阻率</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/kelvin-bridge/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/kelvin-bridge/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/kelvin-bridge/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/KelvinBridgeLab/Notebooks/KelvinBridgeLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/KelvinBridgeLab/dist/KelvinBridgeLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/10%E7%94%A8%E7%9B%B4%E6%B5%81%E5%8F%8C%E8%87%82%E7%94%B5%E6%A1%A5%E6%B5%8B%E4%BD%8E%E7%94%B5%E9%98%BB/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E7%9B%B4%E6%B5%81%E5%8F%8C%E8%87%82%E7%94%B5%E6%A1%A5%E6%B5%8B%E4%BD%8E%E7%94%B5%E9%98%BB.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>五个电位端间距为 310、340、370、400、430 mm，直径汇总值为 4.00 mm。面板比率 $S/M=0.01/1000=10^{-5}$，将比较臂示值换算成毫欧量级平衡电阻。</p>
+<p>均匀圆截面模型将电阻与长度联系起来。逐长度电阻率取算术平均；含截距拟合则由斜率计算 $\rho_{fit}=aA$，两者对应不同处理定义。</p>
+<p>$$
+R_x=\frac SM R,\qquad A=\frac{\pi D^2}4,\qquad \rho=\frac{R_xA}{L},\qquad R_x=aL+b.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五长度电阻率均值</td>
+<td style="text-align: right;">$7.3364025\times10^{-8}$</td>
+<td>Ω·m</td>
+</tr>
+<tr>
+<td>含截距拟合电阻率</td>
+<td style="text-align: right;">$7.5146896\times10^{-8}$</td>
+<td>Ω·m</td>
+</tr>
+<tr>
+<td>电阻–长度拟合斜率</td>
+<td style="text-align: right;">$0.00598$</td>
+<td>Ω/m</td>
+</tr>
+</tbody>
+</table>
+<p>平衡电阻随长度近似线性增加，五个长度共享同一直径和比率臂。电阻率散布描述长度系列的变化，直径敏感性由平方关系单独展开。</p>
+<h2 id="比较长度趋势和直径敏感性">比较长度趋势和直径敏感性</h2>
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/assets/readme-R_length.svg"><img alt="五个长度平衡电阻的含截距直线拟合与残差" src="/general-physics-lab/experiments/course-03/kelvin-bridge/assets/readme-R_length.png" width="410"/></a>
+</td>
+<td align="center" valign="top" width="50%">
+<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/assets/readme-rho_length.svg"><img alt="使用直径 4.00 mm 分别计算的五个长度电阻率" src="/general-physics-lab/experiments/course-03/kelvin-bridge/assets/readme-rho_length.png" width="410"/></a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top">
+<strong>图 2</strong><br/>五个长度平衡电阻的含截距直线拟合与残差
+    </td>
+<td align="center" valign="top">
+<strong>图 3</strong><br/>使用直径 4.00 mm 分别计算的五个长度电阻率
+    </td>
+</tr>
+</table>
+<p>第一幅检查比例趋势与截距，第二幅展示逐长度估计。将两种结果放在一起，可分辨“平均单点比值”和“由直线斜率反演”的区别。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改变模型直径</td>
+<td>选择 $D=3.9,4.0,4.1\ \mathrm{mm}$，保持长度与电阻读数</td>
+<td>观察整组电阻率按 $D^2$ 同步变化</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/kelvin-bridge/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/KelvinBridgeLab/Notebooks/KelvinBridgeLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先核对面板比率，再从比较臂读数得到毫欧量级电阻。</li>
+<li>比较逐长度电阻率均值和含截距拟合结果。</li>
+<li>扫描直径模型，观察共用尺寸对全部长度估计的共同影响。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/kelvin-bridge/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/KelvinBridgeLab/dist/KelvinBridgeLab-0.1.0.paclet"];
+Needs["KelvinBridgeLab`"];
+KelvinBridgeLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/data/balance.csv">balance.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/kelvin_bridge.py">kelvin_bridge.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/KelvinBridgeLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/kelvin-bridge/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

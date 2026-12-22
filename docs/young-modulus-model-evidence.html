@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>杨氏模量：模型、参数与验证依据 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/young-modulus-model-evidence.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="杨氏模量模型参数与验证依据">杨氏模量：模型、参数与验证依据</h1>
+<h2 id="模型">模型</h2>
+<p>均匀圆柱金属丝轴向线弹性伸长为 $\Delta L=4mgL/(\pi d^2E)$。教学光杠杆以动足竖向位移 $D\sin\theta=\Delta L$ 定义镜面转角，标尺位移由反射光线几何给出 $\Delta x=H\tan(2\theta)$。小角度时 $\Delta x\simeq 2H\Delta L/D$。</p>
+<p>$$E_{\mathrm{LS}}=8gLH/(\pi d_c^2Dk),\qquad d_c=d_{\mathrm{apparent}}-d_0.$$</p>
+<p>页面可指定采用零差，比较单次几何反演、小角度反演与多载荷回归。理想前向模型使用几何关系，因而回归近似有可解释的小角度偏差。实际加载与卸载的差异留在原观测中，没有给理想模型添加随机滞后。</p>
+<h2 id="参数与来源">参数与来源</h2>
+<p>表 1　默认教学情景</p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th style="text-align: right;">默认</th>
+<th>来源身份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>杨氏模量</td>
+<td style="text-align: right;">200 GPa</td>
+<td>指定线弹性材料教学输入</td>
+</tr>
+<tr>
+<td>真实直径</td>
+<td style="text-align: right;">0.520 mm</td>
+<td>独立教学实体输入；原报告零差修正均值另列</td>
+</tr>
+<tr>
+<td>金属丝长</td>
+<td style="text-align: right;">0.720 m</td>
+<td>原报告几何输入</td>
+</tr>
+<tr>
+<td>镜至标尺</td>
+<td style="text-align: right;">0.690 m</td>
+<td>原报告几何输入</td>
+</tr>
+<tr>
+<td>杠杆臂</td>
+<td style="text-align: right;">0.03526 m</td>
+<td>原报告几何输入</td>
+</tr>
+<tr>
+<td>真实正零差</td>
+<td style="text-align: right;">0.062 mm</td>
+<td>原报告给定零差</td>
+</tr>
+<tr>
+<td>采用零差</td>
+<td style="text-align: right;">0.062 mm</td>
+<td>用户可在0.040–0.080 mm改变，保留到记录</td>
+</tr>
+<tr>
+<td>加载质量</td>
+<td style="text-align: right;">5 kg</td>
+<td>教学输入，开放0–10 kg</td>
+</tr>
+<tr>
+<td>标尺原点</td>
+<td style="text-align: right;">32 mm</td>
+<td>独立显示和测量基准</td>
+</tr>
+</tbody>
+</table>
+<p>开放几何域：$L=0.5$–1.0 m、$d=0.4$–0.8 mm、$H=0.5$–1.5 m、$D=30$–50 mm、$E=100$–250 GPa。组合输入还需应变≤0.003、$\Delta L/D≤0.1$；这是软件的线弹性教学域，并非实际金属屈服限认证。原报告预载及清零条件不同，教学原点不用于改写观测刻度。</p>
+<h2 id="数据与验证">数据与验证</h2>
+<p>原报告六次直径视值减0.062 mm后取均值，10级加载和卸载读数取同级均值，以五级逐差和线性回归独立复算。源标准不确定度是条件预算，未补造原始仪器误差限。</p>
+<p>浏览器用解析拉伸和几何反射。Python独立建立8单元轴向杆刚度矩阵，在端力作用下求位移；用镜面法向量作入射光向量反射得到标尺交点，并核对几何反演E。Node检验零载、直径平方关系、小角度二阶误差、零差影响和不相容记录拒绝。数值证据见 <code>docs/simulation/young-modulus-reference.json</code>。</p>
+<h2 id="文献核读">文献核读</h2>
+<p>张莉、荣振宇、王晗语、姜恒钧、韩玉晶、陈小艺：《光杠杆法测杨氏模量实验的一种改进方法》，大学物理2022，41(10)：29–32、79。DOI：<a href="https://doi.org/10.16854/j.cnki.1000-0712.210606">10.16854/j.cnki.1000-0712.210606</a>。全文五页已核读，p29式1–3经页面核查。</p>
+<p>p29式1为轴向线弹性定义与圆截面公式，式2–3是传统光杠杆的小角放大及杨氏模量反演；论文符号b对应本页杠杆臂D，D0对应镜至标尺H。p30式4的tan2α≈2ΔL/b含小角近似，不能作为精确三角恒等式。当前$D\sin\theta=\Delta L$和$H\tan2\theta=\Delta x$是明确定义足点几何的独立展开，并以反射向量验证。p31预拉伸和加载卸载用于理解原记录滞后，p32式7–8支持逐差与斜率分析。论文的平移台改进装置和183GPa钢丝结果不合入本教学场景。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

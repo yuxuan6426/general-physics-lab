@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>网页阅读与交互 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/pages.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="网页阅读与交互">网页阅读与交互</h1>
+<p>站点地址为 <strong>https://yuxuan6426.github.io/general-physics-lab/</strong>。首页、课程和实验入口沿仓库 README 组织，报告与计算 HTML 可以直接打开；滑块、菜单、曲线提示和缩放保留在计算阅读版中。</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>站点路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首页</td>
+<td><code>/general-physics-lab/</code></td>
+</tr>
+<tr>
+<td>课程目录</td>
+<td><code>/general-physics-lab/experiments/index.html</code></td>
+</tr>
+<tr>
+<td>实验入口</td>
+<td><code>/general-physics-lab/experiments/course-NN/slug/index.html</code></td>
+</tr>
+<tr>
+<td>计算与交互</td>
+<td><code>/general-physics-lab/experiments/course-NN/slug/notebooks/analysis.html</code></td>
+</tr>
+<tr>
+<td>完整报告</td>
+<td><code>/general-physics-lab/experiments/course-NN/slug/report/report.html</code></td>
+</tr>
+<tr>
+<td>源 PDF</td>
+<td><code>/general-physics-lab/pdf/</code> 下的原目录与文件名</td>
+</tr>
+<tr>
+<td>许可与来源</td>
+<td><code>/general-physics-lab/licensing.html</code>、<code>third-party-notices.html</code></td>
+</tr>
+<tr>
+<td>Agent 导览</td>
+<td><code>/general-physics-lab/llms.txt</code>、<code>llms-full.txt</code>、<code>docs/experiments.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>例如 <a href="/general-physics-lab/experiments/course-03/rlc-resonance/notebooks/analysis.html">RLC 计算阅读版</a> 可切换电容和品质因数，同时观察幅频与相频响应。需要编辑 Python 或 Wolfram 计算时，从实验入口下载对应 Notebook 或 Paclet；下载链接指向 GitHub 中的正式文件。</p>
+<h2 id="构建与本地核验">构建与本地核验</h2>
+<p>在仓库根目录安装项目依赖后运行：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe scripts/build_pages.py
+.\.venv\Scripts\python.exe scripts/check_pages.py --report .build/pages/verification.json
+</code></pre>
+<p>输出为 <code>.build/pages/site/</code>，保存构建清单 <code>build-manifest.json</code>。构建读取正式成稿，生成带导航和许可入口的网页副本；实验报告、Notebook 及其保存输出保留各自源文件。</p>
+<p>本地按 GitHub 项目子路径预览，可在 <code>.build/pages/preview/</code> 下创建 <code>general-physics-lab</code> 指向站点输出的目录链接，或将站点复制到同名子目录，然后从预览根启动：</p>
+<pre><code class="language-powershell">python -m http.server 8000 --bind 127.0.0.1 --directory .build/pages/preview
+</code></pre>
+<p>打开 <code>http://127.0.0.1:8000/general-physics-lab/</code>，检查首页导航、实验图表、公式和控件。输出路径可通过 <code>--output</code> 指定，站点基址可通过 <code>--base-url</code> 指定；<code>.build/pages/</code> 中带生成标记的站点目录可以重复构建，其他输出目录需为空。</p>
+<h2 id="浏览器资源与检查">浏览器资源与检查</h2>
+<p>站内固定使用 MathJax <strong>2.7.7</strong> 与 RequireJS <strong>2.1.10</strong>，运行资源和许可证位于 <code>site/vendor/</code>。MathJax 使用 packed 发行目录、完整配置和扩展、jax、语言资源与现代字体，页面配置为 <code>TeX-AMS_CHTML-full,Safe</code>；运行清单见 <code>manifest.json</code>。构建逐文件核对来源版本、字节数和 SHA-256，随后复制到站点的 <code>vendor/</code>。MathJax 的字体随其发行版提供；宋体和 Times New Roman 由阅读设备使用本机字体。</p>
+<p>计算 HTML 已内嵌 Plotly，构建保留现有交互初始化，仅将 MathJax 与 RequireJS 的 CDN 入口替换为本站资源。首页和各文档使用同一数学运行时。导航、规范 URL、<code>sitemap.xml</code> 和 <code>robots.txt</code> 由站点构建生成。</p>
+<p>图内数学标题由构建逐页登记。弦振动的归一化位移轴使用 <code>site/assets/plot-math.js</code> 调用本地 MathJax 2 的 SVG 输出，保留正文 CommonHTML；菜单切换与窗口调整后重新定位数学标题。原始 HTML 与 Notebook 保留正式成稿，发布副本的标题转换和运行资源记录在构建清单中。</p>
+<p><code>check_pages.py</code> 核对 45 个实验入口、45 份报告、45 份计算 HTML、57 份 PDF、全部本地链接、站点子路径、数学运行时、许可证、资源哈希、Plotly 初始化数量以及总大小。站点输出采用明确的资源白名单；Notebook 和 Paclet 下载由 GitHub 提供。</p>
+<h2 id="github-pages-工作流">GitHub Pages 工作流</h2>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/.github/workflows/pages.yml">核验工作流</a> 在 <code>main</code> 更新或手动触发时安装依赖，检查数值、目录和文档，构建阅读站并将检查结果保存为 <code>pages-validation</code>。站点由独立的 <a href="https://github.com/yuxuan6426/general-physics-lab/tree/gh-pages">gh-pages 分支</a> 根目录发布。在 GitHub Settings 的 Pages 中选择 <strong>Deploy from a branch → gh-pages → /(root)</strong>。更新开发分支只运行检查。</p>
+<ol>
+<li>在开发分支执行上面的构建与校验命令。确认 45 项实验、57 份 PDF、数学资源和本地链接均通过。阅读站的导航同时指向独立导览，离线预览阅读站时需要带上导览目录或联网打开。</li>
+<li>在另一个工作目录检出最新 <code>gh-pages</code>。只同步本次生成的阅读站文件，排除本地构建标记 <code>.pages-generated</code>。保留已有 <code>guide/</code>、<code>.nojekyll</code> 和分支历史。不要用空目录覆盖线上树。比较新旧清单，单独审查失效链接和删除项。</li>
+<li><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a> 在该分支独立维护。更新 <code>guide/course.js</code> 的课程和计时数据时，核对 <code>docs/experiments.json</code>、仿真登记表和单摆 CSV。把 <code>agent.json</code> 的任务与 <code>guide/entries.js</code> 对齐。保留数据来源提交号和许可。通过首页进入导览，检查中英文、两种重力加速度估计、CSV 导出及实验链接。</li>
+<li>只提交审阅后的静态文件。发布后核对 Pages 的来源分支、构建提交号和实际网址。抽查报告、交互和虚拟实验，确认导览可以回到课程。Python/Wolfram 的完整重算流程见<a href="/general-physics-lab/docs/agent-reproduction.html">复现指南</a>。</li>
+</ol>
+<h2 id="虚拟实验目录">虚拟实验目录</h2>
+<p><a href="/general-physics-lab/simulations/">在线虚拟实验目录</a>提供四门课程与八个物理主题的分组入口。可组合课程、主题和关键词筛选；搜索支持中英文名称、别名、物理问题与计算方法，空格分开的关键词共同匹配。筛选条件保存在网址中，复制当前网址即可分享或再次打开。</p>
+<p>课程及主题分组可单独展开，也可展开或收起全部。清除筛选回到课程总览。关闭JavaScript时，课程折叠目录和实验链接仍可使用。</p>
+<p>页面从已验收仿真登记、实验检索信息与科学主题清单生成。操作摘要维护在 <code>site/simulation-directory.json</code>；样式与搜索逻辑位于 <code>site/assets/simulation-directory.css</code> 和 <code>simulation-directory.mjs</code>。更新后同步GitHub阅读入口：</p>
+<pre><code class="language-text">python scripts/simulation_directory.py
+python scripts/simulation_directory.py --check
+</code></pre></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

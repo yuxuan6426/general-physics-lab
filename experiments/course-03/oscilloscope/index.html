@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>示波器的调节与使用 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/oscilloscope/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/oscilloscope/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/oscilloscope/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/oscilloscope/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/oscilloscope/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/oscilloscope-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="示波器的调节与使用">示波器的调节与使用</h1>
+<p><strong>把格数换成物理量，把闭合轨迹换成频率比。</strong></p>
+<p>从正弦、三角和方波的屏幕读格计算幅度、有效值与周期，再用李萨如图形比较频率。相同峰峰值的不同波形具有不同有效值，频率比和相位也会共同改变轨迹形状。</p>
+<p><a href="/general-physics-lab/experiments/course-03/oscilloscope/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/oscilloscope/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OscilloscopeLab/Notebooks/OscilloscopeLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="示波器的调节与使用：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/oscilloscope/assets/readme-overview.svg"/></p>
+<p>图 1　读取电压时间格数 → 换算有效值与周期 → 观察李萨如频率比</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/oscilloscope/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/oscilloscope/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/oscilloscope/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OscilloscopeLab/Notebooks/OscilloscopeLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OscilloscopeLab/dist/OscilloscopeLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/8%E7%A4%BA%E6%B3%A2%E5%99%A8%E7%9A%84%E8%B0%83%E8%8A%82%E4%B8%8E%E4%BD%BF%E7%94%A8/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E7%A4%BA%E6%B3%A2%E5%99%A8%E7%9A%84%E8%B0%83%E8%8A%82%E5%92%8C%E4%BD%BF%E7%94%A8%E5%AE%9E%E9%AA%8C.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>三种波形均记录电压档 0.2 V/div、峰峰高度 5 div、时间档 0.2 ms/div、周期长度 5 div。李萨如记录使用五种标准频率，与约 1000 Hz 的待测信号比较。</p>
+<p>对称、无直流分量、方波占空比 50% 的理想波形，其有效值分别为 $U_p/\sqrt2$、$U_p/\sqrt3$ 与 $U_p$。李萨如频率换算采用报告所定义的交点计数方向。</p>
+<p>$$
+U_{pp}=k_Vy,\qquad T=k_tx,\qquad f=1/T,\qquad f_y=f_x\frac{N_x}{N_y}.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正弦波读格换算有效值</td>
+<td style="text-align: right;">$0.353553$</td>
+<td>V</td>
+</tr>
+<tr>
+<td>三角波读格换算有效值</td>
+<td style="text-align: right;">$0.288675$</td>
+<td>V</td>
+</tr>
+<tr>
+<td>方波读格换算有效值</td>
+<td style="text-align: right;">$0.5$</td>
+<td>V</td>
+</tr>
+<tr>
+<td>五组李萨如计数频率均值</td>
+<td style="text-align: right;">$1000$</td>
+<td>Hz</td>
+</tr>
+</tbody>
+</table>
+<p>三种波形的峰峰值同为 1 V，几何有效值却不同。正弦毫伏表读数 0.507 V 与读格换算值的偏差约为 43.4%，可结合测量档位、读格与仪表响应阅读原记录。</p>
+<h2 id="时间波形与-xy-轨迹的两种视角">时间波形与 X–Y 轨迹的两种视角</h2>
+<p><img alt="峰值 0.5 V、频率 1000 Hz 的理想正弦波模型" src="/general-physics-lab/experiments/course-03/oscilloscope/assets/readme-sine_wave.png"/></p>
+<p>图 2　峰值 0.5 V、频率 1000 Hz 的理想正弦波模型</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/assets/readme-triangle_wave.svg"><img alt="相同峰值与频率的理想三角波模型" src="/general-physics-lab/experiments/course-03/oscilloscope/assets/readme-triangle_wave.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/assets/readme-lissajous_2.svg"><img alt="频率比 fy:fx=1000:500、相位 π/4 的理想李萨如轨迹" src="/general-physics-lab/experiments/course-03/oscilloscope/assets/readme-lissajous_2.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>相同峰值与频率的理想三角波模型</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>频率比 fy:fx=1000:500、相位 π/4 的理想李萨如轨迹</td>
+</tr>
+</table>
+<p>时间波形将横轴解释为毫秒；李萨如图将两轴解释为归一化电压。这里的曲线由相应理想方程生成，读格与交点计数保存在原记录表。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切换波形</td>
+<td>在正弦、三角和方波之间选择</td>
+<td>比较相同峰峰值下的形状与有效值关系</td>
+</tr>
+<tr>
+<td>改变标准频率和相位</td>
+<td>标准频率 250–2000 Hz 五档，相位 $0,\pi/4,\pi/2$</td>
+<td>观察闭合轨迹、交点数和特殊相位的退化形状</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/oscilloscope/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OscilloscopeLab/Notebooks/OscilloscopeLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先由电压档和格数复算峰峰值、峰值，再使用各波形对应的有效值系数。</li>
+<li>从时间档复算周期，比较周期法和李萨如计数法得到的频率。</li>
+<li>切换频率比与相位，观察哪些轨迹适合使用一般交点计数。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/oscilloscope/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/OscilloscopeLab/dist/OscilloscopeLab-0.1.0.paclet"];
+Needs["OscilloscopeLab`"];
+OscilloscopeLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/data/lissajous.csv">lissajous.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/data/waveforms.csv">waveforms.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/oscilloscope.py">oscilloscope.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OscilloscopeLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/oscilloscope/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

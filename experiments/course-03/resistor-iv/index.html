@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>电阻伏安特性的测定 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/resistor-iv/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/resistor-iv/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/resistor-iv/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/resistor-iv/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/resistor-iv/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/resistor-iv-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="电阻伏安特性的测定">电阻伏安特性的测定</h1>
+<p><strong>直线、残差与二极管曲线，读懂接法如何影响伏安测量。</strong></p>
+<p>对两个电阻分别使用电流表内接、外接法测量，再观察二极管正向电流。比较逐点比值、过原点拟合与含截距拟合，借助无量纲加载模型理解两种接法的适用范围。</p>
+<p><a href="/general-physics-lab/experiments/course-03/resistor-iv/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/resistor-iv/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ResistorIVLab/Notebooks/ResistorIVLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="电阻伏安特性的测定：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/resistor-iv/assets/readme-overview.svg"/></p>
+<p>图 1　比较内外接伏安法 → 检视拟合线与残差 → 探索加载和非线性</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/resistor-iv/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/resistor-iv/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/resistor-iv/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ResistorIVLab/Notebooks/ResistorIVLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ResistorIVLab/dist/ResistorIVLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/6%E7%94%B5%E9%98%BB%E4%BC%8F%E5%AE%89%E7%89%B9%E6%80%A7%E7%9A%84%E6%B5%8B%E5%AE%9A/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E7%94%B5%E9%98%BB%E4%BC%8F%E5%AE%89%E7%89%B9%E6%80%A7%E7%9A%84%E6%B5%8B%E5%AE%9A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>两个电阻、两种接法各记录七组电压和电流；二极管另有七个正向电压点。低电流的记录步进为 0.001 mA，拟合可在全部七点与高电压四点间切换。</p>
+<p>加载模型中 $t=R_x/R_A$、$k=R_V/R_A$。电阻估计由不同回归假设得到；二极管半对数分析采用 0.40–0.60 V 的四点区间。</p>
+<p>$$
+U=aI+b,\qquad R_0=\frac{\sum I_iU_i}{\sum I_i^2},\qquad \varepsilon_{in}=\frac1t,\quad \varepsilon_{out}=\frac{t}{t+k}.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R₁ 内接逐点电阻均值</td>
+<td style="text-align: right;">$18.964461$</td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>R₁ 外接逐点电阻均值</td>
+<td style="text-align: right;">$9.126030$</td>
+<td>Ω</td>
+</tr>
+<tr>
+<td>0.40–0.60 V 二极管电流增大倍数</td>
+<td style="text-align: right;">$286.65625$</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>小电阻的接法差异明显；大电阻的低电流量化使比值平均和拟合估计产生较大差异。二极管 0.65 V 行记录电流 4.511 mA，高于所标 2 mA 量程，半对数拟合采用其前面的区间。</p>
+<h2 id="让残差和器件非线性各自展开">让残差和器件非线性各自展开</h2>
+<p><img alt="R₁ 内接法的电压–电流观测、含截距拟合与残差" src="/general-physics-lab/experiments/course-03/resistor-iv/assets/readme-internal_R1.png"/></p>
+<p>图 2　R₁ 内接法的电压–电流观测、含截距拟合与残差</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/assets/readme-external_R1.svg"><img alt="R₁ 外接法的电压–电流观测、含截距拟合与残差" src="/general-physics-lab/experiments/course-03/resistor-iv/assets/readme-external_R1.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/assets/readme-diode_log.svg"><img alt="二极管 0.40–0.60 V 正向记录的半对数拟合与残差" src="/general-physics-lab/experiments/course-03/resistor-iv/assets/readme-diode_log.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>R₁ 外接法的电压–电流观测、含截距拟合与残差</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>二极管 0.40–0.60 V 正向记录的半对数拟合与残差</td>
+</tr>
+</table>
+<p>前两幅用相同物理量比较接法，读斜率时注意电流轴单位为 mA。第三幅对电流取对数，检查所选区间的近似指数形状。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切换拟合数据范围</td>
+<td>选择 R₁/R₂、内接/外接、全部七点/高电压四点</td>
+<td>同步比较拟合线与全部记录点的残差</td>
+</tr>
+<tr>
+<td>切换仪表内阻比</td>
+<td>选择 $R_V/R_A=10^3,10^4,10^6$</td>
+<td>观察内外接相对加载误差和交叉范围</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/resistor-iv/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ResistorIVLab/Notebooks/ResistorIVLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>从四组电阻观测比较两种接法的读数标度。</li>
+<li>切换全部点与高电压点拟合，检查低电流记录对参数的影响。</li>
+<li>再转到无量纲加载模型和二极管半对数图，区分测量模型与器件模型。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/resistor-iv/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/ResistorIVLab/dist/ResistorIVLab-0.1.0.paclet"];
+Needs["ResistorIVLab`"];
+ResistorIVLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/data/diode.csv">diode.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/data/resistors.csv">resistors.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/resistor_iv.py">resistor_iv.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ResistorIVLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/resistor-iv/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

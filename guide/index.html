@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一组单摆计时，为什么会算出两个 g？</title>
+<meta name="description" content="把 18 次计时换成周期，比较逐组平均与直线拟合。再从 45 个实验里查找报告、计算笔记和虚拟实验。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.8"><path d="M4 4H30M17 4L9 24M5 22Q17 32 29 22"/><circle cx="9" cy="24" r="4" fill="var(--paper)"/></g><path d="M17 5L25 24" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>Physics Lab</span></a>
+<div class="links"><a href="#bench"><span lang="zh-CN" class="zh">复算单摆</span><span lang="en" class="en">Worksheet</span></a><a href="#catalog"><span lang="zh-CN" class="zh">实验目录</span><span lang="en" class="en">Experiments</span></a><a href="#find"><span lang="zh-CN" class="zh">核对来源</span><span lang="en" class="en">Sources</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/general-physics-lab" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section class="shell split opening">
+<div>
+<div class="eyebrow"><span lang="zh-CN" class="zh">普通物理实验 · 课程一</span><span lang="en" class="en">General physics · Course 1</span></div>
+<h1><span lang="zh-CN" class="zh">同一组计时，</span><span lang="en" class="en">One pendulum.</span><br><span lang="zh-CN" class="zh">为什么有两个</span><span lang="en" class="en">Two values of</span> <i>g</i><span lang="zh-CN" class="zh">？</span><span lang="en" class="en">?</span></h1>
+<p class="lede"><span lang="zh-CN" class="zh">用单摆的 18 次计时练习作图和拟合。先逐组计算再取平均，和用直线斜率估计，得到的重力加速度相差约 0.06 m/s²。改一条读数，看看两种结果怎么变。</span><span lang="en" class="en">Averaging six estimates of gravity and fitting a line to the same 18 readings give answers about 0.06 m/s² apart. Rebuild both from the lab notes to find out why.</span></p>
+<div class="actions"><a class="cta primary" href="#bench"><span lang="zh-CN" class="zh">动手复算</span><span lang="en" class="en">Try the worksheet</span> ↓</a><a class="cta" href="#catalog"><span lang="zh-CN" class="zh">找其他实验</span><span lang="en" class="en">Find an experiment</span></a></div>
+<p class="backlinks"><span lang="zh-CN" class="zh">四门课，45 个实验。查报告、复算数据、在线做仿真。</span><span lang="en" class="en">45 experiments across four courses. Read reports, check the math and run simulations.</span><br><a href="../"><span lang="zh-CN" class="zh">返回课程首页</span><span lang="en" class="en">Course home (中文)</span> ↗</a>　<a href="../simulations/"><span lang="zh-CN" class="zh">虚拟实验室</span><span lang="en" class="en">Virtual lab (中文)</span> ↗</a></p>
+</div>
+<figure class="plate">
+<div class="paperFigure">
+<div class="line strip"><b>01 / <span lang="zh-CN" class="zh">单摆测重力加速度</span><span lang="en" class="en">Simple pendulum</span></b><span><span lang="zh-CN" class="zh">20 次全振动 × 3</span><span lang="en" class="en">20 cycles × 3</span></span></div>
+<svg viewBox="0 0 480 282" role="img" data-label="单摆有效摆长从悬点量至球心。右侧显示选择组的摆线长和周期。|Effective length runs from the pivot to the bob center. The selected string length and period appear at right.">
+<defs><pattern id="rule" width="6" height="8" patternUnits="userSpaceOnUse"><path d="M0 8H6" stroke="currentColor" stroke-width="1.5"/></pattern><pattern id="knurl" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M0 7L7 0" stroke="currentColor"/></pattern></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="39" y="19" width="167" height="8" fill="url(#knurl)"/>
+<path d="M21 27H224M112 27L123 40L134 27"/>
+<path d="M123 40V247" stroke-dasharray="4 4" stroke="#808080"/>
+<path d="M123 40L63 215M123 40L183 215" stroke-dasharray="5 6" stroke="#888"/>
+<circle cx="63" cy="215" r="14" stroke-dasharray="4 5" stroke="#808080"/>
+<circle cx="183" cy="215" r="14" stroke-dasharray="4 5" stroke="#808080"/>
+<path d="M123 40V211M44 205Q123 246 202 205" stroke-width="2.1"/>
+<circle cx="123" cy="225" r="14" fill="white" stroke-width="2"/>
+<path d="M119 225H127M123 221V229M123 40H247" stroke="#8d969e" stroke-width="1"/>
+<path id="extension" d="M123 225H247" stroke="#8d969e" stroke-width="1"/><path id="dimension" d="M236 40V225M231 48L236 40L241 48M231 217L236 225L241 217" stroke="#b13b0a" stroke-width="2"/>
+<rect x="27" y="39" width="10" height="187" fill="url(#rule)" stroke="none"/>
+<path d="M27 40V226M27 40H43M27 80H43M27 120H43M27 160H43M27 200H43M27 226H43"/>
+<path d="M123 72Q129 72 134 70M137 225L169 256H181"/>
+</g>
+<g fill="currentColor"><circle cx="123" cy="40" r="4"/><circle cx="123" cy="225" r="3" fill="#b13b0a"/>
+<text x="144" y="81" font-size="21" font-style="italic">θ</text><text id="lengthSymbol" x="244" y="142" font-size="24" font-style="italic" fill="#b13b0a">L′</text>
+<text x="188" y="264" id="bobLabel" font-size="18"></text>
+<text x="295" y="54" id="runLabel" font-size="18" fill="#374151"></text>
+<text x="295" id="lengthLabel" y="96" font-size="20" font-style="italic">L + d/2</text>
+<text x="295" y="134" font-size="35" id="figureLength"></text>
+<path d="M295 153H454" stroke="#a6adb6"/>
+<text x="295" y="185" font-size="20" font-style="italic">T = Σt / 60</text>
+<text x="295" y="225" font-size="35" id="figurePeriod"></text>
+</g>
+</svg>
+<div class="line captionBox"><span id="lengthCaption"></span><span><span lang="zh-CN" class="zh">示意图</span><span lang="en" class="en">Not to scale</span></span></div>
+</div>
+<div class="readout">
+<div><span><span lang="zh-CN" class="zh">逐组取平均</span><span lang="en" class="en">Mean of six</span></span><b id="meanG"></b> <small>m/s²</small></div>
+<div><span><span lang="zh-CN" class="zh">含截距拟合</span><span lang="en" class="en">Fit with intercept</span></span><b id="fitG"></b> <small>m/s²</small></div>
+</div>
+<figcaption id="recordState"></figcaption>
+</figure>
+</section>
+
+<section class="tint" id="bench"><div class="shell breath">
+<div class="end-title"><div><div class="eyebrow"><span lang="zh-CN" class="zh">实验工作表 · 计时单位为秒</span><span lang="en" class="en">Worksheet · Times in seconds</span></div><h2><span lang="zh-CN" class="zh">漏算摆球半径，会怎样？</span><span lang="en" class="en">What if we leave out the radius?</span></h2></div>
+<p><span lang="zh-CN" class="zh">悬点到小球顶端是摆线长 L，真正参与计算的是到球心的距离 L′。六次直径读数的均值为 2.000 cm。先去掉 1 cm 的修正，观察两个结果，再修改计时。</span><span lang="en" class="en">The string ends at the top of the bob. Effective length L′ reaches its center. Six diameter readings average 2.000 cm. Remove the 1 cm correction, compare the estimates, then edit a time.</span></p></div>
+<div class="worktop"><div class="sheetEditor">
+<div class="line"><h3><span lang="zh-CN" class="zh">选一组摆线长</span><span lang="en" class="en">Select a string length</span></h3><span>cm</span></div>
+<div id="groups"></div>
+<fieldset><legend id="timerTitle"></legend><div class="times">
+<label><span>t₁ / s</span><input id="t1" type="number" min="1" max="120" step="0.01" inputmode="decimal"></label>
+<label><span>t₂ / s</span><input id="t2" type="number" min="1" max="120" step="0.01" inputmode="decimal"></label>
+<label><span>t₃ / s</span><input id="t3" type="number" min="1" max="120" step="0.01" inputmode="decimal"></label>
+</div></fieldset>
+<div id="readings"></div>
+<label class="switchLab"><input type="checkbox" id="radius" checked><span><span lang="zh-CN" class="zh">把摆球半径计入摆长</span><span lang="en" class="en">Include the bob radius</span> (+1 cm)</span></label>
+<p id="derived"></p>
+<div class="actions"><button id="reset"><span lang="zh-CN" class="zh">恢复全部原始值</span><span lang="en" class="en">Reset all readings</span></button><button id="csv" class="cta primary"><span lang="zh-CN" class="zh">下载复算表</span><span lang="en" class="en">Download CSV</span> ↓</button></div>
+<p id="error" role="alert" hidden></p>
+<p class="fine"><span lang="zh-CN" class="zh">改动只在当前页面生效，刷新后恢复。导出表保留原值、试算值、单位和来源。</span><span lang="en" class="en">Edits stay in this tab until reload. The CSV includes original and edited times, units and attribution.</span></p>
+</div>
+<div class="analysis">
+<figure><div class="chart"><svg id="graph" role="img" viewBox="0 0 500 280"></svg></div><figcaption id="equation"></figcaption></figure>
+<div id="comparison" aria-live="polite"></div>
+</div></div>
+<div class="explain"><div><h3><span lang="zh-CN" class="zh">逐组平均</span><span lang="en" class="en">Mean of individual estimates</span></h3>
+<div class="formula">gᵢ = 4π² L′ᵢ / Tᵢ²</div>
+<p><span lang="zh-CN" class="zh">每组先把三次计时的平均值除以 20，得到周期。再求出每组的 g 并取平均。长度统一少算一厘米时，六个分子都会变小。</span><span lang="en" class="en">Average three readings and divide by 20 for one period. Compute g for each run, then average all six. Shortening every length by a centimeter reduces every numerator.</span></p></div>
+<div><h3><span lang="zh-CN" class="zh">直线拟合</span><span lang="en" class="en">Linear fit</span></h3><div class="formula">T² = a L′ + b　 ·　 g = 4π² / a</div>
+<p><span lang="zh-CN" class="zh">直线可以有截距。把六个横坐标都左移一厘米，点与点之间的相对位置不变，截距会变，斜率保持不变。试着只把第一组的 t₁ 增加一秒，再看斜率。</span><span lang="en" class="en">The line has a free intercept. Moving every point 1 cm left changes the intercept and leaves the slope intact. Now add a second to t₁ in the first run and see what happens to the slope.</span></p></div></div>
+<div class="follow"><span class="eyebrow"><span lang="zh-CN" class="zh">下一步 · 摆角</span><span lang="en" class="en">Next question · Amplitude</span></span>
+<p><span lang="zh-CN" class="zh">原报告用小于 5° 的摆角。在仿真里把摆长设为 1 m、重力加速度设为 9.81 m/s²，比较 5° 和 30° 两个情景。非线性模型给出的周期约为 2.007 s 和 2.041 s。</span><span lang="en" class="en">The report used amplitudes below 5°. In the simulation set length to 1 m and gravity to 9.81 m/s². At 5° and 30° the nonlinear model predicts periods of about 2.007 s and 2.041 s.</span></p>
+<div class="actions"><a class="cta" href="../simulations/pendulum/"><span lang="zh-CN" class="zh">打开单摆仿真</span><span lang="en" class="en">Run the simulation</span> ↗</a><a href="../experiments/course-01/pendulum/report/report.html"><span lang="zh-CN" class="zh">核对实验报告</span><span lang="en" class="en">Check the report</span> ↗</a><a href="https://github.com/yuxuan6426/general-physics-lab/tree/99e3f1a38bef292c2256cd171bb5d6f9d8adaf93/experiments/course-01/pendulum/data"><span lang="zh-CN" class="zh">原始 CSV</span><span lang="en" class="en">Original CSV</span> ↗</a><button class="textlink" data-prompt="gravity-fit"><span lang="zh-CN" class="zh">复制复算问题</span><span lang="en" class="en">Copy the question</span></button></div></div>
+</div></section>
+
+<section class="shell breath" id="catalog">
+<div class="end-title"><div><div class="eyebrow"><span lang="zh-CN" class="zh">按问题找实验</span><span lang="en" class="en">Explore by question</span></div><h2><span lang="zh-CN" class="zh">从一张报告到一次仿真</span><span lang="en" class="en">From report to simulation</span></h2></div>
+<p><span lang="zh-CN" class="zh">找一个实验，先看原报告记录了什么，再到计算笔记核对方法，最后在仿真里改变一个变量。也可以下载两种笔记本，在本地重跑。</span><span lang="en" class="en">Choose from 45 experiments. Inspect the report, trace a calculation in a notebook and vary a parameter in the simulation. Original course materials are in Chinese.</span></p></div>
+<div class="filterGrid"><label><span lang="zh-CN" class="zh">课程</span><span lang="en" class="en">Course</span><select id="course"></select></label>
+<label><span lang="zh-CN" class="zh">按名称、主题或方法检索</span><span lang="en" class="en">Search titles, topics or methods</span><input type="search" id="catalogSearch" autocomplete="off"></label>
+<button id="clearCatalog"><span lang="zh-CN" class="zh">全部实验</span><span lang="en" class="en">Clear filters</span></button></div>
+<div class="line topicLine"><div><button class="textlink" data-filter="RLC">RLC</button><button class="textlink" data-filter="Michelson"><span lang="zh-CN" class="zh">迈克耳孙</span><span lang="en" class="en">Michelson</span></button><button class="textlink" data-filter="density"><span lang="zh-CN" class="zh">物质密度</span><span lang="en" class="en">Density</span></button></div>
+<output id="totals" aria-live="polite"></output></div>
+<div class="catalogGrid"><div id="matches" tabindex="0" data-label="实验列表|Experiments"></div><article id="record"></article></div>
+</section>
+<section class="shell origins"><a href="../third-party-notices.html"><span lang="zh-CN" class="zh">第三方资料清单</span><span lang="en" class="en">Third-party notices</span> ↗</a><a href="../licensing.html"><span lang="zh-CN" class="zh">许可和素材说明</span><span lang="en" class="en">Licensing and sources</span> ↗</a><a href="../docs/experiment-index.html"><span lang="zh-CN" class="zh">完整中英文检索目录</span><span lang="en" class="en">Full bilingual index</span> ↗</a><a href="../docs/agent-guide.html"><span lang="zh-CN" class="zh">实验检索指南</span><span lang="en" class="en">Catalog guide</span> ↗</a></section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/general-physics-lab">README</a></p></noscript>
+</body></html>

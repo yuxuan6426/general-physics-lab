@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>磁场的描绘 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/magnetic-field/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/magnetic-field/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/magnetic-field/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/magnetic-field/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/magnetic-field/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/magnetic-field-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="磁场的描绘">磁场的描绘</h1>
+<p><strong>叠加两只圆线圈，看看中心附近为什么更均匀。</strong></p>
+<p>在两种励磁电流下测量单线圈和双线圈轴向响应。将共同读数标度的电流比例与几何理论分开比较，再扫描线圈间距，理解亥姆霍兹条件的中心均匀性。</p>
+<p><a href="/general-physics-lab/experiments/course-03/magnetic-field/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/magnetic-field/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MagneticFieldLab/Notebooks/MagneticFieldLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="磁场的描绘：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/magnetic-field/assets/readme-overview.svg"/></p>
+<p>图 1　移动探头记录轴场 → 叠加圆线圈理论场 → 比较中心场均匀性</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/magnetic-field/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/magnetic-field/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/magnetic-field/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MagneticFieldLab/Notebooks/MagneticFieldLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MagneticFieldLab/dist/MagneticFieldLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/7%E7%A3%81%E5%9C%BA%E7%9A%84%E6%8F%8F%E7%BB%98/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E7%A3%81%E5%9C%BA%E7%9A%84%E6%8F%8F%E7%BB%98.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>每个线圈配置在 300、500 mA 下各有七个轴向记录点。几何参数为半径 $R=105\ \mathrm{mm}$、匝数 $N=500$、间距 $d=105\ \mathrm{mm}$；理论坐标原点取双线圈中点。</p>
+<p>圆线圈理论采用细线圈近似及经典磁常数。实验读数沿用原表标度，理论场以 mT 表示；电流比例与归一化形状各自使用同系列参照。</p>
+<p>$$
+B_c(x)=\frac{\mu_0NIR^2}{2[R^2+(x-x_c)^2]^{3/2}},\qquad B_{pair}(x)=B_{-d/2}(x)+B_{d/2}(x).
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单线圈 300 mA 记录峰值位置</td>
+<td style="text-align: right;">$-52$</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>单线圈电流响应比相对 5/3 最大偏差</td>
+<td style="text-align: right;">$0.827068$</td>
+<td>%</td>
+</tr>
+<tr>
+<td>双线圈电流响应比相对 5/3 最大偏差</td>
+<td style="text-align: right;">$1.003460$</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>单线圈峰值接近模型中心 −52.5 mm；双线圈记录在约 −52 至 −42 mm 附近出现峰值，而中点坐标模型向零位置逐渐形成平台。两种形状的比较提供坐标原点与接线核查的线索。</p>
+<h2 id="把轴向观测与间距模型并排阅读">把轴向观测与间距模型并排阅读</h2>
+<p><img alt="单线圈 300 mA 的七点轴向观测，纵轴为原记录单位" src="/general-physics-lab/experiments/course-03/magnetic-field/assets/readme-single_300.png"/></p>
+<p>图 2　单线圈 300 mA 的七点轴向观测，纵轴为原记录单位</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/assets/readme-double_300.svg"><img alt="双线圈 300 mA 的七点轴向观测，纵轴为原记录单位" src="/general-physics-lab/experiments/course-03/magnetic-field/assets/readme-double_300.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/assets/readme-spacing_1.svg"><img alt="d/R=1 的理想亥姆霍兹双线圈归一化轴向场" src="/general-physics-lab/experiments/course-03/magnetic-field/assets/readme-spacing_1.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>双线圈 300 mA 的七点轴向观测，纵轴为原记录单位</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>d/R=1 的理想亥姆霍兹双线圈归一化轴向场</td>
+</tr>
+</table>
+<p>前两幅显示记录位置范围内的响应。第三幅覆盖完整的中心邻域，展示间距等于半径时的平坦形状；阅读时分别使用图轴声明的坐标和标度。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改变线圈间距比</td>
+<td>选择 $d/R=0.5,1,1.5$</td>
+<td>比较归一化场的中心峰、平台与双峰趋势</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/magnetic-field/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MagneticFieldLab/Notebooks/MagneticFieldLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先查看线圈几何与坐标约定，再定位单线圈记录峰值。</li>
+<li>比较两电流响应的比例，然后阅读双线圈观测与理论形状。</li>
+<li>切换间距比，观察亥姆霍兹条件附近的中心均匀性。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/magnetic-field/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/MagneticFieldLab/dist/MagneticFieldLab-0.1.0.paclet"];
+Needs["MagneticFieldLab`"];
+MagneticFieldLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/data/readings.csv">readings.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/magnetic_field.py">magnetic_field.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/MagneticFieldLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/magnetic-field/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

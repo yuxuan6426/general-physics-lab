@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>普通物理实验 · General Physics Lab · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><p align="center">
+<img alt="淮南师范学院 Huainan Normal University" src="/general-physics-lab/docs/assets/hnnu-logo.svg" width="360"/>
+</p>
+<h1 id="普通物理实验-general-physics-lab">普通物理实验 · General Physics Lab</h1>
+<p><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">用 18 次计时复算单摆</a> · 修改一条读数，比较逐组平均和直线拟合，再从 45 个实验里找自己的问题。</p>
+<p><strong>从实验记录出发，把数据处理、物理模型与计算过程放在一起。</strong></p>
+<p>这里整理了淮南师范学院四门普通物理实验课程的 <strong>45 个实验</strong>。每个实验都有一份完整报告，以及 Python 和 Wolfram 两种实现的计算笔记本：先理解实验，再复算结果，最后通过参数变化观察模型的适用范围。</p>
+<p><a href="/general-physics-lab/simulations/">虚拟实验平台</a> · <a href="/general-physics-lab/">在线阅读与交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/releases">版本发布与下载</a> · <a href="#按课程找实验">按课程找实验</a> · <a href="#从三个实验开始">从三个实验开始</a> · <a href="/general-physics-lab/docs/usage.html">如何打开与运行</a> · <a href="/general-physics-lab/pdf/index.html">源资料 PDF</a></p>
+<p><img alt="普通物理实验概念插图：单摆、电路与棱镜光学装置" src="/general-physics-lab/docs/assets/physics-lab-cover.png"/></p>
+<p><em>单摆、电路与光学：从测量进入模型。</em></p>
+<h2 id="这个仓库怎样使用">这个仓库怎样使用</h2>
+<p>一份实验记录可以有三种读法。<strong>Markdown 报告</strong>沿原 DOCX 的章节讲清实验过程、数据处理和结论；<strong>Jupyter Notebook</strong>与 <strong>Wolfram Notebook</strong>在相应章节展开推导、计算、绘图与模型探索。两端读取同一组 CSV／JSON 输入，关键结果相互核对。</p>
+<p>每个实验的 README 都是统一入口。根据当前目的，选择相应文件即可：</p>
+<table>
+<thead>
+<tr>
+<th>你想做什么</th>
+<th>选择什么</th>
+<th>在哪里使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作虚拟装置、测量并检验物理关系</td>
+<td><strong><a href="/general-physics-lab/simulations/">虚拟实验平台</a></strong></td>
+<td>运动、波动、电路与光学测量；可导出实验记录</td>
+</tr>
+<tr>
+<td>快速读完实验、查数据与结论</td>
+<td><strong>实验报告</strong> <code>report.md</code></td>
+<td>GitHub 或支持数学公式的 Markdown 阅读器</td>
+</tr>
+<tr>
+<td>查看图表、操作已有滑块或菜单</td>
+<td><strong><a href="/general-physics-lab/">在线 HTML 计算阅读版</a></strong></td>
+<td>直接在浏览器访问；下载后也可使用<a href="/general-physics-lab/docs/usage.html#在浏览器中查看-html">本地预览</a></td>
+</tr>
+<tr>
+<td>逐步运行 Python、修改数据或模型</td>
+<td><strong>Jupyter Notebook</strong> <code>analysis.ipynb</code></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>使用原生数学排版、符号推导与交互</td>
+<td><strong>Wolfram Notebook</strong> <code>.nb</code>／<strong>Paclet</strong> <code>.paclet</code></td>
+<td>本机 Wolfram 环境</td>
+</tr>
+<tr>
+<td>对照 DOCX 转换后的报告、讲义与说明书</td>
+<td><strong>源资料 PDF</strong></td>
+<td><a href="/general-physics-lab/pdf/index.html">57 份 PDF 索引</a></td>
+</tr>
+</tbody>
+</table>
+<p>从在线站点进入实验，即可阅读排版报告并操作 HTML 中已有的滑块、菜单和图表。版本发布提供可下载的项目资料；在本机 Jupyter 或 Wolfram 中打开 Notebook，可以编辑并重新计算。</p>
+<h2 id="按课程找实验">按课程找实验</h2>
+<p>课程目录提供每个实验的<strong>在线报告、HTML、Python、Wolfram 和源报告 PDF</strong>直达链接。</p>
+<ul>
+<li><strong><a href="/general-physics-lab/experiments/course-01/index.html">普通物理实验 1</a></strong> · 8 项实验。运动规律、碰撞、密度与热量测量。先看<a href="/general-physics-lab/experiments/course-01/pendulum/index.html">单摆测重力加速度</a>。</li>
+<li><strong><a href="/general-physics-lab/experiments/course-02/index.html">普通物理实验 2</a></strong> · 10 项实验。材料性质、振动与波、传热与流体。先看<a href="/general-physics-lab/experiments/course-02/string-vibration/index.html">弦振动</a>。</li>
+<li><strong><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a></strong> · 13 项实验。电路、电磁场、传感器与测量仪器。先看<a href="/general-physics-lab/experiments/course-03/rlc-resonance/index.html">RLC 串联谐振</a>。</li>
+<li><strong><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a></strong> · 14 项实验。折射、干涉、衍射、偏振与成像。先看<a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/index.html">单缝衍射</a>。</li>
+</ul>
+<h2 id="从三个实验开始">从三个实验开始</h2>
+<h3 id="单摆从重复计时走到非线性运动">单摆：从重复计时走到非线性运动</h3>
+<p>从有效摆长与重复计时出发，计算周期，拟合重力加速度，再查看残差。随后比较小角度近似与非线性单摆，观察初始摆角对周期和测量结果的影响。</p>
+<p><a href="/general-physics-lab/experiments/course-01/pendulum/index.html">实验入口</a> · <a href="/general-physics-lab/experiments/course-01/pendulum/notebooks/analysis.html">在线交互</a> · <a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html">直接读报告</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/notebooks/analysis.ipynb">打开 Python 笔记本</a></p>
+<h3 id="谐振与衍射让数据和模型相遇">谐振与衍射：让数据和模型相遇</h3>
+<p>下面两张图分别展示电路实验的实测归一化响应，以及由单缝暗纹测量所得缝宽构建的理论光强分布。观测点与模型曲线的身份在图例和实验说明中区分。</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+<a href="/general-physics-lab/experiments/course-03/rlc-resonance/index.html"><img alt="RLC 实测归一化电压随频率的变化，空心点标记观测值" src="/general-physics-lab/experiments/course-03/rlc-resonance/results/figures/C01_R1_normalized.png" width="430"/></a><br/>
+<strong>RLC 串联谐振 · 实测响应</strong><br/>
+      比较峰值、半功率带宽与品质因数。<br/>
+<a href="/general-physics-lab/experiments/course-03/rlc-resonance/index.html">进入实验</a> · <a href="/general-physics-lab/experiments/course-03/rlc-resonance/notebooks/analysis.html">在线交互</a>
+</td>
+<td align="center" valign="top" width="50%">
+<a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/index.html"><img alt="由测量缝宽构建的单缝衍射理论归一化光强分布" src="/general-physics-lab/experiments/course-04/single-slit-diffraction/results/figures/scan-model.png" width="430"/></a><br/>
+<strong>单缝衍射 · 理论光强分布</strong><br/>
+      从暗纹位置估计缝宽，检查近轴近似。<br/>
+<a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/index.html">进入实验</a> · <a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/notebooks/analysis.html">在线交互</a>
+</td>
+</tr>
+</table>
+<h2 id="在浏览器里做一次单摆实验">在浏览器里做一次单摆实验</h2>
+<p><a href="/general-physics-lab/simulations/pendulum/">进入单摆虚拟实验</a>，调节摆长和初始摆角，观察非线性运动，再用自动或手动计时收集多组数据。页面实时拟合 $T^2$ 与 $L$ 的关系，展示有限摆角对重力估计的影响，并提供原报告读数作为独立对照。实验记录可导出为 CSV 或 JSON。</p>
+<p>从<a href="/general-physics-lab/simulations/index.html">虚拟实验目录</a>选择运动、波动、电路或光学实验，练习计时、调零、幅相测量、条纹测微和游标测角。</p>
+<p>模型方程、参数来源、适用范围和逐页文献依据见<a href="/general-physics-lab/docs/pendulum-model-evidence.html">单摆模型依据</a>。系列平台的开发路径见<a href="/general-physics-lab/docs/virtual-lab-development.html">开发方案</a>，复现与扩展见<a href="/general-physics-lab/docs/virtual-lab-agent-guide.html">虚拟实验维护指南</a>。</p>
+<h2 id="开始计算">开始计算</h2>
+<p><strong>只阅读报告和 PDF，无需安装计算环境。</strong> 运行 Python 笔记本需要 Python 3.11 及以上；运行 Wolfram 笔记本需要本机 Wolfram 环境。两者可以分别使用。</p>
+<p>在 Windows PowerShell 中克隆仓库并安装 Python 环境：</p>
+<pre><code class="language-powershell">git clone https://github.com/yuxuan6426/general-physics-lab.git
+cd general-physics-lab
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[test]" jupyterlab
+.\.venv\Scripts\python.exe -m jupyterlab
+</code></pre>
+<p>进入 <code>experiments/course-01/pendulum/notebooks/analysis.ipynb</code>，选择当前虚拟环境的 Python 内核，再从头运行。</p>
+<p>安装宋体和 Times New Roman 可重现图表排版。环境配置、Wolfram 安装包和单个实验的运行方式见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。</p>
+<h2 id="数据如何成为结论">数据如何成为结论</h2>
+<p>观测值保存在每个实验的 <code>data/</code>，单位、参数和模型假设保存在 <code>experiment.json</code>。Python 模块与独立 Wolfram Paclet 分别计算，再对照未修约结果；图表、数表和报告中的结果由这些计算生成。</p>
+<p>每个实验说明测量条件、拟合方法和不确定度的定义。Notebook 将观测数据与物理模型放在同一章节，通过数据选择、参数扫描和曲线比较理解结果。</p>
+<p>计算方法见<a href="/general-physics-lab/docs/data-and-methods.html">数据与方法</a>，各实验的执行和结果对照见<a href="/general-physics-lab/docs/delivery-summary.html">验证记录</a>。原报告、讲义与说明书可通过<a href="/general-physics-lab/pdf/index.html">PDF 索引</a>查阅。</p>
+<h2 id="想继续修改或扩展">想继续修改或扩展</h2>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>保存的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/registry.json"><code>experiments/</code></a></td>
+<td>实验登记、规范数据、报告、Jupyter 与结果</td>
+</tr>
+<tr>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/tree/main/src/physicslab"><code>src/physicslab/</code></a></td>
+<td>Python 计算实现和公共工具</td>
+</tr>
+<tr>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/tree/main/notebook/paclets"><code>notebook/paclets/</code></a></td>
+<td>独立 Wolfram 包、Notebook、测试和安装包</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/pdf/index.html"><code>pdf/</code></a></td>
+<td>原 DOCX 转换的主报告、讲义及参考资料</td>
+</tr>
+<tr>
+<td><a href="/general-physics-lab/docs/usage.html"><code>docs/</code></a></td>
+<td>使用、数据约定、开发方法与验收记录</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/docs/data-and-methods.html">数据与方法</a> · <a href="/general-physics-lab/docs/development.html">开发与构建</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/docs/assets/README.md">图像素材来源</a></p>
+<h2 id="让-agent-找到并接手实验">让 agent 找到并接手实验</h2>
+<p>从 <a href="/general-physics-lab/llms.txt"><code>llms.txt</code></a> 了解项目，按<a href="/general-physics-lab/docs/experiment-index.html">中英文实验目录</a>找到物理问题，再沿<a href="/general-physics-lab/docs/agent-guide.html">阅读指南</a>定位原始数据、完整精度结果与计算实现。<a href="/general-physics-lab/docs/agent-reproduction.html">复现指南</a>提供新内核执行、双端重建和 Paclet 入口。</p>
+<p>程序检索使用<a href="/general-physics-lab/docs/experiments.json">机器目录</a>与<a href="/general-physics-lab/docs/agent-catalog.html">检索命令</a>；一次读取可使用 <a href="/general-physics-lab/llms-full.txt"><code>llms-full.txt</code></a>。引用项目见 <a href="/general-physics-lab/CITATION.cff"><code>CITATION.cff</code></a>，引用具体数值同时附实验标识、指标键、来源文件和提交版本。</p>
+<h2 id="使用与许可">使用与许可</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>许可与说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目代码</td>
+<td><a href="/general-physics-lab/LICENSE">MIT License</a></td>
+</tr>
+<tr>
+<td>项目原创文稿与整理数据</td>
+<td><a href="/general-physics-lab/licensing.html">CC BY 4.0，署名使用</a></td>
+</tr>
+<tr>
+<td>第三方报告、讲义、校徽及其他素材</td>
+<td>按各自权利与来源说明使用，见<a href="/general-physics-lab/third-party-notices.html">第三方材料说明</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/licensing.html">完整许可说明</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/releases">版本发布与下载</a></p>
+<p>维护：<strong>缪雨轩 · 淮南师范学院</strong></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

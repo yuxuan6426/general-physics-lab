@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>用透射光栅测定光波波长 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/transmission-grating/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/transmission-grating/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/transmission-grating/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/transmission-grating/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/transmission-grating/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/transmission-grating-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="用透射光栅测定光波波长">用透射光栅测定光波波长</h1>
+<p><strong>先用绿线标定光栅，再让衍射角给出其他谱线的波长。</strong></p>
+<p>在光栅两侧寻找同一级谱线，以双游标读数形成衍射角。绿线提供光栅常数，紫线和双黄线用于波长计算；双侧配对与两游标一致性共同决定读数的物理含义。</p>
+<p><a href="/general-physics-lab/experiments/course-04/transmission-grating/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/transmission-grating/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/TransmissionGratingLab/Notebooks/TransmissionGratingLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="透射光栅的两阶段处理：绿线标定与其他谱线的波长计算" src="/general-physics-lab/experiments/course-04/transmission-grating/assets/readme-overview.svg"/></p>
+<p>图 1　透射光栅的两阶段处理：绿线标定与其他谱线的波长计算</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/transmission-grating/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/transmission-grating/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览逐次计算表与静态图表</td>
+<td><a href="/general-physics-lab/experiments/course-04/transmission-grating/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/TransmissionGratingLab/Notebooks/TransmissionGratingLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/TransmissionGratingLab/dist/TransmissionGratingLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/05_%E5%AE%9E%E9%AA%8C%E4%BA%94_%E7%94%A8%E9%80%8F%E5%B0%84%E5%85%89%E6%A0%85%E6%B5%8B%E5%AE%9A%E5%85%89%E6%B3%A2%E6%B3%A2%E9%95%BF_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>紫、绿、黄 1、黄 2 四条谱线各有 <strong>5 组双侧游标读数</strong>。采用一级衍射 $k=1$，标定绿线波长 $\lambda_0=546.1\ \mathrm{nm}$。</p>
+<p>核心计算关系为</p>
+<p>$$
+d\sin\varphi=k\lambda,\qquad d=\frac{\lambda_0}{\sin\bar\varphi_0},\qquad k=1.
+$$</p>
+<p>同一游标在左右两侧谱线间的最短圆周角差约为 $2\varphi$；两个游标角差相加后除以四。绿线回代给出标定恒等式，紫线与黄线形成另外的波长计算。</p>
+<p>表 1　光栅标定与其他谱线波长</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光栅常数</td>
+<td style="text-align: right;">$2486.4163\ \mathrm{nm}$</td>
+</tr>
+<tr>
+<td>紫线波长</td>
+<td style="text-align: right;">$436.35512\ \mathrm{nm}$</td>
+</tr>
+<tr>
+<td>黄线1波长</td>
+<td style="text-align: right;">$569.64119\ \mathrm{nm}$</td>
+</tr>
+<tr>
+<td>黄线2波长</td>
+<td style="text-align: right;">$579.28188\ \mathrm{nm}$</td>
+</tr>
+</tbody>
+</table>
+<p>波长的重复性传播分量由绿线标定和相应谱线角度计算。两游标双侧角差的最大不一致为 $121^\prime$，应与谱线配对、对准和录入记录一起分析。</p>
+<h2 id="把四条谱线放在同一角度尺度上">把四条谱线放在同一角度尺度上</h2>
+<p><img alt="紫、绿、黄 1、黄 2 的平均一级衍射角；绿线承担光栅标定" src="/general-physics-lab/experiments/course-04/transmission-grating/assets/readme-grating-angles.png"/></p>
+<p>图 2　紫、绿、黄 1、黄 2 的平均一级衍射角；绿线承担光栅标定</p>
+<p>波长越长，一级衍射角越大。双黄线角间隔还可用于计算实验角度色散，并与光栅方程的局部导数比较；此处的标准双黄线间隔采用 $2.06\ \mathrm{nm}$。</p>
+<h2 id="标定回代与读数一致性">标定、回代与读数一致性</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重算四条谱线的角度</td>
+<td>从原始双侧游标读数逐组求值</td>
+</tr>
+<tr>
+<td>比较独立谱线波长</td>
+<td>固定绿线标定后计算紫线及两条黄线</td>
+</tr>
+<tr>
+<td>比较色散与游标一致性</td>
+<td>检查黄线角间隔、局部理论色散和角差冲突</td>
+</tr>
+</tbody>
+</table>
+<p>Notebook 以静态计算展开四条谱线、光栅常数和色散关系；各条谱线的身份、标定作用及重复性分量分别列出。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/TransmissionGratingLab/Notebooks/TransmissionGratingLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/transmission-grating/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/TransmissionGratingLab/dist/TransmissionGratingLab-0.1.0.paclet"];
+Needs["TransmissionGratingLab`"];
+TransmissionGratingLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/data/observations-01.csv">observations-01.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/data/observations-02.csv">observations-02.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/data/observations-03.csv">observations-03.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/data/observations-04.csv">observations-04.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/transmission_grating.py">transmission_grating.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/TransmissionGratingLab/Kernel/TransmissionGratingLab.wl">TransmissionGratingLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/transmission-grating/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

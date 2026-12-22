@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>单缝衍射光强分布研究 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/single-slit-diffraction/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/single-slit-diffraction/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/single-slit-diffraction-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="单缝衍射光强分布研究">单缝衍射光强分布研究</h1>
+<p><strong>用暗纹确定缝宽，再用整条光强曲线理解衍射。</strong></p>
+<p>暗纹的位置给出狭缝宽度，归一化光强扫描保留主极大与旁瓣的形状。将两条数据线并列，既能检查近轴几何，也能观察缝宽如何控制衍射展开。</p>
+<p><a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SingleSlitDiffractionLab/Notebooks/SingleSlitDiffractionLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="单缝衍射的两条证据：暗纹几何与归一化光强扫描" src="/general-physics-lab/experiments/course-04/single-slit-diffraction/assets/readme-overview.svg"/></p>
+<p>图 1　单缝衍射的两条证据：暗纹几何与归一化光强扫描</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与操作模型控件</td>
+<td><a href="/general-physics-lab/experiments/course-04/single-slit-diffraction/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SingleSlitDiffractionLab/Notebooks/SingleSlitDiffractionLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SingleSlitDiffractionLab/dist/SingleSlitDiffractionLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/12_%E5%AE%9E%E9%AA%8C%E5%8D%81%E4%BA%8C_%E5%8D%95%E7%BC%9D%E8%A1%8D%E5%B0%84%E5%85%89%E5%BC%BA%E5%88%86%E5%B8%83%E7%A0%94%E7%A9%B6.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>采用 <strong>4 级暗纹位置</strong>与归一化光强扫描。固定波长 $\lambda=632.8\ \mathrm{nm}$、屏距 $D=800.0\ \mathrm{mm}$；暗纹中心距由左右位置求得。</p>
+<p>核心计算关系为</p>
+<p>$$
+d=\frac{k\lambda D}{|x_k|},\qquad \frac{I}{I_0}=\left(\frac{\sin\beta}{\beta}\right)^2,\qquad \beta=\frac{\pi d\sin\theta}{\lambda}.
+$$</p>
+<p>暗纹反演使用夫琅禾费与小角度关系。精确几何检查采用 $\sin\theta=x/\sqrt{D^2+x^2}$；中心光强用 $\beta\to0$ 的连续极限一处理。</p>
+<p>表 1　暗纹法缝宽与光强形状比较</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>各暗纹级次缝宽均值</td>
+<td style="text-align: right;">$0.19993115\ \mathrm{mm}$</td>
+</tr>
+<tr>
+<td>暗纹位置过原点拟合缝宽</td>
+<td style="text-align: right;">$0.20020037\ \mathrm{mm}$</td>
+</tr>
+<tr>
+<td>扫描与固定理论曲线均方根差</td>
+<td style="text-align: right;">$0.01608620$</td>
+</tr>
+</tbody>
+</table>
+<p>逐级估计共享波长、屏距和中心定位；级次之间的离散表示缝宽估计差别。归一化扫描与固定模型的均方根差描述形状吻合程度。</p>
+<h2 id="从暗纹直线到主极大与旁瓣">从暗纹直线到主极大与旁瓣</h2>
+<p><img alt="暗纹中心距对级数的带截距拟合及残差，用于检查中心定位" src="/general-physics-lab/experiments/course-04/single-slit-diffraction/assets/readme-dark-fit.png"/></p>
+<p>图 2　暗纹中心距对级数的带截距拟合及残差，用于检查中心定位</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/assets/readme-scan-observed.png"><img alt="记录中的归一化光强扫描" src="/general-physics-lab/experiments/course-04/single-slit-diffraction/assets/readme-scan-observed.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/assets/readme-scan-model.png"><img alt="由暗纹平均缝宽生成的理想单缝衍射曲线" src="/general-physics-lab/experiments/course-04/single-slit-diffraction/assets/readme-scan-model.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>记录中的归一化光强扫描</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>由暗纹平均缝宽生成的理想单缝衍射曲线</td>
+</tr>
+</table>
+<p>暗纹关系提供长度估计，光强扫描提供分布形状。主极大宽度与缝宽成反比，旁瓣迅速减弱；图中的观测扫描和理论模型分别标注，便于按相同位置尺度比较。</p>
+<h2 id="改变缝宽观察衍射展开">改变缝宽，观察衍射展开</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调节缝宽比例</td>
+<td>以暗纹均值为基准，从 0.5 至 1.5，查看中央主极大宽度</td>
+</tr>
+<tr>
+<td>对照归一化观测扫描</td>
+<td>保持波长与屏距固定，比较理论曲线和记录点</td>
+</tr>
+<tr>
+<td>检查近轴几何</td>
+<td>比较逐级小角度缝宽与精确正弦几何修正</td>
+</tr>
+</tbody>
+</table>
+<p>交互模型采用单色平面波、夫琅禾费衍射和理想狭缝。扫描数据为归一化记录；背景电流和探测器空间平均属于测量条件。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SingleSlitDiffractionLab/Notebooks/SingleSlitDiffractionLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/single-slit-diffraction/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/SingleSlitDiffractionLab/dist/SingleSlitDiffractionLab-0.1.0.paclet"];
+Needs["SingleSlitDiffractionLab`"];
+SingleSlitDiffractionLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/data/observations-01.csv">observations-01.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/data/observations-02.csv">observations-02.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/single_slit_diffraction.py">single_slit_diffraction.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SingleSlitDiffractionLab/Kernel/SingleSlitDiffractionLab.wl">SingleSlitDiffractionLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/single-slit-diffraction/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

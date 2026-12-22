@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>单臂电桥：模型、参数与验证 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/wheatstone-bridge-model-evidence.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="单臂电桥模型参数与验证">单臂电桥：模型、参数与验证</h1>
+<h2 id="模型依据">模型依据</h2>
+<p>双支路分压开路检测电压为$V_{oc}=E/[M+1]-ER_s/(R_x+R_s)$，检测支路戴维南电阻为$(R_a\parallel R_b)+(R_x\parallel R_s)$。有限检流计电流由$V_{oc}/(R_{th}+R_G)$得到，平衡时$R_x=MR_s$。</p>
+<h2 id="参数来源与适用范围">参数来源与适用范围</h2>
+<p>所有绝对电源、未知臂、比率臂和检流计阻值是独立教学参数；原记录仅用于另批观测复查。比率M=0.1/1/10/100；教学待测10–1e5Ω，比较臂0.1–1e6Ω。</p>
+<p>原报告CSV逐表保留在本页观测入口，来源路径和哈希沿原实验数据登记。模型教学值与原观测分别保存，不把原记录缺失值补成实测事实。</p>
+<h2 id="独立验证">独立验证</h2>
+<p>108组比率、待测、±20%失衡与检测内阻情景，以独立两节点矩阵验证有限检流电流；平衡点反演与换向另有Node验证。</p>
+<p>检查结果和模型哈希见 <a href="/general-physics-lab/docs/simulation/wheatstone-bridge-reference.json">独立参考记录</a>。Node另检查解析算例、参数边界和所声明极限。</p>
+<h2 id="文献依据与核查">文献依据与核查</h2>
+<p>杨铁柱、赖晓磊、张志强、苏明、孟书生、潘峰：《基于LabVIEW的单臂、双臂电桥仿真实验系统开发》，大学物理，2017，36(6)：36–40，77。<a href="https://doi.org/10.16854/j.cnki.1000-0712.2017.06.010">DOI</a>。已核读六页全文并检查p.37公式原排版。</p>
+<p>p.37第2.1节式(1)支持单臂电桥的平衡比率；p.38第3.2节式(3)说明有限检流计内阻影响失衡读数。页面采用戴维南形式，独立两节点解验证其等价性。检流计内阻不用于调出平衡，实际调节比较臂。</p>
+<p>文献的2%随机噪声及特定标准臂、检流计阻值未用作教学参数。全文哈希与定位见<a href="/general-physics-lab/docs/wheatstone-bridge-references.json">参考文献JSON</a>、<a href="/general-physics-lab/docs/wheatstone-bridge-references.bib">BibTeX</a>。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>固体导热系数的测量 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-02/thermal-conductivity/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-02/thermal-conductivity/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-02/thermal-conductivity/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-02/thermal-conductivity/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-02/index.html">普通物理实验 2</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/thermal-conductivity/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/thermal-conductivity-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="固体导热系数的测量">固体导热系数的测量</h1>
+<p><strong>同时看升温速率与两面温差，理解准稳态导热。</strong></p>
+<p>铜—康铜热电偶记录加热面与中心面的热电势。中心面的斜率连接比热容，两面之差连接导热系数，双线索共同检验准稳态近似。</p>
+<p><a href="/general-physics-lab/experiments/course-02/thermal-conductivity/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-02/thermal-conductivity/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalConductivityLab/Notebooks/ThermalConductivityLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="固体导热系数的测量：测量、计算与物理解释" src="/general-physics-lab/experiments/course-02/thermal-conductivity/assets/readme-overview.svg"/></p>
+<p>图 1　固体导热系数的测量：测量与计算主线</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录、计算与结论</td>
+<td><a href="/general-physics-lab/experiments/course-02/thermal-conductivity/report/report.html">Markdown 报告</a> · <a href="/general-physics-lab/experiments/course-02/thermal-conductivity/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表与结果</td>
+<td><a href="/general-physics-lab/experiments/course-02/thermal-conductivity/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步执行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>原生数学排版与 Wolfram 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalConductivityLab/Notebooks/ThermalConductivityLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalConductivityLab/dist/ThermalConductivityLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始报告</td>
+<td><a href="/general-physics-lab/pdf/course-02/07-%E5%9B%BA%E4%BD%93%E5%AF%BC%E7%83%AD%E7%B3%BB%E6%95%B0%E7%9A%84%E6%B5%8B%E9%87%8F/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E5%9B%BA%E4%BD%93%E5%AF%BC%E7%83%AD%E7%B3%BB%E6%95%B0%E7%9A%84%E6%B5%8B%E9%87%8F.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到物理量">从记录到物理量</h2>
+<p>13–28 min 的 16 组中心面、加热面微伏读数，跨度 15 min；加热电压 18.02 V，电阻采用讲义近似值 110 Ω。</p>
+<p>核心计算关系为：</p>
+<p>$$
+q_c=\frac{U^2}{2Fr},\qquad \lambda=\frac{q_cR}{2\Delta T},\qquad c=\frac{q_c}{\rho Rv}.
+$$</p>
+<p>热电常数为 40 μV/K。中心面斜率换算为温升速率 v，两面热电势差换算为温差；厚度、面积和电阻共同进入热流模型。</p>
+<p>其中 $F$ 为修正后的传热面积，$r$ 为加热电阻，$R$ 为试样厚度，$v$ 为中心面的升温速率。</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th style="text-align: right;">计算值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>末端温差下导热系数</td>
+<td style="text-align: right;">0.23302103</td>
+<td>W/(m·K)</td>
+</tr>
+<tr>
+<td>给定参数下比热容</td>
+<td style="text-align: right;">2006.5085</td>
+<td>J/(kg·K)</td>
+</tr>
+<tr>
+<td>两面热电势差相对增加</td>
+<td style="text-align: right;">11.515152</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>末端温差对应导热系数约 0.233 W/(m·K)，给定参数下比热容约 2007 J/(kg·K)。两面差从 165 增至 184 μV，约增长 11.52%；温差漂移是解释准稳态估计时的重要条件。</p>
+<h2 id="沿着图像理解结果">沿着图像理解结果</h2>
+<p><img alt="十六组实际中心面热电势及其时间回归和残差" src="/general-physics-lab/experiments/course-02/thermal-conductivity/assets/readme-center-fit.png"/></p>
+<p>图 2　十六组实际中心面热电势及其时间回归和残差</p>
+<p><img alt="同组加热面与中心面读数之差，展示准稳态近似中的漂移" src="/general-physics-lab/experiments/course-02/thermal-conductivity/assets/readme-thermal-difference.png"/></p>
+<p>图 3　同组加热面与中心面读数之差，展示准稳态近似中的漂移</p>
+<p>完整记录、计算过程与结果讨论见<a href="/general-physics-lab/experiments/course-02/thermal-conductivity/report/report.html">实验报告</a>。图中拟合与模型的物理含义可在 Notebook 中逐步计算。</p>
+<h2 id="在-notebook-中复算">在 Notebook 中复算</h2>
+<table>
+<thead>
+<tr>
+<th>计算步骤</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取本实验的规范数据</td>
+<td>统一热电势的微伏单位，并换算温度与温差。</td>
+</tr>
+<tr>
+<td>依次执行数据处理单元</td>
+<td>对照中间计算表，完成由电功率换算热流。</td>
+</tr>
+<tr>
+<td>重新绘图并查看结果</td>
+<td>完成分别估计导热和比热，检查图线与物理参数。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalConductivityLab/Notebooks/ThermalConductivityLab.nb">Wolfram</a> 中从头执行，即可复算图表与结果。HTML 保存相同数据的计算输出，适合直接阅读。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-02/thermal-conductivity/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装独立包后，通过包入口打开 Notebook。将仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/ThermalConductivityLab/dist/ThermalConductivityLab-0.1.0.paclet"];
+Needs["ThermalConductivityLab`"];
+ThermalConductivityLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样品与热流参数</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/data/observations-01.csv">observations-01.csv</a></td>
+</tr>
+<tr>
+<td>两面热电势记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/data/observations-02.csv">observations-02.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/thermal_conductivity.py">thermal_conductivity.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ThermalConductivityLab/Kernel/ThermalConductivityLab.wl">ThermalConductivityLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/thermal-conductivity/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-02/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

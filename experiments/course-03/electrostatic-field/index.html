@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>用稳恒电场模拟静电场 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/electrostatic-field/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/electrostatic-field/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/electrostatic-field/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/electrostatic-field/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/electrostatic-field/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/electrostatic-field-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="用稳恒电场模拟静电场">用稳恒电场模拟静电场</h1>
+<p><strong>沿同轴电极的半径走一遍，从电位读出场的形状。</strong></p>
+<p>用均匀导电介质中的稳恒电流场模拟无自由电荷区域的静电场。将同轴电极间的汇总半径线性化，再计算径向电位与场强，连接测绘、边界条件和拉普拉斯方程。</p>
+<p><a href="/general-physics-lab/experiments/course-03/electrostatic-field/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/electrostatic-field/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ElectrostaticFieldLab/Notebooks/ElectrostaticFieldLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="用稳恒电场模拟静电场：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/electrostatic-field/assets/readme-overview.svg"/></p>
+<p>图 1　确定同轴边界参数 → 线性化半径电位 → 计算径向场强分布</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/electrostatic-field/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/electrostatic-field/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/electrostatic-field/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ElectrostaticFieldLab/Notebooks/ElectrostaticFieldLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ElectrostaticFieldLab/dist/ElectrostaticFieldLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/3%E7%94%A8%E7%A8%B3%E6%81%92%E7%94%B5%E5%9C%BA%E6%A8%A1%E6%8B%9F%E9%9D%99%E7%94%B5%E5%9C%BA/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E7%94%A8%E7%A8%B3%E6%81%92%E7%94%B5%E5%9C%BA%E6%A8%A1%E6%8B%9F%E9%9D%99%E7%94%B5%E5%9C%BA.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>边界参数为内半径 $a=1.05\ \mathrm{cm}$、外半径 $b=6.94\ \mathrm{cm}$，电压差 $U_0=10\ \mathrm{V}$。数据包含八个内点的电位与汇总半径，以及两个边界；拟合使用八个内点。</p>
+<p>均匀各向同性介质、同心等位电极和可忽略的边缘效应给出理想同轴模型。将 $\ln[r/(1\ \mathrm{cm})]$ 对 $U/U_0$ 拟合，斜率可直接与 $-\ln(b/a)$ 比较。</p>
+<p>$$
+\varphi(r)=U_0\frac{\ln(b/r)}{\ln(b/a)},\qquad E_r(r)=\frac{U_0}{r\ln(b/a)}.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>八内点线性化斜率</td>
+<td style="text-align: right;">$-1.883763$</td>
+<td>1</td>
+</tr>
+<tr>
+<td>同轴模型理论斜率</td>
+<td style="text-align: right;">$-1.888512$</td>
+<td>1</td>
+</tr>
+<tr>
+<td>八内点最大理论电压差绝对值</td>
+<td style="text-align: right;">$0.028011$</td>
+<td>V</td>
+</tr>
+</tbody>
+</table>
+<p>汇总半径呈清楚的对数线性关系。源数据的粒度是电位对应的半径汇总；它适合比较径向形状和边界模型，逐方向的测绘细节见原报告示意。</p>
+<h2 id="线性化与径向模型互相补充">线性化与径向模型互相补充</h2>
+<p><img alt="八内点汇总半径的对数线性拟合与残差" src="/general-physics-lab/experiments/course-03/electrostatic-field/assets/readme-linearized.png"/></p>
+<p>图 2　八内点汇总半径的对数线性拟合与残差</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/assets/readme-potential_profile.svg"><img alt="a=1.05 cm、b=6.94 cm、U₀=10 V 的理想径向电位" src="/general-physics-lab/experiments/course-03/electrostatic-field/assets/readme-potential_profile.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/assets/readme-field_profile.svg"><img alt="同一边界参数下的理想径向场强，半径换算为米" src="/general-physics-lab/experiments/course-03/electrostatic-field/assets/readme-field_profile.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>a=1.05 cm、b=6.94 cm、U₀=10 V 的理想径向电位</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>同一边界参数下的理想径向场强，半径换算为米</td>
+</tr>
+</table>
+<p>第一幅检视汇总数据与直线模型，后两幅由同轴解计算。电位向外单调下降，场强按半径倒数衰减；两条曲线共同解释等位线间隔的变化。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>改变内电极电压</td>
+<td>选择 $U_0=5,10,15\ \mathrm{V}$，固定两电极半径</td>
+<td>同步观察电位与场强的线性尺度响应</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/electrostatic-field/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ElectrostaticFieldLab/Notebooks/ElectrostaticFieldLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>先查看边界尺寸，再核对八个拟合内点与两个边界点的身份。</li>
+<li>从对数线性图读出斜率和残差，比较理论斜率。</li>
+<li>在交互模型中切换内电极电压，比较电位和场强幅值。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/electrostatic-field/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/ElectrostaticFieldLab/dist/ElectrostaticFieldLab-0.1.0.paclet"];
+Needs["ElectrostaticFieldLab`"];
+ElectrostaticFieldLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/data/reported_radii.csv">reported_radii.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/electrostatic_field.py">electrostatic_field.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/ElectrostaticFieldLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/electrostatic-field/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

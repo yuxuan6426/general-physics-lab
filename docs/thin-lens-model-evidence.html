@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>薄透镜：模型、参数与验证 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/thin-lens-model-evidence.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="薄透镜模型参数与验证">薄透镜：模型、参数与验证</h1>
+<h2 id="近轴模型和符号">近轴模型和符号</h2>
+<p>空气中零厚度薄透镜、近轴传播、忽略像差。凸透镜 $f&gt;0$，实物距 $u&gt;0$，实像距 $v&gt;0$，虚像 $v&lt;0$：</p>
+<p>$$1/f=1/u+1/v,\qquad v=fu/(u-f),\qquad M=-v/u.$$</p>
+<p>在 $u=f$ 时出射光平行，无有限像距。页面显式给出平行状态，不以大有限数替代。辅助凹透镜原记录为虚物距 $u=-a$、实像距 $v=b$，故 $f=-ab/(b-a)$。</p>
+<h2 id="二次成像与临界">二次成像与临界</h2>
+<p>固定物屏距离 $D=u+v$，解薄透镜关系得到</p>
+<p>$$u_{1,2}=(D\mp\sqrt{D^2-4Df})/2,\qquad d=|u_2-u_1|,\qquad f=(D^2-d^2)/(4D).$$</p>
+<p>$D&gt;4f$ 有两个不同位置，$D=4f$ 合并为 $u=v=2f$，$D&lt;4f$ 无实位置。移动透镜时用两条不同入射角的主光线在光屏上的高度差显示离焦；清晰位置由高度差为零确认。</p>
+<h2 id="参数身份">参数身份</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认与范围</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>凸透镜焦距</td>
+<td>10.008427569062277 cm；5–20 cm</td>
+<td>默认为原物像距法五次均值的校准教学情景，范围为教学设置</td>
+</tr>
+<tr>
+<td>物距比</td>
+<td>$u/f=2$；0.5–4</td>
+<td>教学扫描，包含虚像及平行临界</td>
+</tr>
+<tr>
+<td>物屏距离比</td>
+<td>$D/f=5$；3–8</td>
+<td>教学扫描，包含无解、临界和双解</td>
+</tr>
+<tr>
+<td>透镜位置比</td>
+<td>$u/D=0.5$；0.1–0.9</td>
+<td>教学移动范围</td>
+</tr>
+<tr>
+<td>对象高度</td>
+<td>5 mm</td>
+<td>近轴示意设定，不作为原物高观测</td>
+</tr>
+</tbody>
+</table>
+<p>原报告四种方法均独立保留。主 DOCX、四张表和源哈希见原实验 <code>data/provenance.json</code>；派生焦距从原读数重新计算。缺少标尺、光心、判焦及标称焦距信息，不将方法均值的接近性作为准确度验证。</p>
+<h2 id="独立验证">独立验证</h2>
+<p>浏览器使用共轭公式及逐光线折转。Python 使用 NumPy 构造自由传播与透镜 ABCD 矩阵：$P(d)=\begin{pmatrix}1&amp;d\\0&amp;1\end{pmatrix}$、$L(f)=\begin{pmatrix}1&amp;0\\-1/f&amp;1\end{pmatrix}$，验证 $P(v)L(f)P(u)$ 的 $B=0$ 及其 $A$ 元等于放大率。</p>
+<p>三种焦距、六个物距比（包括0.99、1、1.01）与五种物屏距离比（包括4、4.0001）共90组。检查实像、虚像、平行、无二次成像、单位置和双位置。矩阵量绝对容差 $10^{-11}$；具体结果见 <a href="/general-physics-lab/docs/simulation/thin-lens-reference.json">独立参考记录</a>。</p>
+<h2 id="文献核读状态">文献核读状态</h2>
+<p>两校交叉取得的位移法全文核读见下节；共轭关系沿原报告并用独立矩阵算法核验。</p>
+<h2 id="已核读文献">已核读文献</h2>
+<p>文献 [1] p.101§3.1给出位移法条件D&gt;4f及f=(D²−d²)/(4D)，§3.2说明共轴滑块的两次成像操作。已核读全文并实际检查公式页面；文献公式的临界合并D=4f和无实解D&lt;4f由本项目独立推导并用ABCD矩阵核验。</p>
+<p>p.102“最佳D”为其仪器经验，不作为普适软件默认。不确定度处理只包含d项，未包含D项，因此不作为本项目完整传播公式。默认焦距继续来自本项目原五次物距像距结果的教学校准情景。</p>
+<p>徐航、杜忠明、熊飞峤、张真：《位移法测凸透镜焦距的误差分析》，遵义师范学院学报，2011，13(6)：100–102。<a href="https://kns.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&amp;filename=ZYSF201106026">正文入口</a>。定位和全文哈希见<a href="/general-physics-lab/docs/thin-lens-references.json">书目JSON</a>、<a href="/general-physics-lab/docs/thin-lens-references.bib">BibTeX</a>。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

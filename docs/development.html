@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>开发与复现 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/development.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="开发与复现">开发与复现</h1>
+<h2 id="实验入口插图">实验入口插图</h2>
+<p>各实验的 <code>assets/readme-plan.json</code> 定义入口图的三个物理步骤、结果序列及题注。插图读取该实验 <code>results/python.json</code> 中的计算结果，图例放在绘图区外，题注写在 README 图片下方。</p>
+<pre><code class="language-text">python scripts/build_readme_assets.py --experiment course-03/rlc-resonance
+python scripts/build_readme_assets.py --all
+</code></pre>
+<p>图表导出为 <code>assets/readme-*.svg</code> 与 <code>assets/readme-*.png</code>。单摆的几何示意图另由本实验 <code>assets/build_illustration.py</code> 绘制。</p>
+<h2 id="成稿组织">成稿组织</h2>
+<p>Markdown 报告以归档 DOCX 为内容与结构依据，保留各自已有的抬头、学生信息、章节与内容顺序。原始记录表沿用 DOCX 的列序；公式及计算结果使用已核对的表达和重新计算的数值。模板中只维护叙述，数据与结果占位符由构建流程替换。</p>
+<p>两份 Notebook 沿对应 Markdown 报告和本实验 DOCX 的章节顺序组织，在相应章节补充可执行计算、推导及有依据的探索。每个实验使用独立 Python 模块和 Wolfram Paclet；具有明确模型和参数的实验提供原生交互，其他实验保留完整静态计算。HTML 阅读版由执行后的 Jupyter 生成，内嵌 Plotly；公式渲染需要阅读器支持 LaTeX 或加载 MathJax。Markdown/Jupyter 以 VS Code、Jupyter 的标准数学显示为兼容基准。菜单筛选用于探索，正式报告使用主数据集的已验证结果。</p>
+<h2 id="多实验构建">多实验构建</h2>
+<p><code>experiments/registry.json</code> 登记四门课程的45个实验。每个实验的 <code>authoring.json</code> 指定自己的章节、计算模块、对照指标和 Notebook 展开块，规范观测与来源记录保存在本实验 <code>data/</code> 中。</p>
+<pre><code class="language-text">python scripts/pipeline.py all --experiment course-01/density
+python scripts/pipeline.py all --all
+python scripts/batch.py --list
+</code></pre>
+<p>单摆原有无参数命令保持兼容。新实验的单次构建执行完整依赖链，使用按实验与运行编号隔离的暂存项目；通过计算、执行和双端对照后生成成稿，呈现检查独立记录。批处理失败不会覆盖该实验上一版成稿，其他实验继续运行，失败项在汇总中保持明确状态。公共构建使用独占锁串行访问 Wolfram 环境。</p>
+<p>每个新 Paclet 公开 <code>Analyze[]</code>、<code>LabNotebookPath[]</code>、<code>OpenNotebook[]</code>、<code>ResultsTable[]</code>、<code>ResultsFigure[]</code> 和适用的 <code>Explore[]</code>；计算函数及其内部符号均位于该包的私有上下文。WolframScript 的输出通道使用文本格式，因此新内核验证重跑输入而不替换原生数学输出；保存的 Output 单元由构建内核实际求值生成。</p>
+<h2 id="单摆兼容命令">单摆兼容命令</h2>
+<p>在项目根目录使用虚拟环境的 Python：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python scripts/pipeline.py prepare</code></td>
+<td>将统一输入复制到 Paclet 并验证 SHA-256</td>
+</tr>
+<tr>
+<td><code>python scripts/pipeline.py python</code></td>
+<td>计算 Python 结果、生成 SVG/PNG 图表</td>
+</tr>
+<tr>
+<td><code>python scripts/pipeline.py wolfram</code></td>
+<td>Wolfram 独立计算、生成 Notebook、测试与打包</td>
+</tr>
+<tr>
+<td><code>python scripts/pipeline.py notebook</code></td>
+<td>从可编辑源生成 Jupyter，启动新内核执行并保留输出</td>
+</tr>
+<tr>
+<td><code>python scripts/pipeline.py compare</code></td>
+<td>检查输入及代码哈希，逐项对照两端结果</td>
+</tr>
+<tr>
+<td><code>python scripts/pipeline.py report</code></td>
+<td>重新对照后用模板生成报告</td>
+</tr>
+<tr>
+<td><code>python scripts/pipeline.py all</code></td>
+<td>按完整依赖顺序运行上述流程</td>
+</tr>
+<tr>
+<td><code>python -m pytest</code></td>
+<td>Python 数据、解析算例、模型与路径迁移测试</td>
+</tr>
+</tbody>
+</table>
+<p>单摆的 <code>scripts/build_notebook.py</code> 是 Jupyter 的可编辑叙述源，计算函数在 Python 包内。Wolfram Notebook 由包内 <code>Support/build.wls</code> 生成。修改这两份构建源后重新构建，保留 Notebook 中真实执行得到的结果。</p>
+<p>源 Paclet 的数据副本由 prepare 自动生成。构建程序仅将 Kernel、Notebooks、data、Tests 和 PacletInfo 封入安装包；安装包可脱离本仓库运行。单摆使用 <code>PendulumLab</code> 上下文；其他包各用登记表中的独立包名作为公开上下文，内部使用对应 Private 子上下文。</p>
+<h2 id="自动检查与发布记录">自动检查与发布记录</h2>
+<p>CI 执行 Python 数值测试。Notebook 执行还需要宋体（SimSun）和 Times New Roman；字体检查与运行状态记录在 <code>ci-status.json</code>。Wolfram 计算与双端流程在配置了字体、内核和前端的环境中执行。计算执行与视觉检查分别记录。</p>
+<p>数据或方法修改时，依次更新来源说明、重算双端、审阅残差与结论、重新生成报告。代码环境由 <code>pyproject.toml</code> 定义，Windows Python 3.14 测试环境的精确依赖清单保存在 <code>requirements-windows.lock.txt</code>。原稿环境可查阅<a href="/general-physics-lab/docs/agent-reproduction.html">成稿快照与复现说明</a>。</p>
+<p>独立安装验证使用 <code>wolframscript -file notebook/paclets/PendulumLab/Support/verify-installed.wls</code>，会将生成的包安装到用户 Paclet 仓库，核对自带数据，并在新内核中重新执行 Notebook。该验证记录保存在实验的 <code>results/wolfram-installed-validation.json</code>；实际前端渲染保存在本地 <code>.build/wolfram-visual/</code>。</p>
+<p><code>.gitattributes</code> 对参与 SHA-256 校验的输入和计算实现保留原始字节，避免 Git 在跨系统检出时转换换行符而使已核验结果失效。其余文档可按通常方式编辑。</p>
+<h2 id="全量验收">全量验收</h2>
+<p><code>--all</code> 批量构建单摆以外的 44 个实验；单摆使用无参数命令重建。<code>python scripts/check_delivery.py --all</code> 检查 45 项成稿的入口、执行输出、输入与代码哈希、双端数值和章节。<code>python scripts/execute_notebooks.py --all</code> 在新内核中逐本重跑，结果写入独立的检查目录。</p>
+<p>Wolfram 控件验证包括默认状态的前端显示检查，以及参数变化后的计算与几何响应检查。<code>scripts/audit_wolfram_interactions.wl</code> 从 <code>Manipulate</code> 提取模型与控件，逐个代入合法非默认值；记录保存在各实验的 <code>results/native-interaction-review.json</code>。</p>
+<p>构建会在暂存目录运行；若源文件在执行过程中变化，拒绝发布该轮输出并保留当前源和上一份成稿，待新快照重试。长期构建的检查点及日志放在 .build/，审核记录同时保留产物哈希。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

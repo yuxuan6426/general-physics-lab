@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>霍尔效应的实验研究 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-03/hall-effect/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-03/hall-effect/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-03/hall-effect/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-03/hall-effect/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-03/index.html">普通物理实验 3</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/hall-effect/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/hall-effect-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="霍尔效应的实验研究">霍尔效应的实验研究</h1>
+<p><strong>四次换向，把霍尔投影和背景电压分开看。</strong></p>
+<p>对工作电流、励磁电流和探头位置进行三组扫描。由四种电流与磁场极性组合分解电压，比较霍尔投影、共模及单奇分量，再以位置扫描描绘相对场。</p>
+<p><a href="/general-physics-lab/experiments/course-03/hall-effect/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-03/hall-effect/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HallEffectLab/Notebooks/HallEffectLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="霍尔效应的实验研究：记录、计算与物理探索" src="/general-physics-lab/experiments/course-03/hall-effect/assets/readme-overview.svg"/></p>
+<p>图 1　记录电流磁场换向 → 提取双奇霍尔分量 → 描绘位置相对场</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录与结论</td>
+<td><a href="/general-physics-lab/experiments/course-03/hall-effect/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-03/hall-effect/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>改变参数、查看曲线响应</td>
+<td><a href="/general-physics-lab/experiments/course-03/hall-effect/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>运行 Python 计算与探索</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生数学排版与交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HallEffectLab/Notebooks/HallEffectLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HallEffectLab/dist/HallEffectLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照源实验记录</td>
+<td><a href="/general-physics-lab/pdf/course-03/5%E9%9C%8D%E5%B0%94%E6%95%88%E5%BA%94%E7%9A%84%E5%AE%9E%E9%AA%8C%E7%A0%94%E7%A9%B6/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E9%9C%8D%E5%B0%94%E6%95%88%E5%BA%94%E7%9A%84%E5%AE%9E%E9%AA%8C%E7%A0%94%E7%A9%B6.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到计算">从记录到计算</h2>
+<p>三组扫描各有十个点，每点保留四极性电压。读数顺序为 $(+B,+I),(-B,+I),(-B,-I),(+B,-I)$；相对场以位置 2 mm 的霍尔投影为参照。</p>
+<p>霍尔投影对磁场和工作电流都为奇。相对场的换算采用探头方向、灵敏度和工作电流保持不变的条件；三组扫描分别分析其记录关系。</p>
+<p>$$
+V_H=\frac{V_1-V_2+V_3-V_4}{4},\qquad V_H=K_HI_SB,\qquad \frac{B(X)}{B(X_0)}=\frac{V_H(X)}{V_H(X_0)}.
+$$</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>计算量</th>
+<th style="text-align: right;">数值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作电流扫描拟合斜率</td>
+<td style="text-align: right;">$32.007727$</td>
+<td>mV/mA</td>
+</tr>
+<tr>
+<td>20 mm 相对 2 mm 的场投影比</td>
+<td style="text-align: right;">$0.489152$</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2–14 mm 投影相对变化范围</td>
+<td style="text-align: right;">$0.407454$</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>工作电流扫描的霍尔投影近似线性，位置扫描在靠后位置明显下降。励磁扫描的主要电压落在“电流奇、磁场偶”分量；同标记设置的两表投影相差约 964 倍，是极性、量程与批次核查的关键。</p>
+<h2 id="先分解信号再讨论磁场关系">先分解信号，再讨论磁场关系</h2>
+<p><img alt="工作电流扫描的四极性霍尔投影拟合与残差" src="/general-physics-lab/experiments/course-03/hall-effect/assets/readme-working_current.png"/></p>
+<p>图 2　工作电流扫描的四极性霍尔投影拟合与残差</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/assets/readme-magnet_current.svg"><img alt="励磁电流扫描中重算的霍尔投影及残差" src="/general-physics-lab/experiments/course-03/hall-effect/assets/readme-magnet_current.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/assets/readme-relative_field.svg"><img alt="固定探头条件下以 2 mm 位置归一化的相对场投影" src="/general-physics-lab/experiments/course-03/hall-effect/assets/readme-relative_field.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><strong>图 3</strong><br/>励磁电流扫描中重算的霍尔投影及残差</td>
+<td align="center" valign="top"><strong>图 4</strong><br/>固定探头条件下以 2 mm 位置归一化的相对场投影</td>
+</tr>
+</table>
+<p>前两幅分别使用各自的电压标度，斜率量级差异与背景分解共同阅读。相对场图采用位置系列自身的参照点，展示该系列的空间变化。</p>
+<h2 id="在-notebook-中探索">在 Notebook 中探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数与范围</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐点切换换向记录</td>
+<td>在工作电流、励磁电流、位置三组共 30 个记录中选择</td>
+<td>左侧看四极性原读数，右侧看霍尔、共模、电流奇和磁场奇分量</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/hall-effect/notebooks/analysis.html">HTML 阅读版</a> 包含上述控件；<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/notebooks/analysis.ipynb">Jupyter</a> 与 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HallEffectLab/Notebooks/HallEffectLab.nb">Wolfram Notebook</a> 沿报告章节展开公式、数据处理和模型计算。</p>
+<p>建议按以下顺序阅读：</p>
+<ol>
+<li>从四极性次序开始，复算一个点的霍尔投影。</li>
+<li>在交互图中切换到励磁扫描，比较原通道与分解分量的量级。</li>
+<li>阅读相对场曲线，再对照三组扫描的共同设置和读数身份。</li>
+</ol>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装与字体设置见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-03/hall-effect/notebooks/analysis.ipynb
+</code></pre>
+<p>安装 Paclet 后，通过包入口打开 Wolfram Notebook。将安装路径改为本机仓库所在位置：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/HallEffectLab/dist/HallEffectLab-0.1.0.paclet"];
+Needs["HallEffectLab`"];
+HallEffectLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/data/magnet_current.csv">magnet_current.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/data/position.csv">position.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/data/working_current.csv">working_current.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/hall_effect.py">hall_effect.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 计算实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/HallEffectLab/Kernel/analysis.wl">analysis.wl</a></td>
+</tr>
+<tr>
+<td>计算结果与数表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/results/python.json">python.json</a></td>
+</tr>
+<tr>
+<td>数据来源与整理记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-03/hall-effect/data/provenance.json">provenance.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/experiments/course-03/index.html">返回课程目录</a> · <a href="/general-physics-lab/index.html">浏览全部实验</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

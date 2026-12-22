@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>波尔共振实验 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-02/pohl-resonance/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-02/pohl-resonance/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-02/pohl-resonance/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-02/pohl-resonance/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-02/index.html">普通物理实验 2</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/pohl-resonance/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/pohl-resonance-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="波尔共振实验">波尔共振实验</h1>
+<p><strong>从指数衰减走向共振峰，连起振幅与相位。</strong></p>
+<p>同一弹性摆轮经历自由、阻尼与受迫振动。对数振幅给出衰减率，频率扫描显示共振附近振幅与相位的同步变化，再用线性响应模型探索阻尼的作用。</p>
+<p><a href="/general-physics-lab/experiments/course-02/pohl-resonance/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-02/pohl-resonance/notebooks/analysis.html">HTML 阅读与探索</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PohlResonanceLab/Notebooks/PohlResonanceLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="波尔共振实验：测量、计算与物理解释" src="/general-physics-lab/experiments/course-02/pohl-resonance/assets/readme-overview.svg"/></p>
+<p>图 1　波尔共振实验：测量与计算主线</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录、计算与结论</td>
+<td><a href="/general-physics-lab/experiments/course-02/pohl-resonance/report/report.html">Markdown 报告</a> · <a href="/general-physics-lab/experiments/course-02/pohl-resonance/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表、操作交互控件</td>
+<td><a href="/general-physics-lab/experiments/course-02/pohl-resonance/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步执行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>原生数学排版与 Wolfram 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PohlResonanceLab/Notebooks/PohlResonanceLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PohlResonanceLab/dist/PohlResonanceLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始报告</td>
+<td><a href="/general-physics-lab/pdf/course-02/%E6%B3%A2%E5%B0%94%E5%85%B1%E6%8C%AF%E5%AE%9E%E9%AA%8C/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A-%E6%B3%A2%E5%B0%94%E5%85%B1%E6%8C%AF%E5%AE%9E%E9%AA%8C.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到物理量">从记录到物理量</h2>
+<p>12 组自由振幅—周期、10 组阻尼振幅—周期，以及 10 组受迫周期、幅度和相位记录；受迫与衰减测量采用阻尼档 2。</p>
+<p>核心计算关系为：</p>
+<p>$$
+\theta_{\mathrm{env}}=\theta_0e^{-\beta t},\qquad H(q)=\frac{1}{\sqrt{(1-q^2)^2+(2\beta q/\omega_0)^2}}.
+$$</p>
+<p>衰减时间轴由逐个周期累计，振幅换算为弧度后取对数。归一化受迫响应采用 $q=\omega/\omega_0$，以静态位移为幅度基准，相位用四象限反正切。</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th style="text-align: right;">计算值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>振幅包络衰减率</td>
+<td style="text-align: right;">0.057277281</td>
+<td>s⁻¹</td>
+</tr>
+<tr>
+<td>已测幅度最大点频率比</td>
+<td style="text-align: right;">0.98739394</td>
+<td>—</td>
+</tr>
+<tr>
+<td>已测最大幅度</td>
+<td style="text-align: right;">141.9</td>
+<td>°</td>
+</tr>
+</tbody>
+</table>
+<p>衰减率约 0.05728 s⁻¹，已测最大幅度 141.9° 出现在频率比约 0.9874。测点峰值与连续理论峰位分别比较；周期的幅度依赖和共振附近采样间隔会影响峰值定位。</p>
+<h2 id="沿着图像理解结果">沿着图像理解结果</h2>
+<p><img alt="十组阻尼振幅经弧度和累计时间换算后的对数衰减拟合" src="/general-physics-lab/experiments/course-02/pohl-resonance/assets/readme-decay-fit.png"/></p>
+<p>图 2　十组阻尼振幅经弧度和累计时间换算后的对数衰减拟合</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/assets/readme-forced-amplitude.png"><img alt="十个实际受迫测点的幅频响应，横轴采用逐点指定参考周期" src="/general-physics-lab/experiments/course-02/pohl-resonance/assets/readme-forced-amplitude.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/assets/readme-forced-phase.png"><img alt="十个实际受迫测点的相频响应，展示共振区域的相位转变" src="/general-physics-lab/experiments/course-02/pohl-resonance/assets/readme-forced-phase.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top">图 3　十个实际受迫测点的幅频响应，横轴采用逐点指定参考周期</td>
+<td align="center" valign="top">图 4　十个实际受迫测点的相频响应，展示共振区域的相位转变</td>
+</tr>
+</table>
+<p>完整记录、计算过程与结果讨论见<a href="/general-physics-lab/experiments/course-02/pohl-resonance/report/report.html">实验报告</a>。图中拟合与模型的物理含义可在 Notebook 中逐步计算。</p>
+<h2 id="在参数变化中继续探索">在参数变化中继续探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数范围与默认值</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>衰减率比例滑块</td>
+<td>实测拟合值的 0.5–2 倍，默认 1 倍</td>
+<td>同时观察归一化幅频峰宽、峰高与相频转变，固定自由表平均周期。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="/general-physics-lab/experiments/course-02/pohl-resonance/notebooks/analysis.html">HTML</a> 中操作已有控件；在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PohlResonanceLab/Notebooks/PohlResonanceLab.nb">Wolfram</a> 中运行全部单元，可继续修改输入与计算。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-02/pohl-resonance/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装独立包后，通过包入口打开 Notebook。将仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/PohlResonanceLab/dist/PohlResonanceLab-0.1.0.paclet"];
+Needs["PohlResonanceLab`"];
+PohlResonanceLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自由振幅与周期</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/data/observations-01.csv">observations-01.csv</a></td>
+</tr>
+<tr>
+<td>阻尼振幅与周期</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/data/observations-02.csv">observations-02.csv</a></td>
+</tr>
+<tr>
+<td>受迫周期、幅度与相位</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/data/observations-03.csv">observations-03.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/pohl_resonance.py">pohl_resonance.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PohlResonanceLab/Kernel/PohlResonanceLab.wl">PohlResonanceLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-02/pohl-resonance/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-02/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>多普勒效应的应用 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-01/doppler-application/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-01/doppler-application/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-01/doppler-application/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-01/doppler-application/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-01/index.html">普通物理实验 1</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/doppler-application/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/doppler-application-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="多普勒效应的应用">多普勒效应的应用</h1>
+<p><strong>把非接触测速用于弹簧振子，对照动态与静态劲度。</strong></p>
+<p>多普勒系统记录弹簧振子的周期，静态加载记录伸长量。两种处理放在同一页，观察周期、初始位置和有效振动质量怎样影响劲度系数。</p>
+<p><a href="/general-physics-lab/experiments/course-01/doppler-application/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-01/doppler-application/notebooks/analysis.html">HTML 阅读与探索</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerApplicationLab/Notebooks/DopplerApplicationLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="多普勒效应的应用：测量、计算与物理解释" src="/general-physics-lab/experiments/course-01/doppler-application/assets/readme-overview.svg"/></p>
+<p>图 1　多普勒效应的应用：测量与计算主线</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录、计算与结论</td>
+<td><a href="/general-physics-lab/experiments/course-01/doppler-application/report/report.html">Markdown 报告</a> · <a href="/general-physics-lab/experiments/course-01/doppler-application/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表、操作交互控件</td>
+<td><a href="/general-physics-lab/experiments/course-01/doppler-application/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步执行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>原生数学排版与 Wolfram 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerApplicationLab/Notebooks/DopplerApplicationLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerApplicationLab/dist/DopplerApplicationLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始报告</td>
+<td><a href="/general-physics-lab/pdf/course-01/%E5%A4%9A%E6%99%AE%E5%8B%92%E6%95%88%E5%BA%94%E7%9A%84%E5%BA%94%E7%94%A8/%E5%A4%9A%E6%99%AE%E5%8B%92%E6%95%88%E5%BA%94%E7%9A%84%E5%BA%94%E7%94%A8-%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到物理量">从记录到物理量</h2>
+<p>5 组静态加载记录、13 次周期；平衡基线 24.90 cm，动态系统质量 103.20 g。静态主平均沿用记录中第 2–5 组的选择。</p>
+<p>核心计算关系为：</p>
+<p>$$
+k_{\mathrm{stat}}=\frac{mg}{\Delta x},\qquad k_{\mathrm{dyn}}=\frac{4\pi^2M}{\bar T^2}.
+$$</p>
+<p>静态比值检查力与伸长，动态周期检查惯性与回复力；带截距回归还能揭示静态基线的影响。</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th style="text-align: right;">计算值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态逐组劲度系数平均</td>
+<td style="text-align: right;">3.6563412</td>
+<td>N/m</td>
+</tr>
+<tr>
+<td>平均周期</td>
+<td style="text-align: right;">0.88307692</td>
+<td>s</td>
+</tr>
+<tr>
+<td>动态劲度系数</td>
+<td style="text-align: right;">5.2244715</td>
+<td>N/m</td>
+</tr>
+</tbody>
+</table>
+<p>动、静态劲度相对差异约 42.89%。正的弹簧有效质量使固定周期下所需劲度增大；核对加载基线、振幅和两种工况，有助于理解差异。模型扫描表示假设弹簧质量的响应。</p>
+<h2 id="沿着图像理解结果">沿着图像理解结果</h2>
+<p><img alt="五组静态力—伸长观测与全组线性拟合诊断" src="/general-physics-lab/experiments/course-01/doppler-application/assets/readme-static_force.png"/></p>
+<p>图 2　五组静态力—伸长观测与全组线性拟合诊断</p>
+<p><img alt="13 次实际周期记录，展示测量次序中的变化" src="/general-physics-lab/experiments/course-01/doppler-application/assets/readme-period_sequence.png"/></p>
+<p>图 3　13 次实际周期记录，展示测量次序中的变化</p>
+<p>完整记录、计算过程与结果讨论见<a href="/general-physics-lab/experiments/course-01/doppler-application/report/report.html">实验报告</a>。图中拟合与模型的物理含义可在 Notebook 中逐步计算。</p>
+<h2 id="在参数变化中继续探索">在参数变化中继续探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数范围与默认值</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>假设弹簧质量滑块</td>
+<td>0–50 g，默认 0 g</td>
+<td>固定观测平均周期，观察加入弹簧三分之一质量后反算劲度的变化。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="/general-physics-lab/experiments/course-01/doppler-application/notebooks/analysis.html">HTML</a> 中操作已有控件；在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerApplicationLab/Notebooks/DopplerApplicationLab.nb">Wolfram</a> 中运行全部单元，可继续修改输入与计算。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-01/doppler-application/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装独立包后，通过包入口打开 Notebook。将仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/DopplerApplicationLab/dist/DopplerApplicationLab-0.1.0.paclet"];
+Needs["DopplerApplicationLab`"];
+DopplerApplicationLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重复周期记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/data/periods.csv">periods.csv</a></td>
+</tr>
+<tr>
+<td>静态加载与位置</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/data/static.csv">static.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/doppler_application.py">doppler_application.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerApplicationLab/Kernel/DopplerApplicationLab.wl">DopplerApplicationLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-application/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-01/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

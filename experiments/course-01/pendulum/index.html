@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>单摆测重力加速度 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-01/pendulum/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-01/pendulum/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-01/pendulum/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-01/index.html">普通物理实验 1</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/pendulum/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/pendulum-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="单摆测重力加速度">单摆测重力加速度</h1>
+<p><strong>用长度和时间测量重力，用残差和摆角理解模型。</strong></p>
+<p>改变摆长、重复计时，将周期平方与有效摆长联系起来，求出重力加速度。再从小角度近似走向非线性单摆，观察摆幅如何改变周期与测量结果。</p>
+<p><a href="/general-physics-lab/simulations/pendulum/">进入虚拟实验</a> · <a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-01/pendulum/notebooks/analysis.html">浏览器交互</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PendulumLab/Notebooks/Pendulum.nb">Wolfram 笔记本</a></p>
+<p><img alt="单摆有效摆长、摆球直径及周期平方拟合的关系" src="/general-physics-lab/experiments/course-01/pendulum/assets/pendulum-overview.svg"/></p>
+<p>图 1　从摆长与计时读数到重力加速度</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作装置、计时、拟合并导出自己的记录</td>
+<td><a href="/general-physics-lab/simulations/pendulum/">单摆虚拟实验</a></td>
+<td>浏览器实时运行；<a href="/general-physics-lab/docs/pendulum-model-evidence.html">模型与文献依据</a></td>
+</tr>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html">完整实验报告</a> · <a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>筛选数据、改变摆角、播放运动</td>
+<td><a href="/general-physics-lab/experiments/course-01/pendulum/notebooks/analysis.html">HTML 交互阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>进行符号推导与原生交互计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PendulumLab/Notebooks/Pendulum.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PendulumLab/dist/PendulumLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-01/%E5%8D%95%E6%91%86%E6%B5%8B%E9%87%8D%E5%8A%9B%E5%8A%A0%E9%80%9F%E5%BA%A6/%E7%89%9B%E9%A1%BF%E7%AC%AC%E4%BA%8C%E8%BF%90%E5%8A%A8%E5%AE%9A%E5%BE%8B%E6%B5%8B%E9%87%8D%E5%8A%9B%E5%8A%A0%E9%80%9F%E5%BA%A6%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从一组读数开始">从一组读数开始</h2>
+<p>实验记录包含 <strong>6 组摆长、每组 3 次计时</strong>，每次计时对应 <strong>20 次全振动</strong>；摆球直径另有 6 次测量。</p>
+<p>取平均直径 $\bar d$ 和平均计时 $\bar t$，得到有效摆长与周期：</p>
+<p>$$
+L'=L+\frac{\bar d}{2},\qquad T=\frac{\bar t}{20}.
+$$</p>
+<p>小角度条件下，周期平方与有效摆长呈线性关系。用含截距模型拟合：</p>
+<p>$$
+T^2=kL'+b,\qquad g=\frac{4\pi^2}{k}.
+$$</p>
+<p>表 1　两种数据处理方法得到的重力加速度</p>
+<table>
+<thead>
+<tr>
+<th>处理方法</th>
+<th style="text-align: right;">$g/(\mathrm{m}/\mathrm{s}^2)$</th>
+<th>计算入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>各组计算后取算术平均</td>
+<td style="text-align: right;">9.797523</td>
+<td><a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html#1-逐组计算重力加速度">报告：逐组计算</a></td>
+</tr>
+<tr>
+<td>含截距线性拟合</td>
+<td style="text-align: right;">9.735218</td>
+<td><a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html#数据处理">报告：数据处理</a></td>
+</tr>
+</tbody>
+</table>
+<p>两种方法对截距项和误差结构的处理不同。对照拟合曲线、残差及测量条件，可以进一步理解结果的差异。</p>
+<h2 id="让拟合与残差一起说话">让拟合与残差一起说话</h2>
+<p><img alt="周期平方与有效摆长的拟合及残差" src="/general-physics-lab/experiments/course-01/pendulum/assets/readme-fit.png"/></p>
+<p>图 2　周期平方与有效摆长的含截距线性拟合及残差；误差条表示重复计时传播得到的 A 类标准不确定度</p>
+<p>Notebook 中可以选择重复计时、暂不纳入某组数据，观察拟合参数与残差如何响应。完整数据表、不确定度定义及结果讨论见<a href="/general-physics-lab/experiments/course-01/pendulum/report/report.html">实验报告</a>。</p>
+<h2 id="把摆角放大观察近似何时发生偏离">把摆角放大，观察近似何时发生偏离</h2>
+<p>理想无阻尼单摆满足</p>
+<p>$$
+\ddot\theta+\frac{g}{L'}\sin\theta=0.
+$$</p>
+<p>运动示例取有效摆长 $L'=1\ \mathrm m$、初始摆角 $20^\circ$、初始角速度为零，观察 10 s 内的运动；重力参数采用实验拟合值。摆角扫描从 $1^\circ$ 延伸至 $60^\circ$，比较非线性周期与小角度近似。</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%">
+<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/assets/readme-trajectory.png"><img alt="非线性单摆与小角度解的摆角比较，以及角速度随时间的变化" src="/general-physics-lab/experiments/course-01/pendulum/assets/readme-trajectory.png" width="410"/></a>
+</td>
+<td align="center" valign="top" width="50%">
+<a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/assets/readme-amplitude-scan.png"><img alt="初始摆角对周期增量与重力估计偏差的影响" src="/general-physics-lab/experiments/course-01/pendulum/assets/readme-amplitude-scan.png" width="410"/></a>
+</td>
+</tr>
+<tr>
+<td align="center" valign="top">
+<strong>图 3　摆角与角速度</strong><br/>
+      比较运动波形与随时间累积的相位差。
+    </td>
+<td align="center" valign="top">
+<strong>图 4　初始摆角扫描</strong><br/>
+      连接周期增量与重力估计偏差。
+    </td>
+</tr>
+</table>
+<h2 id="四个交互探索">四个交互探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>筛选重复计时</td>
+<td>均值、周期与重复性分量的变化</td>
+</tr>
+<tr>
+<td>调整参与拟合的数据组</td>
+<td>斜率、截距、重力估计和残差的变化</td>
+</tr>
+<tr>
+<td>改变摆长与初始摆角，播放或拖动时间</td>
+<td>摆球运动、摆角与角速度的对应关系</td>
+</tr>
+<tr>
+<td>在摆角扫描中移动滑块</td>
+<td>小角度近似的周期偏差及其对重力估计的影响</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="/general-physics-lab/experiments/course-01/pendulum/notebooks/analysis.html">HTML</a> 中直接操作已有控件；在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PendulumLab/Notebooks/Pendulum.nb">Wolfram</a> 中运行全部单元，可继续修改计算参数与模型。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>安装步骤见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-01/pendulum/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 可安装本实验的独立 Paclet，再通过包入口打开 Notebook。将下面的仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/PendulumLab/dist/PendulumLab-0.1.0.paclet"];
+Needs["PendulumLab`"];
+PendulumLab`PLOpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摆长与重复计时</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/data/measurements.csv">measurements.csv</a></td>
+</tr>
+<tr>
+<td>摆球直径</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/data/diameters.csv">diameters.csv</a></td>
+</tr>
+<tr>
+<td>单位、分析参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/pendulum.py">pendulum.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/PendulumLab/Kernel/PendulumLab.wl">PendulumLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="/general-physics-lab/docs/data-and-methods.html#拟合与不确定度">单摆计算方法</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/pendulum/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-01/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>用光学仪器测量放大率和微小长度 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/optical-magnification/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/optical-magnification/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/optical-magnification/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/optical-magnification/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/optical-magnification/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/optical-magnification-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="用光学仪器测量放大率和微小长度">用光学仪器测量放大率和微小长度</h1>
+<p><strong>把看得见的标尺比值，变成测量微小长度的刻度。</strong></p>
+<p>先比较物体与像的标尺长度，测量显微镜和望远镜的放大率；再标定测微目镜每格值，利用同一标定因子计算细丝直径。</p>
+<p><a href="/general-physics-lab/experiments/course-04/optical-magnification/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/optical-magnification/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalMagnificationLab/Notebooks/OpticalMagnificationLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="从放大率测量、目镜标定到细丝直径的长度传递" src="/general-physics-lab/experiments/course-04/optical-magnification/assets/readme-overview.svg"/></p>
+<p>图 1　从放大率测量、目镜标定到细丝直径的长度传递</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/optical-magnification/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/optical-magnification/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览逐次计算表与静态图表</td>
+<td><a href="/general-physics-lab/experiments/course-04/optical-magnification/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalMagnificationLab/Notebooks/OpticalMagnificationLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalMagnificationLab/dist/OpticalMagnificationLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/06_%E5%AE%9E%E9%AA%8C%E5%85%AD_%E7%94%A8%E5%85%89%E5%AD%A6%E4%BB%AA%E5%99%A8%E6%B5%8B%E9%87%8F%E6%94%BE%E5%A4%A7%E7%8E%87%E5%92%8C%E5%BE%AE%E5%B0%8F%E9%95%BF%E5%BA%A6_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>显微镜放大率、望远镜放大率、测微目镜标定和细丝宽度分别记录，每类 <strong>5 次测量</strong>。五次每格值 $k_i=L_i/S_i$ 的均值用于全部细丝宽度。</p>
+<p>核心计算关系为</p>
+<p>$$
+M_m=\frac{l}{l_0},\qquad |M_t|=\frac{l_1}{l_2},\qquad d_i=\bar k s_i.
+$$</p>
+<p>投影放大率由物像长度之比计算；望远镜结果采用绝对值。细丝直径的标定因子为每格长度，因此它对每次宽度测量产生共同的比例影响。</p>
+<p>表 1　两种放大率、目镜每格值与细丝直径</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显微镜投影放大率</td>
+<td style="text-align: right;">$24.988000$</td>
+</tr>
+<tr>
+<td>望远镜放大率绝对值</td>
+<td style="text-align: right;">$4.8925251$</td>
+</tr>
+<tr>
+<td>测微目镜每格值</td>
+<td style="text-align: right;">$0.002549074\ \mathrm{mm}/\text{格}$</td>
+</tr>
+<tr>
+<td>细丝直径均值</td>
+<td style="text-align: right;">$69.181866\ \mu\mathrm m$</td>
+</tr>
+</tbody>
+</table>
+<p>细丝直径的标定与宽度重复性传播分量为 $0.13754\ \mu\mathrm m$，采用两组重复观测独立的条件；标尺校准、像差和边缘定位属于另外的影响因素。</p>
+<h2 id="同一标定刻度下的五次细丝宽度">同一标定刻度下的五次细丝宽度</h2>
+<p><img alt="共用测微目镜标定均值后的五次细丝直径" src="/general-physics-lab/experiments/course-04/optical-magnification/assets/readme-wire-repeat.png"/></p>
+<p>图 2　共用测微目镜标定均值后的五次细丝直径</p>
+<p>图中的直径差别来自细丝宽度读数，共用标定因子将全部结果统一到微米尺度。先对标定求均值、再换算长度，可清楚区分标定重复性与宽度重复性。</p>
+<h2 id="沿着长度传递逐步复算">沿着长度传递逐步复算</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算两种放大率</td>
+<td>分别核对显微镜和望远镜的长度比值</td>
+</tr>
+<tr>
+<td>重算测微目镜标定</td>
+<td>查看每格值及五次均值</td>
+</tr>
+<tr>
+<td>传播标定与宽度重复性</td>
+<td>检查共同标定因子如何进入直径均值</td>
+</tr>
+</tbody>
+</table>
+<p>Notebook 提供静态表格与误差传播。保持物镜倍率和调焦状态一致，是将标定刻度用于细丝测量的实验条件。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalMagnificationLab/Notebooks/OpticalMagnificationLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/optical-magnification/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/OpticalMagnificationLab/dist/OpticalMagnificationLab-0.1.0.paclet"];
+Needs["OpticalMagnificationLab`"];
+OpticalMagnificationLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/data/observations-01.csv">observations-01.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/data/observations-02.csv">observations-02.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/data/observations-03.csv">observations-03.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/data/observations-04.csv">observations-04.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/optical_magnification.py">optical_magnification.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/OpticalMagnificationLab/Kernel/OpticalMagnificationLab.wl">OpticalMagnificationLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/optical-magnification/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

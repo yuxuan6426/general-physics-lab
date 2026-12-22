@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>多普勒应用：模型、参数与验证依据 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/docs/doppler-application-model-evidence.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a></nav><main class="site-content"><h1 id="多普勒应用模型参数与验证依据">多普勒应用：模型、参数与验证依据</h1>
+<h2 id="装置与模型">装置与模型</h2>
+<p>原报告是固定超声发射源、随弹簧振子运动的接收器，保存静态载荷和13个周期；本页沿此配置，不套反射双程或驻波测速。介质静止，向下接近声源为正，$f_{rec}=f_0(1+v/u)$。</p>
+<p>机械位移围绕重力平衡位置，均匀轻弹簧有效质量近似 $M_{eff}=M+m_s/3$：$x=A\cos\omega t$，$\omega=\sqrt{k/M_{eff}}$。固定声源的接收相位由传播距离决定，差相位 $\Delta\phi=2\pi f_0x/u$，其导数给出有向频移。单个实余弦混频信号可能丢失方向，本页直接展示有向频移，不冒称用未给定仪器电路完成解调。</p>
+<p>周期测标选相邻同向峰，动态反演同时列忽略弹簧质量及包含有效质量两式。静态额外质量使位置变化mg/k，位置基线已经包含装置预载。</p>
+<h2 id="参数来源">参数来源</h2>
+<p>表 1　默认情景</p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th style="text-align: right;">默认</th>
+<th>身份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k</td>
+<td style="text-align: right;">5.2 N/m</td>
+<td>独立教学输入，开放3–8</td>
+</tr>
+<tr>
+<td>M</td>
+<td style="text-align: right;">0.1032kg</td>
+<td>原振子组件质量，开放50–200g</td>
+</tr>
+<tr>
+<td>mₛ</td>
+<td style="text-align: right;">0</td>
+<td>教学假设，开放0–50g；原弹簧质量缺失</td>
+</tr>
+<tr>
+<td>振幅</td>
+<td style="text-align: right;">0.03m</td>
+<td>教学输入，开放1–5cm；原实际振幅未记</td>
+</tr>
+<tr>
+<td>载频</td>
+<td style="text-align: right;">40kHz</td>
+<td>教学输入，开放20–60kHz；非原仪器实测</td>
+</tr>
+<tr>
+<td>声速</td>
+<td style="text-align: right;">343m/s</td>
+<td>独立教学声速输入，开放330–350</td>
+</tr>
+<tr>
+<td>静态基线</td>
+<td style="text-align: right;">24.9cm</td>
+<td>原报告记录</td>
+</tr>
+<tr>
+<td>额外砝码</td>
+<td style="text-align: right;">50g</td>
+<td>教学控制，开放10–100g</td>
+</tr>
+<tr>
+<td>静态位置偏移</td>
+<td style="text-align: right;">0</td>
+<td>教学敏感性，开放±5mm</td>
+</tr>
+</tbody>
+</table>
+<p>假定弹簧线弹性、无阻尼、单自由度，接收器始终沿声线。mₛ/3依均匀弹簧近似，没有用该修正解释原动态值较大的成因。原13周期及5静态点独立保留，源第1点剔除状态和全点敏感性并列；原时序、计时器误差限和弹簧质量均缺失。</p>
+<h2 id="验证">验证</h2>
+<p>Python独立DOP853积分振子，利用同向速度零点事件测周期；对移动接收器传播距离的延迟相位数值求导，比较频率和位移速度。Node检查守恒、接收频率单程系数、相位导数、弹簧质量修正方向和静态偏移。结果见 <code>docs/simulation/doppler-application-reference.json</code>。</p>
+<h2 id="全文依据">全文依据</h2>
+<h2 id="多普勒关系全文出处">多普勒关系全文出处</h2>
+<p>宋羽飞、张城、王昊科、何苏红、龚艳春：《对多普勒效应验证实验仪器的改进》，大学物理实验2023，36(2)：91–94。DOI：<a href="https://doi.org/10.14139/j.cnki.cn22-1228.2023.02.020">10.14139/j.cnki.cn22-1228.2023.02.020</a>。全文已核读，重点定位p91式1、p92式2。该式为固定声源、沿连线运动接收器的单程关系，向声源运动速度取正，与本页弹簧接收器有向速度映射；机械回复与弹簧有效质量另从动力学推导。论文改装导轨与角度场景不合入本装置，声速等默认值保留本页参数身份。</p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

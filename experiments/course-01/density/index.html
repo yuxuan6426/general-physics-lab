@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>物质密度的测量 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-01/density/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-01/density/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-01/density/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-01/density/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-01/index.html">普通物理实验 1</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/density/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/density-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="物质密度的测量">物质密度的测量</h1>
+<p><strong>用浮力测固体，用同一容积比较液体。</strong></p>
+<p>空气与水中的称量差给出合金排水量，比重瓶中水与盐水的质量比给出液体密度。共同的称量方法连接两种模型，也让质量误差的传播更直观。</p>
+<p><a href="/general-physics-lab/experiments/course-01/density/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-01/density/notebooks/analysis.html">HTML 阅读与探索</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DensityLab/Notebooks/DensityLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="物质密度的测量：测量、计算与物理解释" src="/general-physics-lab/experiments/course-01/density/assets/readme-overview.svg"/></p>
+<p>图 1　物质密度的测量：测量与计算主线</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录、计算与结论</td>
+<td><a href="/general-physics-lab/experiments/course-01/density/report/report.html">Markdown 报告</a> · <a href="/general-physics-lab/experiments/course-01/density/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表、操作交互控件</td>
+<td><a href="/general-physics-lab/experiments/course-01/density/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步执行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>原生数学排版与 Wolfram 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DensityLab/Notebooks/DensityLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DensityLab/dist/DensityLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始报告</td>
+<td><a href="/general-physics-lab/pdf/course-01/%E7%89%A9%E8%B4%A8%E5%AF%86%E5%BA%A6%E7%9A%84%E6%B5%8B%E9%87%8F/%E7%89%A9%E8%B4%A8%E5%AF%86%E5%BA%A6%E6%B5%8B%E9%87%8F%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到物理量">从记录到物理量</h2>
+<p>合金空气中与浸水称量各 3 次，空瓶、瓶加水、瓶加盐水各 3 次，共 15 个质量读数；温度 21.8 °C，水密度取 0.99779 g/cm³。</p>
+<p>核心计算关系为：</p>
+<p>$$
+\rho_{\mathrm s}=\frac{m\rho_{\mathrm w}}{m-m_{\mathrm s}},\qquad \rho_{\mathrm b}=\rho_{\mathrm w}\frac{m_{\mathrm b}-m_0}{m_{\mathrm w}-m_0}.
+$$</p>
+<p>固体模型把空气质量与水中视质量之差换算为体积；液体模型在相同装液容积下比较净质量。空瓶质量同时进入两个质量差。</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th style="text-align: right;">计算值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合金密度</td>
+<td style="text-align: right;">7.9012275</td>
+<td>g/cm³</td>
+</tr>
+<tr>
+<td>盐水密度</td>
+<td style="text-align: right;">1.0838494</td>
+<td>g/cm³</td>
+</tr>
+<tr>
+<td>比重瓶容积</td>
+<td style="text-align: right;">16.035438</td>
+<td>cm³</td>
+</tr>
+</tbody>
+</table>
+<p>合金密度约 7.90123 g/cm³，盐水约 1.083849 g/cm³。报告同时给出重复性分量，以及采用 0.01 g 假设误差限的条件预算；水密度、温度和称量系统修正可进一步纳入预算。</p>
+<h2 id="沿着图像理解结果">沿着图像理解结果</h2>
+<p><img alt="三次实际称量代入浮力模型得到的合金密度" src="/general-physics-lab/experiments/course-01/density/assets/readme-solid_repeat.png"/></p>
+<p>图 2　三次实际称量代入浮力模型得到的合金密度</p>
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/assets/readme-liquid_repeat.png"><img alt="三次实际称量代入同容积模型得到的盐水密度" src="/general-physics-lab/experiments/course-01/density/assets/readme-liquid_repeat.png" width="410"/></a></td>
+<td align="center" valign="top" width="50%"><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/assets/readme-apparent_bias.png"><img alt="固定其余均值后，假设水中视质量偏移对合金密度的模型响应" src="/general-physics-lab/experiments/course-01/density/assets/readme-apparent_bias.png" width="410"/></a></td>
+</tr>
+<tr>
+<td align="center" valign="top">图 3　三次实际称量代入同容积模型得到的盐水密度</td>
+<td align="center" valign="top">图 4　固定其余均值后，假设水中视质量偏移对合金密度的模型响应</td>
+</tr>
+</table>
+<p>完整记录、计算过程与结果讨论见<a href="/general-physics-lab/experiments/course-01/density/report/report.html">实验报告</a>。图中拟合与模型的物理含义可在 Notebook 中逐步计算。</p>
+<h2 id="在参数变化中继续探索">在参数变化中继续探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数范围与默认值</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视质量偏移滑块</td>
+<td>−0.05 至 0.05 g，默认 0 g</td>
+<td>观察水中视质量变化时密度的响应，联系气泡和附加浮力的偏差方向。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="/general-physics-lab/experiments/course-01/density/notebooks/analysis.html">HTML</a> 中操作已有控件；在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DensityLab/Notebooks/DensityLab.nb">Wolfram</a> 中运行全部单元，可继续修改输入与计算。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-01/density/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装独立包后，通过包入口打开 Notebook。将仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/DensityLab/dist/DensityLab-0.1.0.paclet"];
+Needs["DensityLab`"];
+DensityLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比重瓶称量记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/data/liquid.csv">liquid.csv</a></td>
+</tr>
+<tr>
+<td>合金空气与浸水称量</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/data/solid.csv">solid.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/density.py">density.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DensityLab/Kernel/DensityLab.wl">DensityLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/density/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-01/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

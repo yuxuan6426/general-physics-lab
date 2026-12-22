@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>分光计的调节与使用 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-04/spectrometer/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-04/spectrometer/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-04/spectrometer/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-04/spectrometer/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-04/index.html">普通物理实验 4</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/spectrometer/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/spectrometer-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="分光计的调节与使用">分光计的调节与使用</h1>
+<p><strong>先让光轴与转轴各就其位，再用双游标读出光线的转向。</strong></p>
+<p>望远镜自准直、平行光管出射平行光、载物台调平，是角度测量的三个准备环节。以五组双游标记录为线索，从度分读数走到偏向角及重复性分析。</p>
+<p><a href="/general-physics-lab/experiments/course-04/spectrometer/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-04/spectrometer/notebooks/analysis.html">HTML 阅读版</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SpectrometerLab/Notebooks/SpectrometerLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="分光计从光路调节到双游标角度测量的流程；首步表示理想对准状态" src="/general-physics-lab/experiments/course-04/spectrometer/assets/readme-overview.svg"/></p>
+<p>图 1　分光计从光路调节到双游标角度测量的流程；首步表示理想对准状态</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、测量记录和实验结论</td>
+<td><a href="/general-physics-lab/experiments/course-04/spectrometer/report/report.html">Markdown 实验报告</a> · <a href="/general-physics-lab/experiments/course-04/spectrometer/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或本地浏览器</td>
+</tr>
+<tr>
+<td>浏览逐次计算表与静态图表</td>
+<td><a href="/general-physics-lab/experiments/course-04/spectrometer/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步运行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>运行原生公式与计算图表</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SpectrometerLab/Notebooks/SpectrometerLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SpectrometerLab/dist/SpectrometerLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始实验报告</td>
+<td><a href="/general-physics-lab/pdf/course-04/01_%E5%AE%9E%E9%AA%8C%E4%B8%80_%E5%88%86%E5%85%89%E8%AE%A1%E7%9A%84%E8%B0%83%E8%8A%82%E4%B8%8E%E4%BD%BF%E7%94%A8_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从读数到物理量">从读数到物理量</h2>
+<p>记录包含 3 项调节与检验结果，以及 <strong>5 组偏向角测量</strong>。每组分别读取入射方向和偏折方向的左右游标；角度按度、分录入，运算时保留半分读数。</p>
+<p>核心计算关系为</p>
+<p>$$
+\delta_i=\frac{\Delta\theta_{1i}+\Delta\theta_{2i}}{2},\qquad \bar\delta=\frac{1}{5}\sum_{i=1}^{5}\delta_i.
+$$</p>
+<p>其中两项角差采用模 $360^\circ$ 的圆周最短差。先求同一游标转过的角度，再对两游标平均，可减小刻度盘偏心影响。</p>
+<p>表 1　双游标偏向角均值与标准分量</p>
+<table>
+<thead>
+<tr>
+<th>物理量或指标</th>
+<th style="text-align: right;">计算结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偏向角均值</td>
+<td style="text-align: right;">$43.261667^\circ$</td>
+</tr>
+<tr>
+<td>角度均值A类分量</td>
+<td style="text-align: right;">$0.30000^\prime$</td>
+</tr>
+<tr>
+<td>两分量合成标准不确定度</td>
+<td style="text-align: right;">$0.65064^\prime$</td>
+</tr>
+</tbody>
+</table>
+<p>合成标准分量采用最终角度误差限 $1^\prime$ 的均匀分布约定，与五次均值的 A 类分量独立合成。校准误差与光路调整质量另由仪器和操作条件判断。</p>
+<h2 id="在五次读数之间看重复性">在五次读数之间看重复性</h2>
+<p><img alt="五次双游标偏向角；各点由同组入射与偏折方向读数计算" src="/general-physics-lab/experiments/course-04/spectrometer/assets/readme-angle-repeat.png"/></p>
+<p>图 2　五次双游标偏向角；各点由同组入射与偏折方向读数计算</p>
+<p>五次结果集中在约 $43.25^\circ$ 至 $43.275^\circ$ 之间。将原始游标角差与最终偏向角并列阅读，可以区分两游标的不一致和测量次数之间的离散。</p>
+<h2 id="逐组复算与跨零角差">逐组复算与跨零角差</h2>
+<table>
+<thead>
+<tr>
+<th>操作或计算</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复算五组游标角差</td>
+<td>逐组比较左右游标，再对照平均后的偏向角</td>
+</tr>
+<tr>
+<td>检查圆周角差</td>
+<td>在代码中核查跨零处理和度分到小数度的转换</td>
+</tr>
+<tr>
+<td>查看重复性分量</td>
+<td>用未修约结果计算均值与 A 类标准分量</td>
+</tr>
+</tbody>
+</table>
+<p>本实验的 Notebook 以静态表格和计算输出展开调节记录、角差处理与误差分量。修改规范输入后重新运行全部单元，即可更新结果。</p>
+<p>在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SpectrometerLab/Notebooks/SpectrometerLab.nb">Wolfram</a> 中从头运行，可沿报告章节查看数据读取、公式代入、计算输出与结果讨论。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动本实验的 Jupyter Notebook：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-04/spectrometer/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装包包含数据与 Notebook。将仓库路径改为本机路径后运行：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/SpectrometerLab/dist/SpectrometerLab-0.1.0.paclet"];
+Needs["SpectrometerLab`"];
+SpectrometerLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范观测数据</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/data/observations-01.csv">observations-01.csv</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/data/observations-02.csv">observations-02.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 计算模块</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/spectrometer.py">spectrometer.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 包实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/SpectrometerLab/Kernel/SpectrometerLab.wl">SpectrometerLab.wl</a></td>
+</tr>
+<tr>
+<td>完整计算结果</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/results/python.json">python.json</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-04/spectrometer/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-04/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>

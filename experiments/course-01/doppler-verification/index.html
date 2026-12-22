@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>多普勒效应的验证 · 普通物理实验</title><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://yuxuan6426.github.io/general-physics-lab/experiments/course-01/doppler-verification/index.html" rel="canonical"/><link href="/general-physics-lab/assets/site.css" rel="stylesheet"/><link href="/general-physics-lab/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},messageStyle:"none"});</script><script src="/general-physics-lab/vendor/mathjax-2.7.7/MathJax.js?config=TeX-AMS_CHTML-full,Safe"></script></head><body><nav aria-label="站点导航" class="site-nav"><a class="site-brand" href="/general-physics-lab/index.html">普通物理实验</a><a href="https://yuxuan6426.github.io/general-physics-lab/guide/">复算导览</a><a href="/general-physics-lab/index.html">首页</a><a href="/general-physics-lab/experiments/index.html">课程</a><a href="/general-physics-lab/simulations/index.html">虚拟实验</a><a href="/general-physics-lab/docs/experiment-index.html">实验检索</a><a href="/general-physics-lab/docs/usage.html">使用指南</a><a href="/general-physics-lab/licensing.html">许可与来源</a><a href="https://github.com/yuxuan6426/general-physics-lab">GitHub</a><a href="/general-physics-lab/experiments/course-01/doppler-verification/index.html">实验入口</a><a href="/general-physics-lab/experiments/course-01/doppler-verification/report/report.html">报告</a><a href="/general-physics-lab/experiments/course-01/doppler-verification/notebooks/analysis.html">交互计算</a></nav><main class="site-content"><p><a href="/general-physics-lab/experiments/course-01/index.html">普通物理实验 1</a> · <a href="/general-physics-lab/index.html">项目首页</a> · <a href="/general-physics-lab/docs/usage.html">使用指南</a></p>
+<!-- virtual-laboratory-entry -->
+<p><a href="/general-physics-lab/simulations/doppler-verification/">在线虚拟实验</a> · <a href="/general-physics-lab/docs/doppler-verification-model-evidence.html">模型依据与参数来源</a></p>
+<h1 id="多普勒效应的验证">多普勒效应的验证</h1>
+<p><strong>让运动改变频率，从频率的斜率读出声速。</strong></p>
+<p>固定超声声源，让接收器沿导轨接近声源。把同步记录的速度与频率画在一起，用线性回归连接多普勒频移和空气声速。</p>
+<p><a href="/general-physics-lab/experiments/course-01/doppler-verification/report/report.html">读实验报告</a> · <a href="/general-physics-lab/experiments/course-01/doppler-verification/notebooks/analysis.html">HTML 阅读与探索</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-verification/notebooks/analysis.ipynb">Python 笔记本</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerVerificationLab/Notebooks/DopplerVerificationLab.nb">Wolfram 笔记本</a></p>
+<p><img alt="多普勒效应的验证：测量、计算与物理解释" src="/general-physics-lab/experiments/course-01/doppler-verification/assets/readme-overview.svg"/></p>
+<p>图 1　多普勒效应的验证：测量与计算主线</p>
+<h2 id="选择你的入口">选择你的入口</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>入口</th>
+<th>打开方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阅读原理、记录、计算与结论</td>
+<td><a href="/general-physics-lab/experiments/course-01/doppler-verification/report/report.html">Markdown 报告</a> · <a href="/general-physics-lab/experiments/course-01/doppler-verification/report/report.html">排版阅读版</a></td>
+<td>GitHub、Markdown 阅读器或浏览器</td>
+</tr>
+<tr>
+<td>浏览计算图表、操作交互控件</td>
+<td><a href="/general-physics-lab/experiments/course-01/doppler-verification/notebooks/analysis.html">HTML 阅读版</a></td>
+<td>直接在线打开，也可下载到本机</td>
+</tr>
+<tr>
+<td>逐步执行和修改 Python 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-verification/notebooks/analysis.ipynb">Jupyter Notebook</a></td>
+<td>JupyterLab 或 VS Code</td>
+</tr>
+<tr>
+<td>原生数学排版与 Wolfram 计算</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerVerificationLab/Notebooks/DopplerVerificationLab.nb">Wolfram Notebook</a> · <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerVerificationLab/dist/DopplerVerificationLab-0.1.0.paclet">Paclet 安装包</a></td>
+<td>Wolfram 前端</td>
+</tr>
+<tr>
+<td>对照原始报告</td>
+<td><a href="/general-physics-lab/pdf/course-01/%E5%A4%9A%E6%99%AE%E5%8B%92%E6%95%88%E5%BA%94%E7%9A%84%E9%AA%8C%E8%AF%81/%E5%A4%9A%E6%99%AE%E5%8B%92%E6%95%88%E5%BA%94%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.pdf">源报告 PDF</a></td>
+<td>GitHub 或 PDF 阅读器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="从记录到物理量">从记录到物理量</h2>
+<p>5 组接收器速度与频率，速度范围 0.46–1.27 m/s；声源频率 40002 Hz，环境温度 23.1 °C。</p>
+<p>核心计算关系为：</p>
+<p>$$
+f=f_0\left(1+\frac{v}{u}\right)=B+kv,\qquad u_{\mathrm{exp}}=\frac{f_0}{k}.
+$$</p>
+<p>正速度表示接近声源。固定声源模型预期频率随接收器速度线性增大，斜率连接发射频率与传播速度。</p>
+<p>表 1　关键计算结果</p>
+<table>
+<thead>
+<tr>
+<th>物理量</th>
+<th style="text-align: right;">计算值</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验声速</td>
+<td style="text-align: right;">340.74148</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>温度模型声速</td>
+<td style="text-align: right;">345.18078</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>声速相对差异</td>
+<td style="text-align: right;">1.2860796</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>实验声速与温度模型相差约 1.29%。回归标准误描述五点的线性离散；测速、频率基准、温度和湿度是进一步比较时的测量条件。</p>
+<h2 id="沿着图像理解结果">沿着图像理解结果</h2>
+<p><img alt="五组速度—频率观测及带截距线性拟合；残差用于检查线性关系" src="/general-physics-lab/experiments/course-01/doppler-verification/assets/readme-doppler_fit.png"/></p>
+<p>图 2　五组速度—频率观测及带截距线性拟合；残差用于检查线性关系</p>
+<p>完整记录、计算过程与结果讨论见<a href="/general-physics-lab/experiments/course-01/doppler-verification/report/report.html">实验报告</a>。图中拟合与模型的物理含义可在 Notebook 中逐步计算。</p>
+<h2 id="在参数变化中继续探索">在参数变化中继续探索</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>参数范围与默认值</th>
+<th>观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接收器速度滑块</td>
+<td>−1.5 至 1.5 m/s，默认 0</td>
+<td>观察接近与远离时的频移，以及静止时恢复发射频率。</td>
+</tr>
+</tbody>
+</table>
+<p>在 <a href="/general-physics-lab/experiments/course-01/doppler-verification/notebooks/analysis.html">HTML</a> 中操作已有控件；在 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-verification/notebooks/analysis.ipynb">Jupyter</a> 或 <a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerVerificationLab/Notebooks/DopplerVerificationLab.nb">Wolfram</a> 中运行全部单元，可继续修改输入与计算。</p>
+<h2 id="在本机打开">在本机打开</h2>
+<p>环境安装见<a href="/general-physics-lab/docs/usage.html">使用指南</a>。在仓库根目录启动：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m jupyterlab experiments/course-01/doppler-verification/notebooks/analysis.ipynb
+</code></pre>
+<p>Wolfram 安装独立包后，通过包入口打开 Notebook。将仓库路径改为本机路径：</p>
+<pre><code class="language-wolfram">PacletInstall["D:/general-physics-lab/notebook/paclets/DopplerVerificationLab/dist/DopplerVerificationLab-0.1.0.paclet"];
+Needs["DopplerVerificationLab`"];
+DopplerVerificationLab`OpenNotebook[]
+</code></pre>
+<h2 id="数据与计算实现">数据与计算实现</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度与频率记录</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-verification/data/observations.csv">observations.csv</a></td>
+</tr>
+<tr>
+<td>单位、参数与模型条件</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-verification/experiment.json">experiment.json</a></td>
+</tr>
+<tr>
+<td>Python 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/doppler_verification.py">doppler_verification.py</a></td>
+</tr>
+<tr>
+<td>Wolfram 实现</td>
+<td><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/notebook/paclets/DopplerVerificationLab/Kernel/DopplerVerificationLab.wl">DopplerVerificationLab.wl</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/yuxuan6426/general-physics-lab/blob/main/experiments/course-01/doppler-verification/data/provenance.json">数据来源</a> · <a href="/general-physics-lab/experiments/course-01/index.html">返回课程目录</a></p></main><footer class="site-footer"><span>淮南师范学院 · 普通物理实验</span><a href="/general-physics-lab/licensing.html">许可与素材来源</a><a href="/general-physics-lab/third-party-notices.html">第三方声明</a><a href="/general-physics-lab/llms.txt">Agent 导览</a></footer></body></html>
