@@ -1,0 +1,27 @@
+{
+  "repository": "yuxuan6426/general-physics-lab",
+  "homepage": "https://yuxuan6426.github.io/general-physics-lab/",
+  "description": "普通物理实验 | General Physics Lab：45 个实验的独立报告、Python/Jupyter 与 Wolfram 计算笔记本、共享数据和 Paclet。",
+  "topics": [
+    "computational-physics",
+    "electromagnetism",
+    "experimental-data",
+    "general-physics",
+    "jupyter-notebook",
+    "mathematica",
+    "measurement-uncertainty",
+    "mechanics",
+    "optics",
+    "paclet",
+    "physics",
+    "physics-education",
+    "reproducible-research",
+    "thermodynamics",
+    "virtual-laboratory",
+    "wolfram-language",
+    "data-analysis",
+    "virtual-lab",
+    "pendulum",
+    "experimental-physics"
+  ]
+}

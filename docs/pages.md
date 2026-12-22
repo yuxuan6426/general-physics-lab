@@ -46,9 +46,12 @@ python -m http.server 8000 --bind 127.0.0.1 --directory .build/pages/preview
 
 ## GitHub Pages 工作流
 
-[Pages workflow](../.github/workflows/pages.yml) 在 `main` 更新或手动触发时执行：安装依赖 → 测试与文档同步检查 → 构建 → 站点检查 → 上传 Pages 产物 → 部署。仓库 Settings → Pages 的构建来源设为 **GitHub Actions**。
+[核验工作流](../.github/workflows/pages.yml) 在 `main` 更新或手动触发时安装依赖，检查数值、目录和文档，构建阅读站并将检查结果保存为 `pages-validation`。站点由独立的 [gh-pages 分支](https://github.com/yuxuan6426/general-physics-lab/tree/gh-pages) 根目录发布。在 GitHub Settings 的 Pages 中选择 **Deploy from a branch → gh-pages → /(root)**。更新开发分支只运行检查。
 
-构建失败在对应步骤报告错误并返回非零状态。核验记录作为 `pages-validation` 工作流产物保存，部署地址由 `github-pages` 环境记录。Python/Wolfram 的完整重算流程见[复现指南](agent-reproduction.md)。
+1. 在开发分支执行上面的构建与校验命令。确认 45 项实验、57 份 PDF、数学资源和本地链接均通过。阅读站的导航同时指向独立导览，离线预览阅读站时需要带上导览目录或联网打开。
+2. 在另一个工作目录检出最新 `gh-pages`。只同步本次生成的阅读站文件，排除本地构建标记 `.pages-generated`。保留已有 `guide/`、`.nojekyll` 和分支历史。不要用空目录覆盖线上树。比较新旧清单，单独审查失效链接和删除项。
+3. [复算导览](https://yuxuan6426.github.io/general-physics-lab/guide/) 在该分支独立维护。更新 `guide/course.js` 的课程和计时数据时，核对 `docs/experiments.json`、仿真登记表和单摆 CSV。把 `agent.json` 的任务与 `guide/entries.js` 对齐。保留数据来源提交号和许可。通过首页进入导览，检查中英文、两种重力加速度估计、CSV 导出及实验链接。
+4. 只提交审阅后的静态文件。发布后核对 Pages 的来源分支、构建提交号和实际网址。抽查报告、交互和虚拟实验，确认导览可以回到课程。Python/Wolfram 的完整重算流程见[复现指南](agent-reproduction.md)。
 
 ## 虚拟实验目录
 

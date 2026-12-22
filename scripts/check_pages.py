@@ -58,6 +58,29 @@ def check(site):
         if original.count('Plotly.newPlot')!=published.count('Plotly.newPlot'):errors.append([source['path'],'Plotly initialization count'])
     for rel,digest in manifest['copied_source_files'].items():
         if sha(site/rel)!=digest:errors.append([rel,'copied resource hash'])
+    linked_files=manifest.get('published_markdown',{})
+    for rel,info in linked_files.items():
+        if sha(ROOT/rel)!=info['source_sha256'] or sha(site/rel)!=info['site_sha256']:
+            errors.append([rel,'linked Markdown changed'])
+        text=(site/rel).read_text(encoding='utf-8')
+        for link in info['links']:
+            u=urlsplit(link['url'])
+            parts=unquote(u.path).split('/',5)
+            if (u.scheme!='https' or u.netloc!='github.com' or len(parts)!=6
+                    or parts[1:3]!=['yuxuan6426','general-physics-lab'] or parts[3] not in ('blob','tree')
+                    or parts[4]!='main' or link['url'] not in text):
+                errors.append([rel,'invalid repository target',link['url']])
+                continue
+            source=(ROOT/parts[5]).resolve()
+            if not source.is_relative_to(ROOT) or not source.exists():
+                errors.append([rel,'missing source',link['url']])
+        for target in re.findall(r'\]\(([^)\s]+)\)',text):
+            parsed=urlsplit(target)
+            if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith('/'):
+                continue
+            dest=((site/rel).parent/unquote(parsed.path)).resolve()
+            if not dest.is_relative_to(site) or not (dest.is_file() or (dest/'index.html').is_file()):
+                errors.append([rel,'unresolved Markdown path',target])
     vendor=json.loads((site/'vendor/manifest.json').read_text(encoding='utf-8'))
     for f in vendor['files']:
         p=site/'vendor'/f['path']
@@ -106,7 +129,7 @@ def check(site):
     if len(pdfs)!=57:errors.append(['pdf','expected 57',len(pdfs)])
     sitemap=ElementTree.parse(site/'sitemap.xml');locs=sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
     if len(locs)!=len(pages):errors.append(['sitemap','page count'])
-    record={'status':'passed'if not errors else 'failed','experiments':len(registry),'html_pages':len(pages),'pdfs':len(pdfs),'local_links':local_links,'vendor_files':len(vendor['files']),'plot_math_labels':len(declared),'bytes':size,'errors':errors}
+    record={'status':'passed'if not errors else 'failed','experiments':len(registry),'markdown_links':sum(len(f['links']) for f in linked_files.values()),'html_pages':len(pages),'pdfs':len(pdfs),'local_links':local_links,'vendor_files':len(vendor['files']),'plot_math_labels':len(declared),'bytes':size,'errors':errors}
     return record
 
 def main():

@@ -4,6 +4,41 @@
 
 # 普通物理实验 · General Physics Lab
 
+<!-- repository-guide -->
+[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/general-physics-lab/guide/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="从计时到拟合 · T²  =  aL′ + b">
+</picture>
+
+## 同一组单摆计时，为什么会算出两个 g？
+
+把 18 次计时换成周期，比较逐组平均与直线拟合。再从 45 个实验里查找报告、计算笔记和虚拟实验。
+
+1. [打开单摆工作表](https://yuxuan6426.github.io/general-physics-lab/guide/#bench)，切换摆球半径修正，观察哪种估计会改变。
+2. 核对[报告中的两种算法](experiments/course-01/pendulum/report/report.md)和[原始计时](experiments/course-01/pendulum/data/measurements.csv)。
+3. [按课程找实验](https://yuxuan6426.github.io/general-physics-lab/guide/#catalog)，打开报告、笔记本或虚拟实验。完整实验索引仍使用 [agent_catalog.py](docs/agent-guide.md)。
+
+单独使用 Wolfram Paclet 时，请从[仓库根目录的第三方声明](THIRD_PARTY_NOTICES.md)查看资料清单和组件许可。各包内的声明与根目录原件一致，五处来源路径以仓库根目录为起点。
+
+## 交给 AI 助手
+
+> 使用 https://github.com/yuxuan6426/general-physics-lab 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `python scripts/reuse.py show gravity-fit`。用单摆 CSV 复算两种 g。给出斜率、截距，并说明所有摆长同时减去 1 cm 会发生什么。附上命令、源文件和行号，标明未核实项。引用时附实验 ID、指标键、单位、条件、路径和提交号。分清实测、模型和假设改动，保留原稿。
+
+本地检索仅需 Python 3.11+，无需联网。
+
+```sh
+python scripts/reuse.py list
+python scripts/reuse.py show gravity-fit
+python scripts/agent_catalog.py show course-01/pendulum --json
+```
+
+原数据约为 9.797523 和 9.735218 m/s²。平移长度轴不改变含截距拟合的斜率。 [查看源文件](https://github.com/yuxuan6426/general-physics-lab/blob/main/src/physicslab/experiments/pendulum.py#L92)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+<!-- /repository-guide -->
+
 **从实验记录出发，把数据处理、物理模型与计算过程放在一起。**
 
 这里整理了淮南师范学院四门普通物理实验课程的 **45 个实验**。每个实验都有一份完整报告，以及 Python 和 Wolfram 两种实现的计算笔记本：先理解实验，再复算结果，最后通过参数变化观察模型的适用范围。
@@ -35,12 +70,10 @@
 
 课程目录提供每个实验的**在线报告、HTML、Python、Wolfram 和源报告 PDF**直达链接。
 
-|课程入口|实验数|主要内容|可以先看|
-|---|---:|---|---|
-|[普通物理实验 1](experiments/course-01/README.md)|8|运动规律、碰撞、密度与热量测量|[单摆测重力加速度](experiments/course-01/pendulum/README.md)|
-|[普通物理实验 2](experiments/course-02/README.md)|10|材料性质、振动与波、传热与流体|[弦振动](experiments/course-02/string-vibration/README.md)|
-|[普通物理实验 3](experiments/course-03/README.md)|13|电路、电磁场、传感器与测量仪器|[RLC 串联谐振](experiments/course-03/rlc-resonance/README.md)|
-|[普通物理实验 4](experiments/course-04/README.md)|14|折射、干涉、衍射、偏振与成像|[单缝衍射](experiments/course-04/single-slit-diffraction/README.md)|
+- **[普通物理实验 1](experiments/course-01/README.md)** · 8 项实验。运动规律、碰撞、密度与热量测量。先看[单摆测重力加速度](experiments/course-01/pendulum/README.md)。
+- **[普通物理实验 2](experiments/course-02/README.md)** · 10 项实验。材料性质、振动与波、传热与流体。先看[弦振动](experiments/course-02/string-vibration/README.md)。
+- **[普通物理实验 3](experiments/course-03/README.md)** · 13 项实验。电路、电磁场、传感器与测量仪器。先看[RLC 串联谐振](experiments/course-03/rlc-resonance/README.md)。
+- **[普通物理实验 4](experiments/course-04/README.md)** · 14 项实验。折射、干涉、衍射、偏振与成像。先看[单缝衍射](experiments/course-04/single-slit-diffraction/README.md)。
 
 ## 从三个实验开始
 

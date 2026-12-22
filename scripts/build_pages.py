@@ -105,6 +105,9 @@ class Builder:
         parsed=urlsplit(target)
         site=urlsplit(self.base_url)
         if parsed.scheme in ('https','http') and parsed.netloc==site.netloc and (parsed.path==site.path or parsed.path.startswith(site.path+'/')):
+            # The interactive guide is maintained separately in the publication branch.
+            if parsed.path==site.path+'/guide/':
+                return target
             return (parsed.path if parsed.path!=site.path else parsed.path+'/')+('?' + parsed.query if parsed.query else '')+('#'+parsed.fragment if parsed.fragment else '')
         if parsed.scheme or parsed.netloc or not parsed.path:return target
         if parsed.path.startswith(self.prefix+'/') and self.prefix:return target
@@ -117,7 +120,7 @@ class Builder:
         if image:return self.url(self.asset(path))+query+fragment
         if relative.startswith('pdf/') and path.suffix.lower()=='.pdf':self.copy(path);return self.url(relative)+fragment
         if relative.startswith('docs/') and path.suffix.lower() in {'.json','.csv','.txt'}:self.copy(path);return self.url(relative)+fragment
-        if relative in {'llms.txt','llm.txt','llms-full.txt','CITATION.cff','codemeta.json','LICENSE'}:self.copy(path);return self.url(relative)+fragment
+        if relative in {'agent.json','llms.txt','llm.txt','llms-full.txt','CITATION.cff','codemeta.json','LICENSE'}:self.copy(path);return self.url(relative)+fragment
         if relative.startswith('LICENSES/') and path.is_file():self.copy(path);return self.url(relative)+fragment
         if path.is_dir():return REPOSITORY+'/tree/main/'+quote(relative,safe='/')+fragment
         if not path.is_file():raise FileNotFoundError((source,target))
@@ -125,6 +128,7 @@ class Builder:
     def chrome(self,destination,experiment=None):
         links=[('首页','index.html'),('课程','experiments/index.html'),('虚拟实验','simulations/index.html' if self.has_simulation_registry else SIMULATION+'/index.html'),('实验检索','docs/experiment-index.html'),('使用指南','docs/usage.html'),('许可与来源','licensing.html'),('GitHub',None)]
         nav='<nav class="site-nav" aria-label="站点导航"><a class="site-brand" href="'+self.url('index.html')+'">普通物理实验</a>'
+        nav+='<a href="'+html.escape(self.canonical('guide/'),quote=True)+'">复算导览</a>'
         nav+=''.join('<a href="'+(REPOSITORY if p is None else self.url(p))+'">'+label+'</a>' for label,p in links)
         if experiment:
             base='experiments/'+experiment['id']+'/'
@@ -214,6 +218,13 @@ class Builder:
         self.write(destination,str(soup));self.pages.append(destination)
     def markdown_page(self,path,destination,title=None):
         text=path.read_text(encoding='utf-8')
+        if path==self.root/'README.md' and '<!-- repository-guide -->' in text:
+            prefix,_,body=text.partition('<!-- repository-guide -->')
+            _,end,suffix=body.partition('<!-- /repository-guide -->')
+            if not end:
+                raise ValueError('Unclosed repository guide')
+            text=(prefix+'[用 18 次计时复算单摆]('+self.canonical('guide/')+') · '
+                  '修改一条读数，比较逐组平均和直线拟合，再从 45 个实验里找自己的问题。'+suffix)
         title=title or next((l.lstrip('# ').strip()for l in text.splitlines()if l.startswith('# ')),path.stem)
         if self.has_simulation_registry and path==self.root/'simulations/README.md':
             sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -228,6 +239,44 @@ class Builder:
         for i,value in enumerate(math):rendered=rendered.replace('PHYSICSLABMATHPLACEHOLDER'+str(i)+'END',html.escape(value,quote=False))
         exp=next((e for e in self.entries if path==self.root/'experiments'/e['id']/'README.md'),None)
         self.transform(rendered,path,destination,title,exp)
+    def link_published_markdown(self):
+        """Retain local targets when present. Link source-only files back to GitHub."""
+        published={}
+        pattern=re.compile(r'(?P<label>!?\[[^\]\n]*\]\()(?P<url>[^)\s]+)(?=\))')
+        for rel in sorted(self.copied):
+            if not rel.endswith('.md'):
+                continue
+            source=self.root/rel
+            site=self.output/rel
+            replacements=[]
+            def link_for(match):
+                target=match['url']
+                u=urlsplit(target)
+                if u.scheme or u.netloc or not u.path or u.path.startswith('/'):
+                    return match[0]
+                path=unquote(u.path)
+                copy=(site.parent/path).resolve()
+                if not copy.is_relative_to(self.output):
+                    raise ValueError('Markdown link escapes the site '+target)
+                if copy.is_file() or (copy/'index.html').is_file():
+                    return match[0]
+                original=(source.parent/path).resolve()
+                if not original.is_relative_to(self.root) or not original.exists():
+                    raise ValueError('Missing Markdown source '+target)
+                branch='/tree/main/' if original.is_dir() else '/blob/main/'
+                remote=REPOSITORY+branch+quote(original.relative_to(self.root).as_posix(),safe='/')
+                if u.query:
+                    remote+='?'+u.query
+                if u.fragment:
+                    remote+='#'+u.fragment
+                replacements.append({'relative':target,'url':remote})
+                return match['label']+remote
+            text=pattern.sub(link_for,source.read_text(encoding='utf-8'))
+            if replacements:
+                self.write(rel,text)
+                published[rel]={'source_sha256':self.copied.pop(rel),'site_sha256':sha(site),'links':replacements}
+        return published
+
     def build(self):
         required=['README.md','LICENSING.md','THIRD_PARTY_NOTICES.md','site/vendor/manifest.json','site/assets/site.css']
         for p in required:
@@ -258,7 +307,7 @@ class Builder:
                 self.transform(p.read_text(encoding='utf-8'),p,rel,e['title']+' · '+label,e,notebook=True)
         courses='\n'.join(f'- [普通物理实验 {i}](course-{i:02}/README.md)'for i in range(1,5))
         self.transform(markdown.markdown('# 按课程阅读\n\n'+courses),self.root/'experiments/README.md','experiments/index.html','课程目录')
-        for name in ['llms.txt','llm.txt','llms-full.txt','AGENTS.md','CITATION.cff','codemeta.json','LICENSE']:
+        for name in ['agent.json','llms.txt','llm.txt','llms-full.txt','AGENTS.md','CITATION.cff','codemeta.json','LICENSE']:
             if (self.root/name).is_file():self.copy(self.root/name)
         for folder,patterns in [('docs',['*.md','*.json','*.txt','schemas/*.json']),('pdf',['**/*.pdf','manifest.csv','verification.json']),('LICENSES',['**/*'])]:
             for pattern in patterns:
@@ -283,9 +332,10 @@ class Builder:
         self.write('.nojekyll','')
         sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+html.escape(self.canonical(p))+'</loc></url>\n'for p in sorted(self.pages))+'</urlset>\n'
         self.write('sitemap.xml',sitemap);self.write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+self.base_url+'/sitemap.xml\n')
+        published_markdown=self.link_published_markdown()
         size=sum(p.stat().st_size for p in self.output.rglob('*')if p.is_file())
         if size>=1_000_000_000:raise ValueError('Pages site exceeds 1GB')
-        record={'status':'built','base_url':self.base_url,'experiment_count':len(self.entries),'html_pages':len(self.pages),'pdf_count':len(list((self.output/'pdf').rglob('*.pdf'))),'bytes':size,'copied_source_files':self.copied,'source_html':self.source_html,'pages':sorted(self.pages),'vendor_files':len(vendor_files),'plot_math_labels':self.plot_math_labels,'simulations':[{'experiment_id':e['experiment_id'],'page':e['resources']['simulation_html'],'resources':e['resources']} for e in self.simulation_entries]}
+        record={'status':'built','base_url':self.base_url,'experiment_count':len(self.entries),'html_pages':len(self.pages),'pdf_count':len(list((self.output/'pdf').rglob('*.pdf'))),'bytes':size,'copied_source_files':self.copied,'published_markdown':published_markdown,'source_html':self.source_html,'pages':sorted(self.pages),'vendor_files':len(vendor_files),'plot_math_labels':self.plot_math_labels,'simulations':[{'experiment_id':e['experiment_id'],'page':e['resources']['simulation_html'],'resources':e['resources']} for e in self.simulation_entries]}
         self.write('build-manifest.json',json.dumps(record,ensure_ascii=False,indent=2)+'\n')
         print(json.dumps({k:record[k]for k in ['status','experiment_count','html_pages','pdf_count','bytes','vendor_files']},ensure_ascii=False))
 

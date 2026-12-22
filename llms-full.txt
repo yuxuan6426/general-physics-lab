@@ -217,7 +217,7 @@ $env:WOLFRAMSCRIPT = "C:/Program Files/Wolfram Research/WolframScript/wolframscr
 $env:PHYSICSLAB_BUILD_ROOT = "D:/physicslab-build"
 ```
 
-`PHYSICSLAB_BUILD_ROOT` 指向较短的暂存路径，适合 Windows 的 Wolfram 文件接口。macOS/Linux 使用 `.venv/bin/python`，并按本机安装设置环境变量。成稿计算环境的依赖快照见 [`requirements-windows.lock.txt`](https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/requirements-windows.lock.txt)；当前运行与测试依赖以 [`pyproject.toml`](https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/pyproject.toml) 为准，`.[test]` 同时安装 pytest 与文档校验所用的 PyYAML。阅读与启动方式见[使用指南](https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/docs/usage.md)。
+`PHYSICSLAB_BUILD_ROOT` 指向较短的暂存路径，适合 Windows 的 Wolfram 文件接口。macOS/Linux 使用 `.venv/bin/python`，并按本机安装设置环境变量。核对成稿环境可查阅[原始依赖快照](https://github.com/yuxuan6426/general-physics-lab/blob/99e3f1a38bef292c2256cd171bb5d6f9d8adaf93/requirements-windows.lock.txt)。日常复算和文档核验使用 [Windows Python 3.14 依赖清单](https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/requirements-windows.lock.txt)，包含 PyYAML；当前运行与测试依赖以 [`pyproject.toml`](https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/pyproject.toml) 为准，`.[test]` 同时安装 pytest 与文档校验所用的 PyYAML。阅读与启动方式见[使用指南](https://raw.githubusercontent.com/yuxuan6426/general-physics-lab/main/docs/usage.md)。
 
 Notebook 中的保存输出用于直接阅读。检查某本 Jupyter 在当前环境能否从新内核运行：
 

@@ -54,7 +54,7 @@ python scripts/batch.py --list
 
 CI 执行 Python 数值测试。Notebook 执行还需要宋体（SimSun）和 Times New Roman；字体检查与运行状态记录在 `ci-status.json`。Wolfram 计算与双端流程在配置了字体、内核和前端的环境中执行。计算执行与视觉检查分别记录。
 
-数据或方法修改时，依次更新来源说明、重算双端、审阅残差与结论、重新生成报告。代码环境由 `pyproject.toml` 定义，Windows 环境的精确依赖清单保存在 `requirements-windows.lock.txt`。
+数据或方法修改时，依次更新来源说明、重算双端、审阅残差与结论、重新生成报告。代码环境由 `pyproject.toml` 定义，Windows Python 3.14 测试环境的精确依赖清单保存在 `requirements-windows.lock.txt`。原稿环境可查阅[成稿快照与复现说明](agent-reproduction.md)。
 
 独立安装验证使用 `wolframscript -file notebook/paclets/PendulumLab/Support/verify-installed.wls`，会将生成的包安装到用户 Paclet 仓库，核对自带数据，并在新内核中重新执行 Notebook。该验证记录保存在实验的 `results/wolfram-installed-validation.json`；实际前端渲染保存在本地 `.build/wolfram-visual/`。
 
