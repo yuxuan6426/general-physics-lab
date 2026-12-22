@@ -179,7 +179,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:.94rem;line-he
 #record .actions .cta{font-size:.89rem;padding:9px 12px}
 #record .actions{margin:20px 0;gap:10px}
 #record .files{display:flex;flex-wrap:wrap;gap:7px 20px;font-size:.92rem}
-.origins{display:flex;flex-wrap:wrap;gap:15px 27px;padding-bottom:30px;font-size:.91rem}
+.labTools{display:flex;gap:5px 21px;flex-wrap:wrap}.origins{display:flex;flex-wrap:wrap;gap:15px 27px;padding-bottom:30px;font-size:.91rem}
 @media(max-width:1000px){
  .opening{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .opening h1{font-size:4.4vw}

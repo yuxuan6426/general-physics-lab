@@ -218,11 +218,22 @@ function exportLab(){
  const a=document.createElement("a");a.href=url;a.download="course-01-pendulum-"+(z.altered||!z.corrected?"trial":"recorded")+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 
+const termForLab=value=>norm(value).replace(/迈克[耳尔][逊孙]/gu,"michelson");
+let requestedExperiment=loc.searchParams.get("experiment");
+if(series.records.some(v=>v.id===requestedExperiment))focusRecord=requestedExperiment;
+else requestedExperiment=null;
+function linkToExperiment(id){
+ const url=new URL(location.href);
+ url.searchParams.set("experiment",id);
+ url.searchParams.set("lang",en?"en":"zh");
+ url.hash="catalog";
+ return url.href;
+}
 function browseExperiments(){
  const field=$("catalogSearch"),list=$("matches"),rec=$("record");
- const parts=field.value.trim().split(/\s+/).map(norm).filter(Boolean);
+ const parts=field.value.trim().split(/\s+/).map(termForLab).filter(Boolean);
  const results=series.records.filter(o=>{
-   const searchable=norm([o.id,o.title,o.title_en,...o.aliases,...o.topics,...o.methods,o.summary_zh].join(" "));
+   const searchable=termForLab([o.id,o.title,o.title_en,...o.aliases,...o.topics,...o.methods,o.summary_zh].join(" "));
    return (!$("course").value||o.course===$("course").value)&&parts.every(q=>searchable.includes(q));
  });
  list.replaceChildren();rec.replaceChildren();
@@ -249,14 +260,18 @@ function browseExperiments(){
   for(const k of ["ipynb","wolfram"])link(add(sources,"a",""),c.repo+"/blob/main/"+item[k],k==="ipynb"?"Jupyter (.ipynb)":"Wolfram (.nb)");
   const cmd="python scripts/agent_catalog.py show "+item.id+" --json";
   add(rec,"code",cmd);
-  const copy=add(rec,"button",t("复制本地查询命令","Copy lookup command"),"textlink");
+  const actions=add(rec,"div","","labTools");
+  const copy=add(actions,"button",t("复制本地查询命令","Copy lookup command"),"textlink");
   copy.onclick=()=>take(cmd);
+  const share=add(actions,"button",t("复制本实验链接","Copy experiment link"),"textlink");
+  share.dataset.share="experiment";
+  share.onclick=()=>take(linkToExperiment(item.id));
  }
  for(const item of results){
    const b=add(list,"button","");
    add(b,"small",item.id);
    add(b,"span",t(item.title,item.title_en));
-   b.onclick=()=>selectExperiment(item);
+   b.onclick=()=>{selectExperiment(item);loc.searchParams.set("experiment",item.id);sync();};
  }
  selectExperiment(results.find(i=>i.id===focusRecord)||results[0]);
  const b=list.querySelector('[aria-pressed=true]');
@@ -282,10 +297,13 @@ function product(){
  for(const v of ["01","02","03","04"]){
   add(course,"option",t("普通物理实验 ","Course ")+v).value="course-"+v;
  }
- course.value=prev;course.onchange=browseExperiments;
+ function refreshSearch(){
+   loc.searchParams.delete("experiment");sync();browseExperiments();
+ }
+ course.value=prev;course.onchange=refreshSearch;
  $("catalogSearch").placeholder=t("例：干涉、谐振、RLC","Try interference, density or RLC");
- $("catalogSearch").oninput=browseExperiments;
- function filter(term){course.value="";focusRecord="";$("catalogSearch").value=term;browseExperiments();}
+ $("catalogSearch").oninput=refreshSearch;
+ function filter(term){course.value="";focusRecord="";$("catalogSearch").value=term;refreshSearch();}
  $("clearCatalog").onclick=()=>filter("");
  for(const b of document.querySelectorAll("[data-filter]"))b.onclick=()=>filter(b.dataset.filter);
  browseExperiments();
